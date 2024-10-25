@@ -6,6 +6,7 @@ public class Association {
     private ArrayList<Member> members;
     public Association(String name){
         this.name = name;
+        this.members = new ArrayList<>();
 
     }
 }
