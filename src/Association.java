@@ -1,7 +1,9 @@
-
+import java.lang.reflect.Member;
+import java.util.ArrayList;
 
 public class Association {
     private String name;
+    private ArrayList<Member> members;
     public Association(String name){
         this.name = name;
 
