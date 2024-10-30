@@ -12,5 +12,8 @@ public class Tree {
     public double getHeight() {
         return height ;
     }
+    public String afficherDetails() {
+        return "Type: " + type + ", Âge: " + age + " ans, Hauteur: " + height + " m";
+    }
 
 }
