@@ -9,5 +9,8 @@ public class Tree {
     public int getAge() {
         return age;
     }
+    public double getHeight() {
+        return height ;
+    }
 
 }
