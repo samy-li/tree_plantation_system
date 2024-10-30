@@ -4,6 +4,6 @@ public class Member {
 
     private String name;
     private Association association; 
-    private List<Tree> plantedTrees; 
+    private Tree plantedTree;
     
 }
