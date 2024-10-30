@@ -6,5 +6,8 @@ public class Tree {
     public String getType() {
         return type;
     }
+    public int getAge() {
+        return age;
+    }
 
 }
