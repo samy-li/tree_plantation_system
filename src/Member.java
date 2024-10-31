@@ -3,7 +3,6 @@
 public class Member {
 
     private String name;
-    private Association association; 
     private Tree plantedTree;
     public Member(String name){
         this.name = name;
@@ -14,5 +13,8 @@ public class Member {
     public Tree getPlantedTree(){
         return this.plantedTree;
     }
-    
+
+    public String getName() {
+        return name;
+    }
 }
