@@ -11,5 +11,8 @@ public class Member {
     public void plantTree(String type, int age, int height){
         this.plantedTree = new Tree(type, age, height);
     }
+    public Tree getPlantedTree(){
+        return this.plantedTree;
+    }
     
 }
