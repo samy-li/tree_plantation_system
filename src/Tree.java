@@ -3,6 +3,11 @@ public class Tree {
     private String type;
     private int age;
     private double height;
+    public Tree(String type, int age, double height) {
+        this.type = type;
+        this.age = age;
+        this.height = height;
+    }
     public String getType() {
         return type;
     }
