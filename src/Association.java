@@ -23,6 +23,19 @@ public class Association {
                 count++;
             }
         }
+        return count;
+    }
+
+    public ArrayList<Tree> getPlantedTrees(){
+        ArrayList<Tree> plantedTrees = new ArrayList<>();
+        for (Member member:this.members){
+            Tree plantedTree = member.getPlantedTree();
+            if(plantedTree != null){
+                plantedTrees.add(plantedTree);
+            }
+        }
+        return plantedTrees;
+
     }
 
     @Override
