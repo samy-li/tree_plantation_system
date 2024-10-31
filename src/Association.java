@@ -38,6 +38,10 @@ public class Association {
 
     }
 
+    public String getName() {
+        return name;
+    }
+
     @Override
     public String toString() {
         return "Association{" +
