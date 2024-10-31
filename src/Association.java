@@ -23,6 +23,7 @@ public class Association {
                 count++;
             }
         }
+        return count;
     }
 
     @Override
