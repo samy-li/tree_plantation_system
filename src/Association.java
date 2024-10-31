@@ -16,6 +16,15 @@ public class Association {
         return this.members;
     }
 
+    private int getNumberOfPlantedTrees() {
+        int count = 0;
+        for(Member member:this.members){
+            if(member.getPlantedTree() != null){
+                count++;
+            }
+        }
+    }
+
     @Override
     public String toString() {
         return "Association{" +
@@ -24,4 +33,5 @@ public class Association {
                 ", nombre d'arbres plantés: " + this.getNumberOfPlantedTrees()+
                 '}';
     }
+
 }
