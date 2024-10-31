@@ -13,5 +13,8 @@ public class Member {
     public Tree getPlantedTree(){
         return this.plantedTree;
     }
-    
+
+    public String getName() {
+        return name;
+    }
 }
