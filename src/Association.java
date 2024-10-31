@@ -15,4 +15,13 @@ public class Association {
     public ArrayList<Member> getMembers(){
         return this.members;
     }
+
+    @Override
+    public String toString() {
+        return "Association{" +
+                "Nom association='" + this.name + '\'' +
+                ", nombre de membres: " + this.members.size() +
+                ", nombre d'arbres plantés: " + this.getNumberOfPlantedTrees()+
+                '}';
+    }
 }
