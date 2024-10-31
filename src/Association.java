@@ -1,5 +1,3 @@
-import com.sun.java.util.jar.pack.Package;
-
 import java.util.ArrayList;
 
 public class Association {
@@ -13,4 +11,27 @@ public class Association {
     public void addMember(Member member){
         this.members.add(member);
     }
+
+    public ArrayList<Member> getMembers(){
+        return this.members;
+    }
+
+    private int getNumberOfPlantedTrees() {
+        int count = 0;
+        for(Member member:this.members){
+            if(member.getPlantedTree() != null){
+                count++;
+            }
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "Association{" +
+                "Nom association='" + this.name + '\'' +
+                ", nombre de membres: " + this.members.size() +
+                ", nombre d'arbres plantés: " + this.getNumberOfPlantedTrees()+
+                '}';
+    }
+
 }
