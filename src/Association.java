@@ -3,11 +3,25 @@ import java.util.ArrayList;
 public class Association {
     private String name;
     private ArrayList<Member> members;
+
+    /**
+     * Constructeur de la classe Association.
+     *
+     * @param name Le nom de l'association.
+     */
     public Association(String name){
         this.name = name;
         this.members = new ArrayList<>();
 
     }
+
+
+
+    /**
+     * Ajoute un membre à l'association.
+     *
+     * @param member Le membre à ajouter.
+     */
     public void addMember(Member member){
         this.members.add(member);
     }
