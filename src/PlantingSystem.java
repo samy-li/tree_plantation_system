@@ -1,5 +1,6 @@
 import java.lang.reflect.Member;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 public class PlantingSystem {
     private ArrayList<Association> associations;
@@ -34,6 +35,36 @@ public class PlantingSystem {
             }
         }
     }
+
+    private void plantTree() {
+        System.out.print("Entrez le nom de l'association : ");
+        String associationName = scanner.nextLine();
+        Association association = findAssociation(associationName);
+
+        if (association != null) {
+            System.out.print("Choisissez un volontaire : ");
+            String volunteerName = scanner.nextLine();
+            Volunteer volunteer = findVolunteerInAssociation(association, volunteerName);
+
+            if (volunteer != null) {
+                System.out.print("Entrez le type de l'arbre : ");
+                String type = scanner.nextLine();
+                System.out.print("Entrez l'âge de l'arbre : ");
+                int age = scanner.nextInt();
+                System.out.print("Entrez la hauteur de l'arbre en mètre : ");
+                int height = scanner.nextInt();
+                scanner.nextLine(); // Consume newline
+
+                volunteer.plantTree(type, age, height);
+                System.out.println("Arbre planté par " + volunteer.getName() + ": " + volunteer.getPlantedTree());
+            } else {
+                System.out.println("Volontaire non trouvé dans cette association.");
+            }
+        } else {
+            System.out.println("Association non trouvée.");
+        }
+    }
+
     private void addAssociation() {
         System.out.print("Entrez le nom de l'association : "); // Demander le nom de l'association
             String name = scanner.nextLine(); // Lire le nom
