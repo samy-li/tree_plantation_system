@@ -65,6 +65,15 @@ public class PlantingSystem {
         }
     }
 
+    private Association findAssociation(String name) {
+        for (Association association : associations) {
+            if (association.getName().equalsIgnoreCase(name)) {
+                return association;
+            }
+        }
+        return null;
+    }
+
     private void addAssociation() {
         System.out.print("Entrez le nom de l'association : "); // Demander le nom de l'association
             String name = scanner.nextLine(); // Lire le nom
