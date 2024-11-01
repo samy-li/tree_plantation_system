@@ -17,10 +17,22 @@ public class Association {
         this.members = new ArrayList<>();
 
     }
+
+    /**
+     * Ajoute un volontaire à l'association.
+     *
+     * @param member Le volontaire à ajouter.
+     */
     public void addVolunteer(Volunteer member){
         this.members.add(member);
     }
 
+
+    /**
+     * Retourne la liste des volontaires d'une association.
+     *
+     * @return Une liste des volontaires membres.
+     */
     public ArrayList<Volunteer> getVolunteers(){
         return this.members;
     }
