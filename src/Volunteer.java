@@ -24,6 +24,12 @@ public class Volunteer {
     public void plantTree(String type, int age, int height){
         this.plantedTree = new Tree(type, age, height);
     }
+
+    /**
+     * Récupère l'arbre planté par un volontaire.
+     *
+     * @return L'arbre planté, ou null si aucun arbre n'a été planté.
+     */
     public Tree getPlantedTree(){
         return this.plantedTree;
     }
