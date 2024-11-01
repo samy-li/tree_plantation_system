@@ -60,7 +60,7 @@ public class PlantingSystem {
                 System.out.print("Entrez l'âge de l'arbre : ");
                 int age = scanner.nextInt();
                 System.out.print("Entrez la hauteur de l'arbre en mètre : ");
-                int height = scanner.nextInt();
+                double height = scanner.nextDouble();
                 scanner.nextLine(); // Consume newline
 
                 volunteer.plantTree(type, age, height);
