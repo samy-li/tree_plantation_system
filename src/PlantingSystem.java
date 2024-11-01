@@ -1,3 +1,4 @@
+import java.lang.reflect.Member;
 import java.util.ArrayList;
 import java.util.Scanner;
 public class PlantingSystem {
@@ -7,5 +8,50 @@ public class PlantingSystem {
         this.associations = new ArrayList<>();
         this.scanner = new Scanner(System.in); 
     }
-    public void startSystem() {}
+    public void startSystem() {
+        boolean exit = false;
+        while (!exit) {
+            System.out.println("\n--- Système de Plantation d'Arbres ---");
+            System.out.println("1. Ajouter une nouvelle association");
+            System.out.println("2. Ajouter un volontaire à une association");
+            System.out.println("3. Planter un arbre");
+            System.out.println("4. Lister tous les arbres plantés par une association");
+            System.out.println("5. Lister les volontaires d'une association");
+            System.out.println("6. Quitter");
+            System.out.print("Sélectionnez une option : ");
+            int option = scanner.nextInt(); 
+            scanner.nextLine(); 
+            switch (option) {
+                case 1 -> addAssociation();
+                case 2 -> addVolunteerToAssociation();
+                case 3 -> plantTree();
+                case 4 -> listTreesByAssociation();
+                case 5 -> {
+                    exit = true;
+                    System.out.println("Fermeture du système.");
+                }
+                default -> System.out.println("Option invalide. Veuillez réessayer.");
+            }
+        }
+    }
+    private void addAssociation() {
+        System.out.print("Entrez le nom de l'association : "); // Demander le nom de l'association
+            String name = scanner.nextLine(); // Lire le nom
+            Association newAssociation = new Association(name); // Créer une nouvelle association
+            associations.add(newAssociation); // Ajouter à la liste des associations
+            System.out.println("Association ajoutée avec succès : " + newAssociation.getName()); // Confirmer l'ajout
+    }
+      // Méthode pour ajouter un volontaire à une association spécifique
+      private void addVolunteerToAssociation() { System.out.print("Entrez le nom de l'association : "); // Demander le nom de l'association
+        String associationName = scanner.nextLine(); // Lire le nom de l'association
+        Association association = findAssociation(associationName); // Trouver l'association par nom
+        if (association != null) { // Si l'association est trouvée
+            System.out.print("Entrez le nom du volontaire : "); // Demander le nom du volontaire
+            String memberName = scanner.nextLine(); // Lire le nom du membre
+            Member newMember = new Volunteer(VolunteerName); // Créer un nouveau membre
+            association.addVolunteer(newMember); // Ajouter le membre à l'association
+            System.out.println("Volontaire ajouté avec succès : " + newMember.getName()); // Confirmer l'ajout
+        } else {
+            System.out.println("Association non trouvée."); // Afficher un message si l'association n'est pas trouvée
+        }}
 }
