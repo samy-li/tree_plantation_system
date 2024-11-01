@@ -1,3 +1,4 @@
+import java.lang.reflect.Member;
 import java.util.ArrayList;
 import java.util.Scanner;
 public class PlantingSystem {
@@ -41,5 +42,16 @@ public class PlantingSystem {
             System.out.println("Association ajoutée avec succès : " + newAssociation.getName()); // Confirmer l'ajout
     }
       // Méthode pour ajouter un volontaire à une association spécifique
-      private void addVolunteerToAssociation() {}
+      private void addVolunteerToAssociation() { System.out.print("Entrez le nom de l'association : "); // Demander le nom de l'association
+        String associationName = scanner.nextLine(); // Lire le nom de l'association
+        Association association = findAssociation(associationName); // Trouver l'association par nom
+        if (association != null) { // Si l'association est trouvée
+            System.out.print("Entrez le nom du volontaire : "); // Demander le nom du volontaire
+            String memberName = scanner.nextLine(); // Lire le nom du membre
+            Member newMember = new Volunteer(VolunteerName); // Créer un nouveau membre
+            association.addVolunteer(newMember); // Ajouter le membre à l'association
+            System.out.println("Volontaire ajouté avec succès : " + newMember.getName()); // Confirmer l'ajout
+        } else {
+            System.out.println("Association non trouvée."); // Afficher un message si l'association n'est pas trouvée
+        }}
 }
