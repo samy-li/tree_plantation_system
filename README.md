@@ -29,15 +29,15 @@ Le **Système de plantation d'arbres** est un logiciel écrit en Java qui permet
 
 3. Compilation et éxecution :
 
- -Option 1: Ouvrez le projet dans un IDE et cliquez sur l'icône "run"
+ - Option 1: Ouvrez le projet dans un IDE et cliquez sur l'icône "run"
 
- -Option 2: Compilez le projet manuellement :
+- Option 2: Compilez le projet manuellement :
     ```bash
     javac src/PlantingSystem.java
 
 - Exécutez l'application :
     ```bash
-java PlantingSystem
+    java PlantingSystem
 
 4. (Interagissez avec le système selon les instructions à l'écran)
 
