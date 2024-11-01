@@ -53,6 +53,12 @@ public class Association {
         return count;
     }
 
+
+    /**
+     * Retourne la liste des arbres plantés par les volontaires d'une association.
+     *
+     * @return Une liste des arbres plantés.
+     */
     public ArrayList<Tree> getPlantedTrees(){
         ArrayList<Tree> plantedTrees = new ArrayList<>();
         for (Volunteer member:this.members){
@@ -65,6 +71,12 @@ public class Association {
 
     }
 
+
+    /**
+     * Retourne le nom de l'association.
+     *
+     * @return Le nom de l'association.
+     */
     public String getName() {
         return name;
     }
