@@ -40,4 +40,6 @@ public class PlantingSystem {
             associations.add(newAssociation); // Ajouter à la liste des associations
             System.out.println("Association ajoutée avec succès : " + newAssociation.getName()); // Confirmer l'ajout
     }
+      // Méthode pour ajouter un volontaire à une association spécifique
+      private void addVolunteerToAssociation() {}
 }
