@@ -33,5 +33,11 @@ public class PlantingSystem {
             }
         }
     }
-    private void addAssociation() {}
+    private void addAssociation() {
+        System.out.print("Entrez le nom de l'association : "); // Demander le nom de l'association
+            String name = scanner.nextLine(); // Lire le nom
+            Association newAssociation = new Association(name); // Créer une nouvelle association
+            associations.add(newAssociation); // Ajouter à la liste des associations
+            System.out.println("Association ajoutée avec succès : " + newAssociation.getName()); // Confirmer l'ajout
+    }
 }
