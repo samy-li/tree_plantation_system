@@ -4,6 +4,12 @@ public class Volunteer {
 
     private String name;
     private Tree plantedTree;
+
+    /**
+     * Constructeur pour initialiser un volontaire avec un nom.
+     *
+     * @param name Le nom du volontaire.
+     */
     public Volunteer(String name){
         this.name = name;
     }
