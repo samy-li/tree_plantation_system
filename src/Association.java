@@ -8,11 +8,11 @@ public class Association {
         this.members = new ArrayList<>();
 
     }
-    public void addMember(Volunteer member){
+    public void addVolunteer(Volunteer member){
         this.members.add(member);
     }
 
-    public ArrayList<Volunteer> getMembers(){
+    public ArrayList<Volunteer> getVolunteers(){
         return this.members;
     }
 
