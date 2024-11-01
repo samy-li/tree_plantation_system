@@ -34,6 +34,12 @@ public class Volunteer {
         return this.plantedTree;
     }
 
+
+/**
+     * Retourne le nom du volontaire.
+     *
+     * @return Le nom du volontaire.
+     */
     public String getName() {
         return name;
     }
