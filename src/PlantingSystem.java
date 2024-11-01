@@ -114,6 +114,11 @@ public class PlantingSystem {
     private void addAssociation() {
         System.out.print("Entrez le nom de l'association : "); // Demander le nom de l'association
             String name = scanner.nextLine(); // Lire le nom
+
+        if (findAssociation(name) != null) {
+            System.out.println("Une association avec ce nom existe déjà. Veuillez choisir un autre nom.");
+            return;
+        }
             Association newAssociation = new Association(name); // Créer une nouvelle association
             associations.add(newAssociation); // Ajouter à la liste des associations
             System.out.println("Association ajoutée avec succès : " + newAssociation.getName()); // Confirmer l'ajout
