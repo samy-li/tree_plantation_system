@@ -1,3 +1,7 @@
+/**
+ * Cette classe représente un volontaire d'une association il est caractérisé
+ * par un nom et un arbre planté.
+ */
 
 
 public class Volunteer {
