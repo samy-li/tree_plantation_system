@@ -7,4 +7,5 @@ public class PlantingSystem {
         this.associations = new ArrayList<>();
         this.scanner = new Scanner(System.in); 
     }
+    public void startSystem() {}
 }
