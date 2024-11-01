@@ -1,10 +1,10 @@
 
 
-public class Member {
+public class Volunteer {
 
     private String name;
     private Tree plantedTree;
-    public Member(String name){
+    public Volunteer(String name){
         this.name = name;
     }
     public void plantTree(String type, int age, int height){
