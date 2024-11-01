@@ -5,7 +5,7 @@ import java.util.ArrayList;
  */
 public class Association {
     private String name;
-    private ArrayList<Volunteer> members;
+    private ArrayList<Volunteer> volunteers;
 
     /**
      * Constructeur pour initialiser une association avec un nom.
@@ -14,17 +14,17 @@ public class Association {
      */
     public Association(String name){
         this.name = name;
-        this.members = new ArrayList<>();
+        this.volunteers = new ArrayList<>();
 
     }
 
     /**
      * Ajoute un volontaire à l'association.
      *
-     * @param member Le volontaire à ajouter.
+     * @param volunteer Le volontaire à ajouter.
      */
-    public void addVolunteer(Volunteer member){
-        this.members.add(member);
+    public void addVolunteer(Volunteer volunteer){
+        this.volunteers.add(volunteer);
     }
 
 
@@ -34,7 +34,7 @@ public class Association {
      * @return Une liste des volontaires membres.
      */
     public ArrayList<Volunteer> getVolunteers(){
-        return this.members;
+        return this.volunteers;
     }
 
 
@@ -45,8 +45,8 @@ public class Association {
      */
     private int getNumberOfPlantedTrees() {
         int count = 0;
-        for(Volunteer member:this.members){
-            if(member.getPlantedTree() != null){
+        for(Volunteer volunteer:this.volunteers){
+            if(volunteer.getPlantedTree() != null){
                 count++;
             }
         }
@@ -61,8 +61,8 @@ public class Association {
      */
     public ArrayList<Tree> getPlantedTrees(){
         ArrayList<Tree> plantedTrees = new ArrayList<>();
-        for (Volunteer member:this.members){
-            Tree plantedTree = member.getPlantedTree();
+        for (Volunteer volunteer:this.volunteers){
+            Tree plantedTree = volunteer.getPlantedTree();
             if(plantedTree != null){
                 plantedTrees.add(plantedTree);
             }
@@ -91,7 +91,7 @@ public class Association {
     public String toString() {
         return "Association{" +
                 "Nom association='" + this.name + '\'' +
-                ", nombre de membres: " + this.members.size() +
+                ", nombre de membres: " + this.volunteers.size() +
                 ", nombre d'arbres plantés: " + this.getNumberOfPlantedTrees()+
                 '}';
     }
