@@ -4,16 +4,42 @@ public class Volunteer {
 
     private String name;
     private Tree plantedTree;
+
+    /**
+     * Constructeur pour initialiser un volontaire avec un nom.
+     *
+     * @param name Le nom du volontaire.
+     */
     public Volunteer(String name){
         this.name = name;
     }
+
+     /**
+     * Permet à un volontaire de planter un arbre.
+     *
+     * @param type   Le type de l'arbre à planter.
+     * @param age    L'âge de l'arbre à planter.
+     * @param height La hauteur de l'arbre à planter.
+     */
     public void plantTree(String type, int age, int height){
         this.plantedTree = new Tree(type, age, height);
     }
+
+    /**
+     * Récupère l'arbre planté par un volontaire.
+     *
+     * @return L'arbre planté, ou null si aucun arbre n'a été planté.
+     */
     public Tree getPlantedTree(){
         return this.plantedTree;
     }
 
+
+/**
+     * Retourne le nom du volontaire.
+     *
+     * @return Le nom du volontaire.
+     */
     public String getName() {
         return name;
     }
