@@ -17,8 +17,7 @@ public class PlantingSystem {
             System.out.println("2. Ajouter un volontaire à une association");
             System.out.println("3. Planter un arbre");
             System.out.println("4. Lister tous les arbres plantés par une association");
-            System.out.println("5. Lister les volontaires d'une association");
-            System.out.println("6. Quitter");
+            System.out.println("5. Quitter");
             System.out.print("Sélectionnez une option : ");
             int option = scanner.nextInt(); 
             scanner.nextLine(); 
@@ -61,7 +60,7 @@ public class PlantingSystem {
                 System.out.print("Entrez l'âge de l'arbre : ");
                 int age = scanner.nextInt();
                 System.out.print("Entrez la hauteur de l'arbre en mètre : ");
-                int height = scanner.nextInt();
+                double height = scanner.nextDouble();
                 scanner.nextLine(); // Consume newline
 
                 volunteer.plantTree(type, age, height);
@@ -130,6 +129,20 @@ public class PlantingSystem {
         if (association != null) { // Si l'association est trouvée
             System.out.print("Entrez le nom du volontaire : "); // Demander le nom du volontaire
             String volunteerName = scanner.nextLine(); // Lire le nom du membre
+            for (Association assoc : associations) {
+                for (Volunteer volunteer : assoc.getVolunteers()) {
+                    if (volunteer.getName().equalsIgnoreCase(volunteerName)) {
+                        System.out.println("Ce volontaire est déjà inscrit dans une autre association.");
+                        return;
+                    }
+                }
+            }
+            for (Volunteer volunteer : association.getVolunteers()) {
+                if (volunteer.getName().equalsIgnoreCase(volunteerName)) {
+                    System.out.println("Ce volontaire est déjà inscrit dans cette association.");
+                    return;
+                }
+            }
             Volunteer newMember = new Volunteer(volunteerName); // Créer un nouveau volunteer
             association.addVolunteer(newMember); // Ajouter le membre à l'association
             System.out.println("Volontaire ajouté avec succès : " + newMember.getName()); // Confirmer l'ajout
