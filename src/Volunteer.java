@@ -1,5 +1,6 @@
 /**
- * Cette classe représente un volontaire dans le système de plantation d'arbres.
+ * Cette classe représente un volontaire d'une association il est caractérisé
+ * par un nom et un arbre planté.
  */
 
 
