@@ -129,6 +129,20 @@ public class PlantingSystem {
         if (association != null) { // Si l'association est trouvée
             System.out.print("Entrez le nom du volontaire : "); // Demander le nom du volontaire
             String volunteerName = scanner.nextLine(); // Lire le nom du membre
+            for (Association assoc : associations) {
+                for (Volunteer volunteer : assoc.getVolunteers()) {
+                    if (volunteer.getName().equalsIgnoreCase(volunteerName)) {
+                        System.out.println("Ce volontaire est déjà inscrit dans une autre association.");
+                        return;
+                    }
+                }
+            }
+            for (Volunteer volunteer : association.getVolunteers()) {
+                if (volunteer.getName().equalsIgnoreCase(volunteerName)) {
+                    System.out.println("Ce volontaire est déjà inscrit dans cette association.");
+                    return;
+                }
+            }
             Volunteer newMember = new Volunteer(volunteerName); // Créer un nouveau volunteer
             association.addVolunteer(newMember); // Ajouter le membre à l'association
             System.out.println("Volontaire ajouté avec succès : " + newMember.getName()); // Confirmer l'ajout
