@@ -1,7 +1,7 @@
-import java.lang.reflect.Member;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+
 public class PlantingSystem {
     private ArrayList<Association> associations;
     private Scanner scanner;
