@@ -136,7 +136,7 @@ public class PlantingSystem {
             for (Association assoc : associations) {
                 for (Volunteer volunteer : assoc.getVolunteers()) {
                     if (volunteer.getName().equalsIgnoreCase(volunteerName)) {
-                        System.out.println("Ce volontaire est déjà inscrit dans une autre association.");
+                        System.out.println("Ce volontaire est déjà inscrit dans dans une association.");
                         return;
                     }
                 }
