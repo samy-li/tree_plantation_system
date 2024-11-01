@@ -23,15 +23,24 @@ public class PlantingSystem {
             int option = scanner.nextInt(); 
             scanner.nextLine(); 
             switch (option) {
-                case 1 -> addAssociation();
-                case 2 -> addVolunteerToAssociation();
-                case 3 -> plantTree();
-                case 4 -> listTreesByAssociation();
-                case 5 -> {
+                case 1:
+                    addAssociation();
+                    break;
+                case 2:
+                    addVolunteerToAssociation();
+                    break;
+                case 3:
+                    plantTree();
+                    break;
+                case 4:
+                    listTreesByAssociation();
+                    break;
+                case 5:
                     exit = true;
                     System.out.println("Fermeture du système.");
-                }
-                default -> System.out.println("Option invalide. Veuillez réessayer.");
+                    break;
+                default:
+                    System.out.println("Option invalide. Veuillez réessayer.");
             }
         }
     }
