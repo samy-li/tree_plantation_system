@@ -26,6 +26,12 @@ public class Association {
         this.members.add(member);
     }
 
+
+    /**
+     * Retourne la liste des membres de l'association.
+     *
+     * @return Une liste d'objets Member représentant les membres de l'association.
+     */
     public ArrayList<Member> getMembers(){
         return this.members;
     }
