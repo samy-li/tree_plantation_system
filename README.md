@@ -28,6 +28,7 @@ Le **Système de plantation d'arbres** est un logiciel écrit en Java qui permet
     cd mgl7010-projet1
 
 3. Compilation et éxecution :
+
  -Option 1: Ouvrez le projet dans un IDE et cliquez sur l'icône "run"
 
  -Option 2: Compilez le projet manuellement :
