@@ -74,6 +74,34 @@ public class PlantingSystem {
         return null;
     }
 
+    private Volunteer findVolunteerInAssociation(Association association, String name) {
+        for (Volunteer volunteer : association.getVolunteers()) {
+            if (volunteer.getName().equalsIgnoreCase(name)) {
+                return volunteer;
+            }
+        }
+        return null;
+    }
+
+    private void listTreesByAssociation() {
+        System.out.print("Entrez le nom de l'association : ");
+        String associationName = scanner.nextLine();
+        Association association = findAssociation(associationName);
+
+        if (association != null) {
+            List<Tree> trees = association.getPlantedTrees();
+            if (trees.isEmpty()) {
+                System.out.println("Aucun arbre planté par cette association.");
+            } else {
+                System.out.println("Arbres plantés par " + association.getName() + ":");
+                for (Tree tree : trees) {
+                    System.out.println(tree);
+                }
+            }
+        } else {
+            System.out.println("Association non trouvée.");
+        }
+    }
     private void addAssociation() {
         System.out.print("Entrez le nom de l'association : "); // Demander le nom de l'association
             String name = scanner.nextLine(); // Lire le nom
