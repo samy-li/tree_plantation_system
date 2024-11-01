@@ -24,7 +24,7 @@ public class Volunteer {
      * @param age    L'âge de l'arbre à planter.
      * @param height La hauteur de l'arbre à planter.
      */
-    public void plantTree(String type, int age, int height){
+    public void plantTree(String type, int age, double height){
         this.plantedTree = new Tree(type, age, height);
     }
 
