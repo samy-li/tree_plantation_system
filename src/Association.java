@@ -70,6 +70,12 @@ public class Association {
 
     }
 
+
+    /**
+     * Retourne le nom de l'association.
+     *
+     * @return Le nom de l'association.
+     */
     public String getName() {
         return name;
     }
