@@ -37,6 +37,12 @@ public class Association {
         return this.members;
     }
 
+
+    /**
+     * Compte et retourne le nombre d'arbres plantés par les membres d'une association.
+     *
+     * @return Le nombre total d'arbres plantés.
+     */
     private int getNumberOfPlantedTrees() {
         int count = 0;
         for(Volunteer member:this.members){
