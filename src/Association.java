@@ -2,23 +2,23 @@ import java.util.ArrayList;
 
 public class Association {
     private String name;
-    private ArrayList<Member> members;
+    private ArrayList<Volunteer> members;
     public Association(String name){
         this.name = name;
         this.members = new ArrayList<>();
 
     }
-    public void addMember(Member member){
+    public void addMember(Volunteer member){
         this.members.add(member);
     }
 
-    public ArrayList<Member> getMembers(){
+    public ArrayList<Volunteer> getMembers(){
         return this.members;
     }
 
     private int getNumberOfPlantedTrees() {
         int count = 0;
-        for(Member member:this.members){
+        for(Volunteer member:this.members){
             if(member.getPlantedTree() != null){
                 count++;
             }
@@ -28,7 +28,7 @@ public class Association {
 
     public ArrayList<Tree> getPlantedTrees(){
         ArrayList<Tree> plantedTrees = new ArrayList<>();
-        for (Member member:this.members){
+        for (Volunteer member:this.members){
             Tree plantedTree = member.getPlantedTree();
             if(plantedTree != null){
                 plantedTrees.add(plantedTree);
