@@ -115,8 +115,8 @@ public class PlantingSystem {
         Association association = findAssociation(associationName); // Trouver l'association par nom
         if (association != null) { // Si l'association est trouvée
             System.out.print("Entrez le nom du volontaire : "); // Demander le nom du volontaire
-            String memberName = scanner.nextLine(); // Lire le nom du membre
-            Member newMember = new Volunteer(VolunteerName); // Créer un nouveau membre
+            String volunteerName = scanner.nextLine(); // Lire le nom du membre
+            Volunteer newMember = new Volunteer(volunteerName); // Créer un nouveau volunteer
             association.addVolunteer(newMember); // Ajouter le membre à l'association
             System.out.println("Volontaire ajouté avec succès : " + newMember.getName()); // Confirmer l'ajout
         } else {
