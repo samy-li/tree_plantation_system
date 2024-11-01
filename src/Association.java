@@ -81,6 +81,12 @@ public class Association {
         return name;
     }
 
+
+    /**
+     * Retourne les informations d'une association.
+     *
+     * @return Une chaîne contenant les détails de l'association.
+     */
     @Override
     public String toString() {
         return "Association{" +
