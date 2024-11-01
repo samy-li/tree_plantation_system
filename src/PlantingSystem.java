@@ -122,4 +122,8 @@ public class PlantingSystem {
         } else {
             System.out.println("Association non trouvée."); // Afficher un message si l'association n'est pas trouvée
         }}
+    public static void main(String[] args) {
+        PlantingSystem system = new PlantingSystem();
+        system.startSystem();
+    }
 }
