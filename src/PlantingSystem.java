@@ -65,7 +65,7 @@ public class PlantingSystem {
                 scanner.nextLine(); // Consume newline
 
                 volunteer.plantTree(type, age, height);
-                System.out.println("Arbre planté par " + volunteer.getName() + ": " + volunteer.getPlantedTree());
+                System.out.println("Arbre planté par " + volunteer.getName() + ": " + volunteer.getPlantedTree().getType());
             } else {
                 System.out.println("Volontaire non trouvé dans cette association.");
             }
