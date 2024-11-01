@@ -104,7 +104,7 @@ public class PlantingSystem {
             } else {
                 System.out.println("Arbres plantés par " + association.getName() + ":");
                 for (Tree tree : trees) {
-                    System.out.println(tree);
+                    System.out.println(tree.afficherDetails());
                 }
             }
         } else {
