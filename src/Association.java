@@ -1,8 +1,17 @@
 import java.util.ArrayList;
 
+/**
+ * Cette classe représente una association.
+ */
 public class Association {
     private String name;
     private ArrayList<Volunteer> members;
+
+    /**
+     * Constructeur pour initialiser une association avec un nom.
+     *
+     * @param name Le nom de l'association.
+     */
     public Association(String name){
         this.name = name;
         this.members = new ArrayList<>();
