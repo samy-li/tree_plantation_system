@@ -1,3 +1,6 @@
+/**
+ * Cette classe représente un volontaire dans le système de plantation d'arbres.
+ */
 
 
 public class Volunteer {
