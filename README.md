@@ -42,7 +42,7 @@ Le **Système de plantation d'arbres** est un logiciel écrit en Java qui permet
 
 4. (Interagissez avec le système selon les instructions à l'écran)
 
-## Membre de l'équipe
+## Membres de l'équipe
 Réalisé par :
  - Limani, Samy - Code permanent: LIMS85270101
  - Menacer, Sonia - Code permanent: MENS64320100
