@@ -7,7 +7,7 @@
 public class Volunteer {
 
     private String name;
-    private Tree plantedTree;
+    private ArryList<Tree> plantedTrees;
 
     /**
      * Constructeur pour initialiser un volontaire avec un nom.
@@ -16,6 +16,7 @@ public class Volunteer {
      */
     public Volunteer(String name){
         this.name = name;
+        this.plantedTrees = new ArryList<>();
     }
 
      /**
@@ -26,7 +27,8 @@ public class Volunteer {
      * @param height La hauteur de l'arbre à planter.
      */
     public void plantTree(String type, int age, double height){
-        this.plantedTree = new Tree(type, age, height);
+        Tree plantedTree = new Tree(type, age, height);
+        this.plantedTrees.add(plantedTree);
     }
 
     /**
