@@ -46,8 +46,8 @@ public class Association {
     private int getNumberOfPlantedTrees() {
         int count = 0;
         for(Volunteer volunteer:this.volunteers){
-            if(volunteer.getPlantedTree() != null){
-                count++;
+            if(volunteer.getPlantedTrees() != null){
+                count += volunteer.getPlantedTrees().size();
             }
         }
         return count;
@@ -62,9 +62,9 @@ public class Association {
     public ArrayList<Tree> getPlantedTrees(){
         ArrayList<Tree> plantedTrees = new ArrayList<>();
         for (Volunteer volunteer:this.volunteers){
-            Tree plantedTree = volunteer.getPlantedTree();
-            if(plantedTree != null){
-                plantedTrees.add(plantedTree);
+            ArrayList<Tree> VolunteerTrees = volunteer.getPlantedTrees();
+            if(VolunteerTrees != null){
+                plantedTrees.addAll(VolunteerTrees);
             }
         }
         return plantedTrees;
