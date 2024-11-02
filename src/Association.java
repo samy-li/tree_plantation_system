@@ -62,9 +62,9 @@ public class Association {
     public ArrayList<Tree> getPlantedTrees(){
         ArrayList<Tree> plantedTrees = new ArrayList<>();
         for (Volunteer volunteer:this.volunteers){
-            Tree plantedTree = volunteer.getPlantedTree();
-            if(plantedTree != null){
-                plantedTrees.add(plantedTree);
+            ArrayList<Tree> VolunteerTrees = volunteer.getPlantedTrees();
+            if(VolunteerTrees != null){
+                plantedTrees.addAll(VolunteerTrees);
             }
         }
         return plantedTrees;
