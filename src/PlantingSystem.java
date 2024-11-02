@@ -55,10 +55,7 @@ public class PlantingSystem {
             Volunteer volunteer = findVolunteerInAssociation(association, volunteerName);
 
             if (volunteer != null){
-                if (volunteer.getPlantedTree() != null) {
-                    System.out.println("Ce volontaire a déjà planté un arbre.");
-                    return;
-                }
+
                 System.out.print("Entrez le type de l'arbre : ");
                 String type = scanner.nextLine();
                 System.out.print("Entrez l'âge de l'arbre : ");
@@ -68,7 +65,7 @@ public class PlantingSystem {
                 scanner.nextLine(); // Consume newline
 
                 volunteer.plantTree(type, age, height);
-                System.out.println("Arbre planté par " + volunteer.getName() + ": " + volunteer.getPlantedTree().getType());
+                System.out.println("Arbre planté par " + volunteer.getName());
             } else {
                 System.out.println("Volontaire non trouvé dans cette association.");
             }
