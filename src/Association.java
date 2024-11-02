@@ -46,8 +46,8 @@ public class Association {
     private int getNumberOfPlantedTrees() {
         int count = 0;
         for(Volunteer volunteer:this.volunteers){
-            if(volunteer.getPlantedTree() != null){
-                count++;
+            if(volunteer.getPlantedTrees() != null){
+                count += volunteer.getPlantedTrees().size();
             }
         }
         return count;
