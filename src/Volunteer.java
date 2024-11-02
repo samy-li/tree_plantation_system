@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 /**
  * Cette classe représente un volontaire d'une association il est caractérisé
  * par un nom et un arbre planté.
@@ -7,7 +9,7 @@
 public class Volunteer {
 
     private String name;
-    private ArryList<Tree> plantedTrees;
+    private ArrayList<Tree> plantedTrees;
 
     /**
      * Constructeur pour initialiser un volontaire avec un nom.
@@ -16,7 +18,7 @@ public class Volunteer {
      */
     public Volunteer(String name){
         this.name = name;
-        this.plantedTrees = new ArryList<>();
+        this.plantedTrees = new ArrayList<>();
     }
 
      /**
@@ -36,8 +38,8 @@ public class Volunteer {
      *
      * @return L'arbre planté, ou null si aucun arbre n'a été planté.
      */
-    public Tree getPlantedTree(){
-        return this.plantedTree;
+    public ArrayList<Tree> getPlantedTrees(){
+        return this.plantedTrees;
     }
 
 
