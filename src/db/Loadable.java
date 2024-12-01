@@ -12,4 +12,5 @@ public interface Loadable {
     ArrayList<Member> loadMembersFromCSV(String path);
     ArrayList<Tree> loadTreesFromCSV(String path);
     ArrayList<Task> loadTasksFromCSV(String path);
+    ArrayList<Task> loadOrganizationsFromCSV(String path);
 }
