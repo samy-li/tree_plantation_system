@@ -95,4 +95,30 @@ public ArrayList<Organisation> loadOrganizationsFromCSV(String path){
 }
 
 
+@Override
+public ArrayList<Member> loadMembersFromCSV(String path) {
+        ArrayList<Member> members = new ArrayList<>();
+        try (BufferedReader bufferedReader = new BufferedReader(new FileReader(path))){
+            String line;
+            bufferedReader.readLine();
+            while ((line = bufferedReader.readLine()) != null) {
+                String[] data = line.split(",");
+                int id = Integer.parseInt(data[0].trim());
+                String name = data[1].trim();
+                String role = data[2].trim();
+              
+
+                members.add(new Member(id, name, role));
+
+            }
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return members;
+
+    }
+}
+
+
 }
