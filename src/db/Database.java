@@ -31,4 +31,40 @@ public ArrayList<Tree> loadTreesFromCSV(String path){
 }
 
 
+ @Override 
+    public ArrayList<Task> loadTasksFromCSV(String path)  {
+        ArrayList<Task> tasks = new ArrayList<>();
+    try (BufferedReader bufferedReader = new BufferedReader(new FileReader(path))){
+        String line;
+        bufferedReader.readLine();
+        while ((line = bufferedReader.readLine()) != null) {
+            String[] data = line.split(",");
+
+            int taskId = Integer.parseInt(data[0]);
+            int treeId = Integer.parseInt(data[1].trim());
+            int personId = Integer.parseInt(data[2].trim());
+            String taskType = data[3].trim();
+            String taskName = data[4].trim();
+            String attrDate = data[5].trim();
+            String endDate = data[6].trim();
+            String taskState = data[7].trim();
+            String description = data[8].trim();
+            double taskDuration = 0.0;
+            String comment = data[10].trim();
+            Task task = new Task(taskId, treeId, personId,taskType, taskName,
+                    attrDate, endDate, taskState, description,
+                    taskDuration, comment);
+
+            tasks.add(task);
+
+
+        }
+
+    } catch (IOException e) {
+        throw new RuntimeException(e);
+    }
+    return tasks;
+}
+
+
 }
