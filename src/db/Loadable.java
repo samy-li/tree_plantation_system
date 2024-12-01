@@ -8,7 +8,6 @@ import utilisateurs.Team;
 import java.util.ArrayList;
 
 public interface Loadable {
-    ArrayList<Team> loadTeamsFromCSV(int id);
     ArrayList<Team> loadTeamsFromCSV(String path);
     ArrayList<Member> loadMembersFromCSV(String path);
     ArrayList<Tree> loadTreesFromCSV(String path);
