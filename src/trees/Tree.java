@@ -1,5 +1,16 @@
 package trees;
-public abstract class Tree {}
+import java.util.List;
+public abstract class Tree {
+    protected int id;
+    protected String type;
+    protected String postalCode;
+    protected double height;
+    protected int age;
+    protected String season;
+    protected String condition;
+     // Liste des tâches associées à cet arbre
+    
+}
 
 
     
