@@ -1,2 +1,10 @@
 package trees;
-public abstract class Tree {}
+public abstract class Tree {
+    protected int id;
+    protected String type;
+    protected String postalCode;
+    protected double height;
+    protected int age;
+    protected String season;
+    protected String condition;
+}
