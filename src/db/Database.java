@@ -2,6 +2,36 @@
 
 public class Database implements Loadable{
 
+
+     @Override
+    public ArrayList<Team> loadTeamsFromCSV(String path) {
+        ArrayList<Team> teams = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader("D:/MGL7010/test projet2/mgl-7010-projet-2/src/team.csv"))) {
+            String line;
+            br.readLine();
+            while ((line = br.readLine()) != null) {
+                String[] data = line.split(",");
+                int teamId = Integer.parseInt(data[0]);
+                    String teamName = data[1];
+                    int organizationId = Integer.parseInt(data[2]);
+                    String leaderName = data[3];
+                    String leaderEmail = data[4];
+                    int numberOfMembers = Integer.parseInt(data[5]);
+                    String focusArea = data[6];
+
+                    Team team = new Team(teamId, teamName, organizationId, leaderName, leaderEmail, numberOfMembers, focusArea);
+                    teams.add(team);
+                }
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        return teams;
+
+    }
+
+
     @Override
 public ArrayList<Tree> loadTreesFromCSV(String path){
     ArrayList<Tree> trees = new ArrayList<>();
