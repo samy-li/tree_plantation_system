@@ -7,5 +7,5 @@ public abstract class Tree {
     protected int age;
     protected String season;
     protected String condition;
-    public Tree(){}
+    public Tree(int id, String type, String postalCode, double height, int age, String season, String condition){}
 }
