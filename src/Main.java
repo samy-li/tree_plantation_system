@@ -13,5 +13,9 @@ public class Main {
         ArrayList<Team> teams = db.loadTeamsFromCSV("D:/MGL7010/test projet2/mgl-7010-projet-2/src/team.csv");
 
 
+        Authentication auth = new Authentication();
+        auth.login();
+
+
     }
 }
