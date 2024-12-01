@@ -7,4 +7,5 @@ public abstract class Tree {
     protected int age;
     protected String season;
     protected String condition;
+    public Tree(){}
 }
