@@ -23,5 +23,7 @@ public class Apple extends Tree  {
     public void harvestFruits() {
         System.out.println("Le pommier " + getId() + " a produit " + fruitCount + " pommes.");
     }
-    public void uniqueAction(){}
+    public void uniqueAction(){
+        harvestFruits();
+    }
 }
