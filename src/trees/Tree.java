@@ -11,7 +11,7 @@ public abstract class Tree {
     private  double height;
     private  int age;
     private String season;
-    private String condition;
+    private String etat;
     private static final String DEFAULT_FILE_PATH = "C:\\Users\\PC\\Desktop\\projet 2\\mgl-7010-projet-2\\src\\trees";
     public Tree(int id, String type, String postalCode, double height, int age, String season, String condition){
         this.id = id;
@@ -20,7 +20,7 @@ public abstract class Tree {
         this.height = height;
         this.age = age;
         this.season = season;
-        this.condition = condition;
+        this.etat = condition;
 
     }
         // Getters et setters pour les attributs
@@ -44,8 +44,8 @@ public abstract class Tree {
         public String getSeason() {
             return season;
         }
-        public String getCondition() {
-            return condition;
+        public String getEtat() {
+            return etat;
         }
       /* Affiche les informations générales de l'arbre.
      */  
@@ -59,5 +59,14 @@ public abstract class Tree {
      * @param filePath Le chemin du fichier CSV.
      * @return Une liste d'arbres.
      */
-      public static List<Tree> loadTreesFromCSV(String filePath) {}
+     /**
+ * Charge les arbres depuis un fichier CSV et les instancie en tant qu'objets de type Tree.
+ * 
+ * @param filePath Le chemin du fichier CSV contenant les informations des arbres.
+ * @return Une liste d'objets Tree représentant les arbres chargés.
+ */
+public static List<Tree> loadTreesFromCSV(String filePath) {
+   
+
+}
 }
