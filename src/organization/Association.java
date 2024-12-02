@@ -1,25 +1,25 @@
 import java.util.ArrayList;
 
 /**
- * Cette classe représente una association.
+ * Cette classe représente una organization.
  */
-public class Association {
+public class Organization {
     private String name;
     private ArrayList<Volunteer> volunteers;
 
     /**
-     * Constructeur pour initialiser une association avec un nom.
+     * Constructeur pour initialiser une organization avec un nom.
      *
-     * @param name Le nom de l'association.
+     * @param name Le nom de l'organization.
      */
-    public Association(String name){
+    public Organization(String name){
         this.name = name;
         this.volunteers = new ArrayList<>();
 
     }
 
     /**
-     * Ajoute un volontaire à l'association.
+     * Ajoute un volontaire à l'organization.
      *
      * @param volunteer Le volontaire à ajouter.
      */
@@ -29,7 +29,7 @@ public class Association {
 
 
     /**
-     * Retourne la liste des volontaires d'une association.
+     * Retourne la liste des volontaires d'une organization.
      *
      * @return Une liste des volontaires membres.
      */
@@ -39,7 +39,7 @@ public class Association {
 
 
     /**
-     * Compte et retourne le nombre d'arbres plantés par les membres d'une association.
+     * Compte et retourne le nombre d'arbres plantés par les membres d'une organization.
      *
      * @return Le nombre total d'arbres plantés.
      */
@@ -55,7 +55,7 @@ public class Association {
 
 
     /**
-     * Retourne la liste des arbres plantés par les volontaires d'une association.
+     * Retourne la liste des arbres plantés par les volontaires d'une organization.
      *
      * @return Une liste des arbres plantés.
      */
@@ -73,9 +73,9 @@ public class Association {
 
 
     /**
-     * Retourne le nom de l'association.
+     * Retourne le nom de l'organization.
      *
-     * @return Le nom de l'association.
+     * @return Le nom de l'organization.
      */
     public String getName() {
         return name;
@@ -83,14 +83,14 @@ public class Association {
 
 
     /**
-     * Retourne les informations d'une association.
+     * Retourne les informations d'une Organization.
      *
-     * @return Une chaîne contenant les détails de l'association.
+     * @return Une chaîne contenant les détails de l'Organization.
      */
     @Override
     public String toString() {
-        return "Association{" +
-                "Nom association='" + this.name + '\'' +
+        return "Organization{" +
+                "Nom organization='" + this.name + '\'' +
                 ", nombre de membres: " + this.volunteers.size() +
                 ", nombre d'arbres plantés: " + this.getNumberOfPlantedTrees()+
                 '}';
