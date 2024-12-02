@@ -53,20 +53,4 @@ public abstract class Tree {
         System.out.println("ID: " + id + ", Type: " + type + ", Code Postal: " + postalCode +
         ", Hauteur: " + height + " m, Âge: " + age + " ans, Saison: " + season + ", État: " + condition);
     } 
-      /**
-     * Charge les arbres depuis un fichier CSV.
-     *
-     * @param filePath Le chemin du fichier CSV.
-     * @return Une liste d'arbres.
-     */
-     /**
- * Charge les arbres depuis un fichier CSV et les instancie en tant qu'objets de type Tree.
- * 
- * @param filePath Le chemin du fichier CSV contenant les informations des arbres.
- * @return Une liste d'objets Tree représentant les arbres chargés.
- */
-public static List<Tree> loadTreesFromCSV(String filePath) {
-   
-
-}
-}
+    

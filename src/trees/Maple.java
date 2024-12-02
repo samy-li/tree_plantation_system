@@ -1,5 +1,5 @@
 package trees;
 
-public class MapleTree {
+public class Maple {
     
 }

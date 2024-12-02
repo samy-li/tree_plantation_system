@@ -1,5 +1,5 @@
 package trees;
 
-public class BirchTree {
-    
+public class Birch extends Tree{
+    private int fruitCount;
 }
