@@ -1,4 +1,9 @@
 package trees;
+
+import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class Tree {
     private int id;
     private String type;
@@ -7,6 +12,7 @@ public abstract class Tree {
     private  int age;
     private String season;
     private String condition;
+    private static final String DEFAULT_FILE_PATH = "C:\\Users\\PC\\Desktop\\projet 2\\mgl-7010-projet-2\\src\\trees";
     public Tree(int id, String type, String postalCode, double height, int age, String season, String condition){
         this.id = id;
         this.type = type;
@@ -47,4 +53,11 @@ public abstract class Tree {
         System.out.println("ID: " + id + ", Type: " + type + ", Code Postal: " + postalCode +
         ", Hauteur: " + height + " m, Âge: " + age + " ans, Saison: " + season + ", État: " + condition);
     } 
+      /**
+     * Charge les arbres depuis un fichier CSV.
+     *
+     * @param filePath Le chemin du fichier CSV.
+     * @return Une liste d'arbres.
+     */
+      public static List<Tree> loadTreesFromCSV(String filePath) {}
 }
