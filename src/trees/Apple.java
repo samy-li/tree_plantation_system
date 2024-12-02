@@ -17,5 +17,11 @@ public class Apple extends Tree  {
         super(id, "Pommier", postalCode, height, age, "Automne", etat);
         this.fruitCount = fruitCount;
     }
-  
+   /**
+     * Simule la récolte des fruits.
+     */
+    public void harvestFruits() {
+        System.out.println("Le pommier " + getId() + " a produit " + fruitCount + " pommes.");
+    }
+
 }
