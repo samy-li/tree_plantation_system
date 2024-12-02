@@ -13,9 +13,9 @@ public class Apple extends Tree  {
      * @param condition L'état du pommier 
      * @param fruitCount Le nombre de fruits produits par le pommier.
      */
-    public Apple(int id, String postalCode, double height, int age, String etat, int fruitCount) {
+    public Apple(int id, String postalCode, double height, int age, String etat) {
         super(id, "Pommier", postalCode, height, age, "Automne", etat);
-        this.fruitCount = fruitCount;
+        
     }
    /**
      * Simule la récolte des fruits.

@@ -6,13 +6,15 @@ public class Tree {
     private String type;
     private int age;
     private double height;
+    private String condition;
 
     /**
      * Constructeur de la classe Tree*/
-    public Tree(String type, int age, double height) {
+    public Tree(String type, int age, double height,String condition) {
         this.type = type;
         this.age = age;
         this.height = height;
+        this.condition= condition;
     }
 
     /**
