@@ -11,3 +11,15 @@ public class Member {
         this.role = role;
 
     }
+
+
+    public int getId() {
+        return id;
+    }
+    public String getName() {
+        return name;
+    }
+    public String getRole() {
+        return role;
+    }
+
