@@ -43,5 +43,8 @@ public abstract class Tree {
         }
       /* Affiche les informations générales de l'arbre.
      */  
-    public void displayInfo(){} 
+    public void displayInfo(){
+        System.out.println("ID: " + id + ", Type: " + type + ", Code Postal: " + postalCode +
+        ", Hauteur: " + height + " m, Âge: " + age + " ans, Saison: " + season + ", État: " + condition);
+    } 
 }
