@@ -25,6 +25,9 @@ public abstract class Tree {
             return type;
         }
     
+        public String getPostalCode() {
+            return postalCode;
+        }
     
      
 }
