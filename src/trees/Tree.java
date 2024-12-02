@@ -17,5 +17,10 @@ public abstract class Tree {
         this.condition = condition;
 
     }
+        // Getters et setters pour les attributs
+        public int getId() {
+            return id;
+        }
+    
      
 }
