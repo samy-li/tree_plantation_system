@@ -8,5 +8,12 @@ public class Birch extends Tree{
         super(id, "Bouleau", postalCode, height, age, "Hiver", condition);
         
     }
+     /**
+     * Simule la perte de l'écorce du bouleau.
+     */
+    public void shedBark() {
+        System.out.println("Le bouleau " + getId() + " perd son écorce avec une texture " + barkTexture + ".");
+    }
+
     
 }
