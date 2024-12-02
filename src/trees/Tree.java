@@ -32,6 +32,11 @@ public abstract class Tree {
             return height;
         }
     
-    
+        public int getAge() {
+            return age;
+        } 
+        public String getSeason() {
+            return season;
+        }
      
 }
