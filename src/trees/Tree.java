@@ -28,6 +28,10 @@ public abstract class Tree {
         public String getPostalCode() {
             return postalCode;
         }
+        public double getHeight() {
+            return height;
+        }
+    
     
      
 }
