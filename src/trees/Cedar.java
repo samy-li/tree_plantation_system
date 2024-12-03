@@ -16,5 +16,8 @@ public class Cedar extends Tree {
         super(id, "Cèdre", postalCode, height, age, "Automne", condition);
         this.woodAroma = woodAroma;
     }
-    public void describeAroma(){}
+    public void describeAroma(){
+        System.out.println("Le cèdre " + getId() + " a une odeur de bois : " + woodAroma + ".");
+    }
+    
 }
