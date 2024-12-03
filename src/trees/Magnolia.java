@@ -9,4 +9,8 @@ public class Magnolia extends Tree {
         super(id, "Magnolia", postalCode, height, age, "Printemps", condition);
         this.flowerColor = flowerColor;
     }
+     /**
+     * Simule la floraison du magnolia.
+     */
+    public void bloom(){}
 }
