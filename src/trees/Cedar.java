@@ -19,5 +19,5 @@ public class Cedar extends Tree {
     public void describeAroma(){
         System.out.println("Le cèdre " + getId() + " a une odeur de bois : " + woodAroma + ".");
     }
-    
+    public void uniqueAction() {} 
 }
