@@ -7,4 +7,5 @@ public class Oak extends Tree{
         super(id, "Chêne", postalCode, height, age, "Automne", condition);
         this.producesAcorns = producesAcorns;
 }
+public void produceAcorns(){}
 }
