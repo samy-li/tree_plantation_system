@@ -11,6 +11,12 @@ public class Cherry extends Tree{
         this.petalCount = petalCount;
     }
     
-    public void diffuseParfum(){}
+    public void diffuseParfum(){
+        if (isFragrant) {
+            System.out.println("Le cerisier " + getId() + " diffuse un doux parfum.");
+        } else {
+            System.out.println("Le cerisier " + getId() + " n'a pas de parfum.");
+        }
+    }
   
 }
