@@ -1,7 +1,7 @@
 package trees;
 /**
  * Classe représentant un Érable.
- */
+ */  
 
 public class Maple extends Tree {
     

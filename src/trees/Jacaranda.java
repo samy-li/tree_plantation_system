@@ -2,6 +2,7 @@ package trees;
 
 public class Jacaranda extends Tree {
     private String flowerColor;
+    private String leafShape;
     
     /**
      * Constructeur de la classe JacarandaTree.
@@ -28,5 +29,7 @@ public class Jacaranda extends Tree {
     /**
      * Décrit la forme des feuilles du jacaranda.
      */
-    public void describeLeaves() {}
+    public void describeLeaves() {
+        System.out.println("Les feuilles du jacaranda " + getId() + " ont une forme " + leafShape + ".");
+    }
 }
