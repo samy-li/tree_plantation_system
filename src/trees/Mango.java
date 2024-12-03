@@ -9,5 +9,11 @@ public class Mango extends Tree {
         }
         this.fruitSize = fruitSize;
     }
-    public double getFruitSize() {}
-}
+    public void setFruitSize(double fruitSize) {
+        if (fruitSize < 0) {
+            throw new IllegalArgumentException("La taille des fruits doit être positive.");
+        }
+        this.fruitSize = fruitSize;
+    }
+    }
+
