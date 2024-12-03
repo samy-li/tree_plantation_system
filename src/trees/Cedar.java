@@ -1,5 +1,5 @@
 package trees;
 
-public class Cedar {
-    
+public class Cedar extends tree {
+    private String woodAroma;
 }
