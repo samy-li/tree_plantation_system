@@ -13,5 +13,7 @@ public class JapaneseMaple extends Tree {
      /**
      * Affiche la couleur des feuilles de l'érable japonais.
      */
-    public void displayLeafColor(){}
+    public void displayLeafColor(){
+        System.out.println("L'érable japonais " + getId() + " a des feuilles de couleur " + leafColor + ".");
+    }
 }
