@@ -22,6 +22,9 @@ public class Fir extends Tree {
         this.usedForHolidays = usedForHolidays;
         this.needleLength = needleLength;
     }
+     /**
+     * Simule l'utilisation du sapin pour les décorations de Noël.
+     */
     public void decorateForHolidays(){
         if (usedForHolidays) {
             System.out.println("Le sapin " + getId() + " est utilisé pour les décorations de Noël.");
