@@ -8,5 +8,11 @@ public class Maple extends Tree {
             super(id, "Érable", postalCode, height, age, "Printemps", condition);
             this.producesSap = producesSap;
     }
-    public void produceSap(){}
+    public void produceSap(){
+        if (producesSap) {
+            System.out.println("L'érable " + getId() + " produit de la sève.");
+        } else {
+            System.out.println("L'érable " + getId() + " ne produit pas de sève.");
+        }
+    }
 }
