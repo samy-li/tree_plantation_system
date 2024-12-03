@@ -1,4 +1,7 @@
 package trees;
+/**
+ * Classe représentant un Orme.
+ */
 
 public class Elm extends Tree {
     private int shadeCoverage;
@@ -25,6 +28,9 @@ public class Elm extends Tree {
     public void provideShade(){
         System.out.println("L'orme " + getId() + " couvre une zone de " + shadeCoverage + " m² avec son ombre.");
     }
+    /**
+     * Simule la chute des feuilles de l'orme.
+     */
     public void dropLeaves() {
         System.out.println("L'orme " + getId() + " a laissé tomber des feuilles de taille " + leafSize + " cm.");
     }
