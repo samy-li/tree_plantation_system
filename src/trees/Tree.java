@@ -44,8 +44,8 @@ public abstract class Tree {
         public String getSeason() {
             return season;
         }
-        public String getEtat() {
-            return etat;
+        public String getcindition() {
+            return condition;
         }
       /* Affiche les informations générales de l'arbre.
      */  
