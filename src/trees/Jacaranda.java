@@ -1,5 +1,8 @@
 package trees;
 
-public class Jacaranda {
+public class Jacaranda extends Tree {
+    private String flowerColor;
+    private String leafShape;
+
     
 }
