@@ -6,5 +6,8 @@ package trees;
 public class JapaneseMaple extends Tree {
     private String leafColor;
 
-    
+    public JapaneseMaple(int id, String postalCode, double height, int age, String condition, String leafColor){
+        super(id, "Érable Japonais", postalCode, height, age, "Automne", condition);
+        this.leafColor = leafColor;
+    }
 }
