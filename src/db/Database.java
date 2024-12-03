@@ -61,6 +61,30 @@ public ArrayList<Tree> loadTreesFromCSV(String path){
 }
 
 
+@Override
+public ArrayList<Utilisateur> loadUsersFromCSV(String path)  {
+        ArrayList<Utilisateur> users = new ArrayList<>();
+        try (BufferedReader bufferedReader = new BufferedReader(new FileReader(path))){
+            String line;
+            bufferedReader.readLine();
+            while ((line = bufferedReader.readLine()) != null) {
+                String[] data = line.split(",");
+                String nomUtilisateur = data[0].trim();
+                String motDePasse = data[1].trim();
+                String role = data[2].trim();
+
+                users.add(new Utilisateur(nomUtilisateur, motDePasse, role));
+
+            }
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return users;
+
+    }
+
+
  @Override 
     public ArrayList<Task> loadTasksFromCSV(String path)  {
         ArrayList<Task> tasks = new ArrayList<>();
