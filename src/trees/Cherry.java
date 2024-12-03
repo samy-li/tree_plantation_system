@@ -18,5 +18,7 @@ public class Cherry extends Tree{
             System.out.println("Le cerisier " + getId() + " n'a pas de parfum.");
         }
     }
-  
+    public void uniqueAction() {
+        diffuseParfum();
+    }
 }
