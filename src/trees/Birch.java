@@ -23,4 +23,5 @@ public class Birch extends Tree{
         System.out.println("Le bouleau " + getId() + " ne résiste pas bien au froid.");
     }
 
-}}
+}
+public void uniqueAction()}
