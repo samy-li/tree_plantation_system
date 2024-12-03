@@ -24,4 +24,6 @@ public class Birch extends Tree{
     }
 
 }
-public void uniqueAction()}
+public void uniqueAction(){
+shedBark();
+        testColdResistance();}
