@@ -1,6 +1,6 @@
 package trees;
 
-public class Cedar extends tree {
+public class Cedar extends Tree {
     private String woodAroma;
     /**
      * Constructeur de la classe CedarTree.
@@ -16,5 +16,5 @@ public class Cedar extends tree {
         super(id, "Cèdre", postalCode, height, age, "Automne", condition);
         this.woodAroma = woodAroma;
     }
-
+    public void describeAroma(){}
 }
