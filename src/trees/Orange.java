@@ -1,5 +1,7 @@
 package trees;
 
-public class Orange {
+public class Orange extends Tree {
+    private int annualYield;
+    private String fruitQuality;
     
 }
