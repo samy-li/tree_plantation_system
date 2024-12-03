@@ -11,6 +11,8 @@ public class Jacaranda extends Tree {
     /**
      * Simule la floraison du jacaranda.
      */
-    public void flower(){}
+    public void flower(){
+        System.out.println("Le jacaranda " + getId() + " fleurit avec des fleurs de couleur " + flowerColor + ".");
+    }
     
 }
