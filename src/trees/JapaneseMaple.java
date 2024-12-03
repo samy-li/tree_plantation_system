@@ -10,4 +10,8 @@ public class JapaneseMaple extends Tree {
         super(id, "Érable Japonais", postalCode, height, age, "Automne", condition);
         this.leafColor = leafColor;
     }
+     /**
+     * Affiche la couleur des feuilles de l'érable japonais.
+     */
+    public void displayLeafColor(){}
 }
