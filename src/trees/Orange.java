@@ -8,6 +8,6 @@ public class Orange extends Tree {
         this.annualYield = annualYield;
         this.fruitQuality = fruitQuality;
     }
-
+    public void harvestOranges() {}
     
 }
