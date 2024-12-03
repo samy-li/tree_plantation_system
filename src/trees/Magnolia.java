@@ -12,5 +12,7 @@ public class Magnolia extends Tree {
      /**
      * Simule la floraison du magnolia.
      */
-    public void bloom(){}
+    public void bloom(){
+        System.out.println("Le magnolia " + getId() + " fleurit avec des fleurs de couleur " + flowerColor );
+    }
 }
