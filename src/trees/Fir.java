@@ -6,6 +6,17 @@ package trees;
 public class Fir extends Tree {
     private boolean usedForHolidays;
     private double needleLength;
+     /**
+     * Constructeur de la classe FirTree.
+     *
+     * @param id L'identifiant unique de l'arbre.
+     * @param postalCode Le code postal où le sapin est localisé.
+     * @param height La hauteur du sapin en mètres.
+     * @param age L'âge du sapin en années.
+     * @param condition L'état du sapin 
+     * @param usedForHolidays Indique si le sapin est utilisé pour les décorations de Noël.
+     * @param needleLength La longueur des aiguilles en cm.
+     */
     public Fir(int id, String postalCode, double height, int age, String condition, boolean usedForHolidays, double needleLength){
         super(id, "Sapin", postalCode, height, age, "Hiver", condition);
         this.usedForHolidays = usedForHolidays;
