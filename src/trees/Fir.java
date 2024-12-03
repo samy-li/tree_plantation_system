@@ -22,5 +22,6 @@ public class Fir extends Tree {
         this.usedForHolidays = usedForHolidays;
         this.needleLength = needleLength;
     }
+    public void decorateForHolidays(){}
 }
 
