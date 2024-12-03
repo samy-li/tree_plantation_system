@@ -14,6 +14,6 @@ public class Birch extends Tree{
     public void shedBark() {
         System.out.println("Le bouleau " + getId() + " perd son écorce avec une texture " + barkTexture + ".");
     }
-
+    public void testColdResistance() {}
     
 }
