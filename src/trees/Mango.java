@@ -9,4 +9,5 @@ public class Mango extends Tree {
         }
         this.fruitSize = fruitSize;
     }
+    public double getFruitSize() {}
 }
