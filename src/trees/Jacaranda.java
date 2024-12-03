@@ -14,5 +14,8 @@ public class Jacaranda extends Tree {
     public void flower(){
         System.out.println("Le jacaranda " + getId() + " fleurit avec des fleurs de couleur " + flowerColor + ".");
     }
-    
+    /**
+     * Décrit la forme des feuilles du jacaranda.
+     */
+    public void describeLeaves() {}
 }
