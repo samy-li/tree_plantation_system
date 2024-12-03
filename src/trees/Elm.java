@@ -19,5 +19,7 @@ public class Elm extends Tree {
         this.shadeCoverage = shadeCoverage;
         this.leafSize = leafSize;
     }
-    public void provideShade(){}
+    public void provideShade(){
+        System.out.println("L'orme " + getId() + " couvre une zone de " + shadeCoverage + " m² avec son ombre.");
+    }
 }
