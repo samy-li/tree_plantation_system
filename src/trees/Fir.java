@@ -32,5 +32,6 @@ public class Fir extends Tree {
             System.out.println("Le sapin " + getId() + " n'est pas utilisé pour les décorations de Noël.");
         }
     }
+    public void measureNeedles(){}
 }
 
