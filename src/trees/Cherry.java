@@ -1,8 +1,13 @@
 package trees;
 
-public class Cherry {
+public class Cherry extends Tree{
     private String bloomingSeason;
     private boolean isFragrant;
     private int petalCount;
-    public Cherry(int id, String postalCode, double height, int age, String condition, String bloomingSeason, boolean isFragrant, int petalCount){}
+    public Cherry(int id, String postalCode, double height, int age, String condition, String bloomingSeason, boolean isFragrant, int petalCount){
+        super(id, "Ceriser", postalCode, height, age, bloomingSeason, condition);
+        this.bloomingSeason = bloomingSeason;
+        this.isFragrant = isFragrant;
+        this.petalCount = petalCount;
+    }
 }
