@@ -9,12 +9,19 @@ public class Mango extends Tree {
         }
         this.fruitSize = fruitSize;
     }
+
     public void setFruitSize(double fruitSize) {
         if (fruitSize < 0) {
             throw new IllegalArgumentException("La taille des fruits doit être positive.");
         }
         this.fruitSize = fruitSize;
     }
+    public double getFruitSize(){
+        return fruitSize;
+    }
+    /**
+     * Simule la production de mangues par le manguier.
+     */
     public void produceMangoes(){
         System.out.println("Le manguier ID: " + getId() + " produit des mangues de " + fruitSize + " grammes.");
     }
