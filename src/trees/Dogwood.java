@@ -1,5 +1,6 @@
 package trees;
 
-public class Dogwood {
+public class Dogwood extends Tree {
+    private String barkColor;
     
 }
