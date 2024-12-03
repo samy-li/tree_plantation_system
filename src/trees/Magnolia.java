@@ -5,5 +5,8 @@ package trees;
 
 public class Magnolia extends Tree {
     private String flowerColor;
-    public Magnolia(){}
+    public Magnolia(int id, String postalCode, double height, int age, String condition, String flowerColor){
+        super(id, "Magnolia", postalCode, height, age, "Printemps", condition);
+        this.flowerColor = flowerColor;
+    }
 }
