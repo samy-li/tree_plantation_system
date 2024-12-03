@@ -10,4 +10,7 @@ public class Cherry extends Tree{
         this.isFragrant = isFragrant;
         this.petalCount = petalCount;
     }
+    
+    public void diffuseParfum(){}
+  
 }
