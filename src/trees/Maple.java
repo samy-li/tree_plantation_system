@@ -1,5 +1,6 @@
 package trees;
 
-public class Maple {
+public class Maple extends Tree {
     
+    private boolean producesSap;
 }
