@@ -8,6 +8,8 @@ public class Orange extends Tree {
         this.annualYield = annualYield;
         this.fruitQuality = fruitQuality;
     }
-    public void harvestOranges() {}
+    public void harvestOranges() {
+        System.out.println("L'oranger " + getId() + " a produit " + annualYield + " kg d'oranges de qualité " + fruitQuality + ".");
+    }
     
 }
