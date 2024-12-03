@@ -20,6 +20,8 @@ public class Dogwood extends Tree {
         /**
      * Décrit la couleur de l'écorce.
      */
-    public void describeBark() {  }
+    public void describeBark() {
+        System.out.println("Le cornouiller " + getId() + " a une écorce de couleur " + barkColor + ".");
+      }
     
 }
