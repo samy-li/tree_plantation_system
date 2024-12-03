@@ -8,4 +8,5 @@ public class Maple extends Tree {
             super(id, "Érable", postalCode, height, age, "Printemps", condition);
             this.producesSap = producesSap;
     }
+    public void produceSap(){}
 }
