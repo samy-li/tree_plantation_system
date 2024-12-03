@@ -15,5 +15,8 @@ public class Mango extends Tree {
         }
         this.fruitSize = fruitSize;
     }
+    public void produceMangoes(){
+        System.out.println("Le manguier ID: " + getId() + " produit des mangues de " + fruitSize + " grammes.");
+    }
     }
 
