@@ -19,4 +19,5 @@ public class Elm extends Tree {
         this.shadeCoverage = shadeCoverage;
         this.leafSize = leafSize;
     }
+    public void provideShade(){}
 }
