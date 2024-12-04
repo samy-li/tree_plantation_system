@@ -105,11 +105,13 @@ public class Organization {
      */
     @Override
     public String toString() {
-        return "Organization{" +
-                "Nom organization='" + this.name + '\'' +
-                ", nombre de membres: " + this.volunteers.size() +
-                ", nombre d'arbres plantés: " + this.getNumberOfPlantedTrees()+
-                '}';
+       return "Organisation{" + "\n" +
+                "ID de l'organisation: " + this.getId() + "\n" +
+                "Nom organisation: " + this.name + '\n' +
+                "Nombre d'équipes: " + this.teams.size() + '\n' +
+                "Nombre de membres (volontaires et employés): " + this.members.size() + "\n" +
+                "Nombre d'arbres surveillès et plantés: " + "this.getNumberOfPlantedTrees()" + "\n" +
+                "}\n";
     }
 
 }
