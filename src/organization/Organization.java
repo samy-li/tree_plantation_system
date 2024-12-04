@@ -39,8 +39,8 @@ public class Organization {
      *
      * @param volunteer Le volontaire à ajouter.
      */
-    public void addVolunteer(Volunteer volunteer){
-        this.volunteers.add(volunteer);
+    public void addMember(Member member){
+        this.members.add(member);
     }
 
 
