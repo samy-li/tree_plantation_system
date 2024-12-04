@@ -1,4 +1,4 @@
-package authentification;
+package authentication;
 
 
 import java.io.BufferedReader;
