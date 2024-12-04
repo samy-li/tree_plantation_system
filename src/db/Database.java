@@ -44,7 +44,7 @@ public class Database implements Loadable{
 
 
     @Override
-public ArrayList<Tree> loadTreesFromCSV(String path){
+    public ArrayList<Tree> loadTreesFromCSV(String path){
     ArrayList<Tree> trees = new ArrayList<>();
     try (BufferedReader bufferedReader = new BufferedReader(new FileReader(path))){
         String line;
@@ -65,7 +65,7 @@ public ArrayList<Tree> loadTreesFromCSV(String path){
         }
 
     } catch (IOException e) {
-        throw new RuntimeException(e);
+        System.err.println("Erreur: impossible d'ouvrir le fichier");
     }
     return trees;
 
