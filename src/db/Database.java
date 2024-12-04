@@ -1,8 +1,8 @@
 package db;
 
-import plantingSystem.Organisation;
-import treeTypes.Task;
-import treeTypes.Tree;
+import organization.Organization;
+import trees.Task;
+import trees.Tree;
 import users.Member;
 import users.Team;
 import users.User;
