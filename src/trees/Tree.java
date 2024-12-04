@@ -11,7 +11,7 @@ public abstract class Tree {
     private  double height;
     private  int age;
     private String season;
-    private String etat;
+    private String condition;
     private static final String DEFAULT_FILE_PATH = "C:\\Users\\PC\\Desktop\\projet 2\\mgl-7010-projet-2\\src\\trees";
     public Tree(int id, String type, String postalCode, double height, int age, String season, String condition){
         this.id = id;
@@ -20,7 +20,7 @@ public abstract class Tree {
         this.height = height;
         this.age = age;
         this.season = season;
-        this.etat = condition;
+        this.condition = condition;
 
     }
         // Getters et setters pour les attributs
@@ -44,8 +44,8 @@ public abstract class Tree {
         public String getSeason() {
             return season;
         }
-        public String getEtat() {
-            return etat;
+        public String getcindition() {
+            return condition;
         }
       /* Affiche les informations générales de l'arbre.
      */  
@@ -53,4 +53,4 @@ public abstract class Tree {
         System.out.println("ID: " + id + ", Type: " + type + ", Code Postal: " + postalCode +
         ", Hauteur: " + height + " m, Âge: " + age + " ans, Saison: " + season + ", État: " + condition);
     } 
-    
+}
