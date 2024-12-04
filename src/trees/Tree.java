@@ -28,8 +28,8 @@ public class Tree {
         this.tasks = new ArrayList<>();
     }
         // Getters et setters pour les attributs
-        public int getId() {
-            return id;
+        public int getTreeId() {
+            return this.id;
         }
         public String getType() {
             return type;
