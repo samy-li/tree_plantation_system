@@ -1,9 +1,10 @@
 package organization;
 
 import trees.Tree;
-import db.DataBase;
+import db.Database;
 import users.Member;
 import users.Team;
+import users.Volunteer;
 import java.util.ArrayList;
 
 /**
