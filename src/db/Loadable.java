@@ -1,10 +1,9 @@
 package db;
 
-import treeTypes.Task;
-import treeTypes.Tree;
-import utilisateurs.Member;
-import utilisateurs.Team;
-
+import trees.Task;
+import trees.Tree;
+import users.Member;
+import users.Team;
 import java.util.ArrayList;
 
 public interface Loadable {
