@@ -89,7 +89,7 @@ public ArrayList<Utilisateur> loadUsersFromCSV(String path)  {
             }
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.err.println("Erreur: impossible d'ouvrir le fichier");
         }
         return users;
 
