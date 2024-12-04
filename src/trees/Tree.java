@@ -26,8 +26,6 @@ public class Tree {
         this.season = season;
         this.condition = condition;
         this.tasks = new ArrayList<>();
-        
-
     }
         // Getters et setters pour les attributs
         public int getId() {
