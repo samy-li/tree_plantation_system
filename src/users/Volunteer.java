@@ -1,6 +1,7 @@
 package users;
 
 
+import trees.Tree;
 import java.util.ArrayList;
 
 /**
