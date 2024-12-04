@@ -1,6 +1,6 @@
 package users;
 
-import db.DataBase;
+import db.Database;
 import trees.Tree;
 import java.util.ArrayList;
 import java.util.List;
