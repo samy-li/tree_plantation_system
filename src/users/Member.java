@@ -1,5 +1,9 @@
 package users;
 
+
+import trees.Tree;
+import java.util.ArrayList;
+
 public class Member {
     private int id;
     private String name;
