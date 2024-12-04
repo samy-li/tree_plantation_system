@@ -60,7 +60,7 @@ public class Organization {
      *
      * @return Le nombre total d'arbres plantés.
      */
-    private int getNumberOfPlantedTrees() {
+   /* private int getNumberOfPlantedTrees() {
         int count = 0;
         for(Volunteer volunteer:this.volunteers){
             if(volunteer.getPlantedTrees() != null){
@@ -68,7 +68,7 @@ public class Organization {
             }
         }
         return count;
-    }
+    }*/
 
 
     /**
