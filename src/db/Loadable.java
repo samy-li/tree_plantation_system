@@ -37,6 +37,8 @@ public interface Loadable {
      */
     ArrayList<Tree> loadTreesFromCSV(String path);
 
+    ArrayList<User> loadUsersFromCSV(String path);
+
     /**
      * Charge les tâches depuis un fichier CSV.
      *
@@ -53,11 +55,7 @@ public interface Loadable {
      */
     ArrayList<Organization> loadOrganizationsFromCSV(String path);
 
-    /**
-     * Charge les utilisateurs depuis un fichier CSV.
-     *
-     * @param path Chemin du fichier CSV.
-     * @return Une liste d'objets Utilisateur.
-     */
-    ArrayList<User> loadUsersFromCSV(String path);
+
+
+
 }
