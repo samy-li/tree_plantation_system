@@ -45,12 +45,12 @@ public class Organization {
 
 
     /**
-     * Retourne la liste des volontaires d'une organization.
+     * Retourne la liste des membres d'une organization.
      *
-     * @return Une liste des volontaires membres.
+     * @return Une liste de Member.
      */
-    public ArrayList<Volunteer> getVolunteers(){
-        return this.volunteers;
+    public ArrayList<Member> getMembers(){
+        return this.members;
     }
 
 
