@@ -53,8 +53,14 @@ public class Tree {
         }
       /* Affiche les informations générales de l'arbre.
      */  
-    public void displayInfo(){
-        System.out.println("ID: " + id + ", Type: " + type + ", Code Postal: " + postalCode +
-        ", Hauteur: " + height + " m, Âge: " + age + " ans, Saison: " + season + ", État: " + condition);
+
+
+   /**
+     * Retourne les détails de l'arbre sous forme de chaîne de caractères.
+     *
+     * @return Les détails de l'arbre incluant le type, l'âge et la hauteur.
+     */
+    public String afficherDetails() {
+        return "ID: " + this.getTreeId() +" Type: " + type + ", Âge: " + age + " ans, Hauteur: " + height;
     } 
 }
