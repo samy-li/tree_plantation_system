@@ -6,6 +6,8 @@ public class Pine extends Tree {
         super(id, "Pin", postalCode, height, age, "Hiver", condition);
         this.coneCount = coneCount;
     }
-    public void dropCones() {}
+    public void dropCones() {
+        System.out.println("Le pin " + getId() + " laisse tomber " + coneCount + " pommes de pin.");
+    }
 
 }
