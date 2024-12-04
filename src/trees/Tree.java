@@ -6,7 +6,7 @@ import java.util.List;
 
 public class Tree {
 
-    
+
     private int id;
     private String type;
     private String postalCode;
@@ -25,6 +25,7 @@ public class Tree {
         this.age = age;
         this.season = season;
         this.condition = condition;
+        this.tasks = new ArrayList<>();
         
 
     }
