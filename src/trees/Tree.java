@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Tree {
+
+    
     private int id;
     private String type;
     private String postalCode;
@@ -12,7 +14,9 @@ public class Tree {
     private  int age;
     private String season;
     private String condition;
-    private static final String DEFAULT_FILE_PATH = "C:\\Users\\PC\\Desktop\\projet 2\\mgl-7010-projet-2\\src\\trees";
+    private ArrayList<Task> tasks;
+
+
     public Tree(int id, String type, String postalCode, double height, int age, String season, String condition){
         this.id = id;
         this.type = type;
@@ -21,6 +25,7 @@ public class Tree {
         this.age = age;
         this.season = season;
         this.condition = condition;
+        
 
     }
         // Getters et setters pour les attributs
