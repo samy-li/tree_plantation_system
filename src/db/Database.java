@@ -1,8 +1,8 @@
 package db;
 
-import plantingSystem.Organisation;
-import treeTypes.Task;
-import treeTypes.Tree;
+import organization.Organization;
+import trees.Task;
+import trees.Tree;
 import users.Member;
 import users.Team;
 import users.User;
@@ -44,7 +44,7 @@ public class Database implements Loadable{
 
 
     @Override
-public ArrayList<Tree> loadTreesFromCSV(String path){
+    public ArrayList<Tree> loadTreesFromCSV(String path){
     ArrayList<Tree> trees = new ArrayList<>();
     try (BufferedReader bufferedReader = new BufferedReader(new FileReader(path))){
         String line;
@@ -65,7 +65,7 @@ public ArrayList<Tree> loadTreesFromCSV(String path){
         }
 
     } catch (IOException e) {
-        throw new RuntimeException(e);
+        System.err.println("Erreur: impossible d'ouvrir le fichier");
     }
     return trees;
 
@@ -89,7 +89,7 @@ public ArrayList<Utilisateur> loadUsersFromCSV(String path)  {
             }
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.err.println("Erreur: impossible d'ouvrir le fichier");
         }
         return users;
 
@@ -126,7 +126,7 @@ public ArrayList<Utilisateur> loadUsersFromCSV(String path)  {
         }
 
     } catch (IOException e) {
-        throw new RuntimeException(e);
+        System.err.println("Erreur: impossible d'ouvrir le fichier");
     }
     return tasks;
 }
@@ -152,7 +152,7 @@ public ArrayList<Organisation> loadOrganizationsFromCSV(String path){
         }
 
     } catch (IOException e) {
-        throw new RuntimeException(e);
+        System.err.println("Erreur: impossible d'ouvrir le fichier");
     }
     return organisations;
 
@@ -178,12 +178,9 @@ public ArrayList<Member> loadMembersFromCSV(String path) {
             }
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.err.println("Erreur: impossible d'ouvrir le fichier");
         }
         return members;
 
     }
-}
-
-
 }

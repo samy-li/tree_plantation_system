@@ -1,10 +1,11 @@
 package db;
 
-import treeTypes.Task;
-import treeTypes.Tree;
-import utilisateurs.Member;
-import utilisateurs.Team;
-
+import trees.Task;
+import trees.Tree;
+import users.Member;
+import users.Team;
+import organization.Organization;
+import users.User;
 import java.util.ArrayList;
 
 public interface Loadable {
@@ -12,6 +13,6 @@ public interface Loadable {
     ArrayList<Member> loadMembersFromCSV(String path);
     ArrayList<Tree> loadTreesFromCSV(String path);
     ArrayList<Task> loadTasksFromCSV(String path);
-    ArrayList<Organisation> loadOrganizationsFromCSV(String path);
-    ArrayList<Utilisateur> loadUsersFromCSV(String path);
+    ArrayList<Organization> loadOrganizationsFromCSV(String path);
+    ArrayList<User> loadUsersFromCSV(String path);
 }
