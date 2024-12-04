@@ -48,7 +48,7 @@ public class Tree {
         public String getSeason() {
             return season;
         }
-        public String getcindition() {
+        public String getCondition() {
             return condition;
         }
       /* Affiche les informations générales de l'arbre.
