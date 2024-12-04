@@ -152,7 +152,7 @@ public ArrayList<Organisation> loadOrganizationsFromCSV(String path){
         }
 
     } catch (IOException e) {
-        throw new RuntimeException(e);
+        System.err.println("Erreur: impossible d'ouvrir le fichier");
     }
     return organisations;
 
