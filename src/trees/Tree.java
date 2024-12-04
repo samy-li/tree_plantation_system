@@ -4,7 +4,7 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Tree {
+public class Tree {
     private int id;
     private String type;
     private String postalCode;
