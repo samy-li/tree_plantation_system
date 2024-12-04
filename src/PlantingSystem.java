@@ -1,5 +1,10 @@
+import organization.Organization;
+import trees.Tree;
+import trees.Task;
+import users.Member;
+import users.Team;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Objects;
 import java.util.Scanner;
 
 public class PlantingSystem {
