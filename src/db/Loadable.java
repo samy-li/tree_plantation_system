@@ -59,5 +59,5 @@ public interface Loadable {
      * @param path Chemin du fichier CSV.
      * @return Une liste d'objets Utilisateur.
      */
-    ArrayList<Utilisateur> loadUsersFromCSV(String path);
+    ArrayList<User> loadUsersFromCSV(String path);
 }
