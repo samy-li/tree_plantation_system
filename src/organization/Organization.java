@@ -98,6 +98,11 @@ public class Organization {
     }
 
 
+    public ArrayList<Team> getTeams() {
+        return teams;
+    }
+
+
     /**
      * Retourne les informations d'une Organization.
      *
