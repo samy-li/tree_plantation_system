@@ -99,6 +99,23 @@ public class Organization {
     }
 
 
+    public String getAddress() {
+        return address;
+    }
+
+
+    public String getTelNumber() {
+        return telNumber;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public int getId() {
+        return id;
+    }
+
     public ArrayList<Team> getTeams() {
         return teams;
     }
