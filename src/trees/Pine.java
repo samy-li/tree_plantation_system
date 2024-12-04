@@ -1,5 +1,6 @@
 package trees;
 
-public class Pine {
+public class Pine extends Tree {
+    private int coneCount;
     
 }
