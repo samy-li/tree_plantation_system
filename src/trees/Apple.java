@@ -4,7 +4,7 @@ public class Apple extends Tree  {
     private int fruitCount;
 
     /**
-     * Constructeur de la classe AppleTree.
+     * Constructeur de la classe Apple
      *
      * @param id L'identifiant unique de l'arbre.
      * @param postalCode Le code postal où le pommier est localisé.
