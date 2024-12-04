@@ -13,6 +13,8 @@ package trees;
      * @param barkColor La couleur de l'écorce.
      */
 public class Dogwood extends Tree {
+    
+    private String flowerColor; // Couleur des fleurs
     private String barkColor;
     public Dogwood (int id, String postalCode, double height, int age, String condition, String barkColor){
         super(id, "Cornouiller", postalCode, height, age, "Printemps", condition);
@@ -23,5 +25,10 @@ public class Dogwood extends Tree {
     public void describeBark() {
         System.out.println("Le cornouiller " + getId() + " a une écorce de couleur " + barkColor + ".");
       }
-    
+     /**
+     * Simule la floraison du cornouiller et affiche la couleur de ses fleurs.
+     */
+    public void flower() {
+        System.out.println("Le cornouiller " + getId() + " est en pleine floraison avec des fleurs de couleur " + flowerColor + ".");
+    }
 }
