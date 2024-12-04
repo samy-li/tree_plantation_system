@@ -1,7 +1,13 @@
+package organization;
+
+import trees.Tree;
+import db.DataBase;
+import users.Member;
+import users.Team;
 import java.util.ArrayList;
 
 /**
- * Cette classe représente una organization.
+ * Cette classe représente una organisation.
  */
 public class Organization {
     private String name;
