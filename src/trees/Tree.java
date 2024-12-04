@@ -4,7 +4,9 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Tree {
+public class Tree {
+
+
     private int id;
     private String type;
     private String postalCode;
@@ -12,7 +14,9 @@ public abstract class Tree {
     private  int age;
     private String season;
     private String condition;
-    private static final String DEFAULT_FILE_PATH = "C:\\Users\\PC\\Desktop\\projet 2\\mgl-7010-projet-2\\src\\trees";
+    private ArrayList<Task> tasks;
+
+
     public Tree(int id, String type, String postalCode, double height, int age, String season, String condition){
         this.id = id;
         this.type = type;
@@ -21,11 +25,11 @@ public abstract class Tree {
         this.age = age;
         this.season = season;
         this.condition = condition;
-
+        this.tasks = new ArrayList<>();
     }
         // Getters et setters pour les attributs
-        public int getId() {
-            return id;
+        public int getTreeId() {
+            return this.id;
         }
         public String getType() {
             return type;
@@ -44,13 +48,19 @@ public abstract class Tree {
         public String getSeason() {
             return season;
         }
-        public String getcindition() {
+        public String getCondition() {
             return condition;
         }
       /* Affiche les informations générales de l'arbre.
      */  
-    public void displayInfo(){
-        System.out.println("ID: " + id + ", Type: " + type + ", Code Postal: " + postalCode +
-        ", Hauteur: " + height + " m, Âge: " + age + " ans, Saison: " + season + ", État: " + condition);
+
+
+   /**
+     * Retourne les détails de l'arbre sous forme de chaîne de caractères.
+     *
+     * @return Les détails de l'arbre incluant le type, l'âge et la hauteur.
+     */
+    public String afficherDetails() {
+        return "ID: " + this.getTreeId() +" Type: " + type + ", Âge: " + age + " ans, Hauteur: " + height;
     } 
 }
