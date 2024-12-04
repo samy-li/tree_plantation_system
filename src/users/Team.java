@@ -54,12 +54,6 @@ public class Team {
     }
 
 
-    private ArrayList<Member> getMembersFromCSV() {
-        ArrayList<Member> members = new ArrayList<>();
-        DataBase csvLoader = new DataBase();
-        return csvLoader.loadTeamMembersFromCSV(this.id);
-    }
-
     public void addMember(Member member) {
         this.teamMembers.add(member);
     }
