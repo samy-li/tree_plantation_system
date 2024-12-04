@@ -1,40 +1,56 @@
+package organization;
+
+import trees.Tree;
+import db.DataBase;
+import users.Member;
+import users.Team;
 import java.util.ArrayList;
 
 /**
- * Cette classe représente una organization.
+ * Cette classe représente una organisation.
  */
 public class Organization {
+    private int id;
     private String name;
-    private ArrayList<Volunteer> volunteers;
+    private String address;
+    private String telNumber;
+    private String email;
+    private ArrayList<Member> members;
+    private ArrayList<Team> teams;
 
     /**
      * Constructeur pour initialiser une organization avec un nom.
      *
      * @param name Le nom de l'organization.
      */
-    public Organization(String name){
+    public Organization(int id, String name, String address, String telNumber, String email){
+        this.id = id;
         this.name = name;
-        this.volunteers = new ArrayList<>();
+        this.address = address;
+        this.telNumber = telNumber;
+        this.email = email;
+        this.members = new ArrayList<>();
+        this.teams = new ArrayList<>();
 
     }
 
     /**
      * Ajoute un volontaire à l'organization.
      *
-     * @param volunteer Le volontaire à ajouter.
+     * @param member Le membre à ajouter.
      */
-    public void addVolunteer(Volunteer volunteer){
-        this.volunteers.add(volunteer);
+    public void addMember(Member member){
+        this.members.add(member);
     }
 
 
     /**
-     * Retourne la liste des volontaires d'une organization.
+     * Retourne la liste des membres d'une organization.
      *
-     * @return Une liste des volontaires membres.
+     * @return Une liste de Member.
      */
-    public ArrayList<Volunteer> getVolunteers(){
-        return this.volunteers;
+    public ArrayList<Member> getMembers(){
+        return this.members;
     }
 
 
@@ -82,6 +98,11 @@ public class Organization {
     }
 
 
+    public ArrayList<Team> getTeams() {
+        return teams;
+    }
+
+
     /**
      * Retourne les informations d'une Organization.
      *
@@ -89,11 +110,13 @@ public class Organization {
      */
     @Override
     public String toString() {
-        return "Organization{" +
-                "Nom organization='" + this.name + '\'' +
-                ", nombre de membres: " + this.volunteers.size() +
-                ", nombre d'arbres plantés: " + this.getNumberOfPlantedTrees()+
-                '}';
+       return "Organisation{" + "\n" +
+                "ID de l'organisation: " + this.getId() + "\n" +
+                "Nom organisation: " + this.name + '\n' +
+                "Nombre d'équipes: " + this.teams.size() + '\n' +
+                "Nombre de membres (volontaires et employés): " + this.members.size() + "\n" +
+                "Nombre d'arbres surveillès et plantés: " + "this.getNumberOfPlantedTrees()" + "\n" +
+                "}\n";
     }
 
 }
