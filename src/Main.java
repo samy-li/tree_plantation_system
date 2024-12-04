@@ -1,7 +1,7 @@
 import authentification.Authentication;
 import db.DataBase;
-import treeTypes.Task;
-import treeTypes.Tree;
+import trees.Task;
+import trees.Tree;
 import users.Employee;
 import users.Member;
 import users.Team;
