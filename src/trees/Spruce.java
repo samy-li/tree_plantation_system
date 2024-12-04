@@ -28,4 +28,5 @@ public class Spruce extends Tree {
         System.out.println("L'épicéa " + getId() + " produit " + coneProduction + " cônes cette année.");
 
     }
+    public void checkWinterResilience(){}
 }
