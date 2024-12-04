@@ -51,7 +51,7 @@ public interface Loadable {
      * @param path Chemin du fichier CSV.
      * @return Une liste d'objets Organisation.
      */
-    ArrayList<Organisation> loadOrganizationsFromCSV(String path);
+    ArrayList<Organization> loadOrganizationsFromCSV(String path);
 
     /**
      * Charge les utilisateurs depuis un fichier CSV.
