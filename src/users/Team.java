@@ -27,7 +27,7 @@ public class Team {
 
     }
 
-    
+
     public int getId() {
         return id;
     }
@@ -57,4 +57,8 @@ public class Team {
         ArrayList<Member> members = new ArrayList<>();
         DataBase csvLoader = new DataBase();
         return csvLoader.loadTeamMembersFromCSV(this.id);
+    }
+
+     public void addMember(Member member) {
+        this.teamMembers.add(member);
     }
