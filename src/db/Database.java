@@ -89,8 +89,8 @@ public class Database implements Loadable {
 
 
 @Override
-public ArrayList<Utilisateur> loadUsersFromCSV(String path)  {
-        ArrayList<Utilisateur> users = new ArrayList<>();
+public ArrayList<User> loadUsersFromCSV(String path)  {
+        ArrayList<User> users = new ArrayList<>();
         try (BufferedReader bufferedReader = new BufferedReader(new FileReader(path))){
             String line;
             bufferedReader.readLine();  // Ignorer l'en-tête
