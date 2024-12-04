@@ -48,5 +48,11 @@ public class Mango extends Tree {
     public void produceMangoes(){
         System.out.println("Le manguier ID: " + getId() + " produit des mangues de " + fruitSize + " grammes.");
     }
+     /**
+     * Teste l'adaptation climatique du manguier en fonction de la température actuelle.
+     *
+     * @param currentTemperature La température actuelle en °C.
+     */
+    public void testClimateAdaptation(double currentTemperature) {
     }
 
