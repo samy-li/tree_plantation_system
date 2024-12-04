@@ -15,7 +15,7 @@ public class Organization {
     private String address;
     private String telNumber;
     private String email;
-    private ArrayList<Member> volunteers;
+    private ArrayList<Member> members;
     private ArrayList<Team> teams;
 
     /**
@@ -23,9 +23,14 @@ public class Organization {
      *
      * @param name Le nom de l'organization.
      */
-    public Organization(String name){
+    public Organization(int id, String name, String address, String telNumber, String email){
+        this.id = id;
         this.name = name;
-        this.volunteers = new ArrayList<>();
+        this.address = address;
+        this.telNumber = telNumber;
+        this.email = email;
+        this.members = new ArrayList<>();
+        this.teams = new ArrayList<>();
 
     }
 
