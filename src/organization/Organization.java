@@ -76,7 +76,7 @@ public class Organization {
      *
      * @return Une liste des arbres plantés.
      */
-    public ArrayList<Tree> getPlantedTrees(){
+   /* public ArrayList<Tree> getPlantedTrees(){
         ArrayList<Tree> plantedTrees = new ArrayList<>();
         for (Volunteer volunteer:this.volunteers){
             ArrayList<Tree> VolunteerTrees = volunteer.getPlantedTrees();
@@ -86,7 +86,7 @@ public class Organization {
         }
         return plantedTrees;
 
-    }
+    }*/
 
 
     /**
