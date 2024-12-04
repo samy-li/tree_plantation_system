@@ -26,3 +26,35 @@ public class Team {
         this.teamMembers = new ArrayList<>();
 
     }
+
+    
+    public int getId() {
+        return id;
+    }
+
+
+    public String getTeamName() {
+        return teamName;
+    }
+
+
+    public List<Member> getMembers() {
+        return teamMembers;
+    }
+
+
+    public Member getMemberById(int id ) {
+        for(Member member : this.teamMembers) {
+            if(member.getId() == id) {
+                return member;
+            }
+        }
+        return null;
+    }
+
+
+    private ArrayList<Member> getMembersFromCSV(){
+        ArrayList<Member> members = new ArrayList<>();
+        DataBase csvLoader = new DataBase();
+        return csvLoader.loadTeamMembersFromCSV(this.id);
+    }
