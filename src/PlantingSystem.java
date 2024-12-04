@@ -8,36 +8,36 @@ import java.util.Objects;
 import java.util.Scanner;
 
 public class PlantingSystem {
-    private ArrayList<Association> associations;
+    private ArrayList<Organization> organizations;
     private Scanner scanner;
     public PlantingSystem() {
-        this.associations = new ArrayList<>();
+        this.organizations = new ArrayList<>();
         this.scanner = new Scanner(System.in); 
     }
     public void startSystem() {
         boolean exit = false;
         while (!exit) {
             System.out.println("\n--- Système de Plantation d'Arbres ---");
-            System.out.println("1. Ajouter une nouvelle association");
-            System.out.println("2. Ajouter un volontaire à une association");
+            System.out.println("1. Ajouter une nouvelle organization");
+            System.out.println("2. Ajouter un volontaire à une organization");
             System.out.println("3. Planter un arbre");
-            System.out.println("4. Lister tous les arbres plantés par une association");
+            System.out.println("4. Lister tous les arbres plantés par une organization");
             System.out.println("5. Quitter");
             System.out.print("Sélectionnez une option : ");
             int option = scanner.nextInt(); 
             scanner.nextLine(); 
             switch (option) {
                 case 1:
-                    addAssociation();
+                    addOrganization();
                     break;
                 case 2:
-                    addVolunteerToAssociation();
+                    addVolunteerToOrganization();
                     break;
                 case 3:
                     plantTree();
                     break;
                 case 4:
-                    listTreesByAssociation();
+                    listTreesByOrganization();
                     break;
                 case 5:
                     exit = true;
@@ -50,14 +50,14 @@ public class PlantingSystem {
     }
 
     private void plantTree() {
-        System.out.print("Entrez le nom de l'association : ");
-        String associationName = scanner.nextLine();
-        Association association = findAssociation(associationName);
+        System.out.print("Entrez le nom de l'organization : ");
+        String organizationName = scanner.nextLine();
+        Organization organization = findOrganization(organizationName);
 
-        if (association != null) {
+        if (organization != null) {
             System.out.print("Choisissez un volontaire : ");
             String volunteerName = scanner.nextLine();
-            Volunteer volunteer = findVolunteerInAssociation(association, volunteerName);
+            Volunteer volunteer = findVolunteerInOrganization(organization, volunteerName);
 
             if (volunteer != null){
 
@@ -72,24 +72,24 @@ public class PlantingSystem {
                 volunteer.plantTree(type, age, height);
                 System.out.println("Arbre planté par " + volunteer.getName());
             } else {
-                System.out.println("Volontaire non trouvé dans cette association.");
+                System.out.println("Volontaire non trouvé dans cette organization.");
             }
         } else {
-            System.out.println("Association non trouvée.");
+            System.out.println("Organization non trouvée.");
         }
     }
 
-    private Association findAssociation(String name) {
-        for (Association association : associations) {
-            if (association.getName().equalsIgnoreCase(name)) {
-                return association;
+    private Organization findOrganization(String name) {
+        for (Organization organization : organizations) {
+            if (organization.getName().equalsIgnoreCase(name)) {
+                return organization;
             }
         }
         return null;
     }
 
-    private Volunteer findVolunteerInAssociation(Association association, String name) {
-        for (Volunteer volunteer : association.getVolunteers()) {
+    private Volunteer findVolunteerInOrganization(Organization organization, String name) {
+        for (Volunteer volunteer : organization.getVolunteers()) {
             if (volunteer.getName().equalsIgnoreCase(name)) {
                 return volunteer;
             }
@@ -97,63 +97,63 @@ public class PlantingSystem {
         return null;
     }
 
-    private void listTreesByAssociation() {
-        System.out.print("Entrez le nom de l'association : ");
-        String associationName = scanner.nextLine();
-        Association association = findAssociation(associationName);
+    private void listTreesByOrganization() {
+        System.out.print("Entrez le nom de l'organization : ");
+        String organizationName = scanner.nextLine();
+        Organization organization = findOrganization(organizationName);
 
-        if (association != null) {
-            List<Tree> trees = association.getPlantedTrees();
+        if (organization != null) {
+            List<Tree> trees = organization.getPlantedTrees();
             if (trees.isEmpty()) {
-                System.out.println("Aucun arbre planté par cette association.");
+                System.out.println("Aucun arbre planté par cette organization.");
             } else {
-                System.out.println("Arbres plantés par " + association.getName() + ":");
+                System.out.println("Arbres plantés par " + organization.getName() + ":");
                 for (Tree tree : trees) {
                     System.out.println(tree.afficherDetails());
                 }
             }
         } else {
-            System.out.println("Association non trouvée.");
+            System.out.println("Organization non trouvée.");
         }
     }
-    private void addAssociation() {
-        System.out.print("Entrez le nom de l'association : "); // Demander le nom de l'association
+    private void addOrganization() {
+        System.out.print("Entrez le nom de l'organization : "); // Demander le nom de l'organization
             String name = scanner.nextLine(); // Lire le nom
 
-        if (findAssociation(name) != null) {
-            System.out.println("Une association avec ce nom existe déjà. Veuillez choisir un autre nom.");
+        if (findOrganization(name) != null) {
+            System.out.println("Une organization avec ce nom existe déjà. Veuillez choisir un autre nom.");
             return;
         }
-            Association newAssociation = new Association(name); // Créer une nouvelle association
-            associations.add(newAssociation); // Ajouter à la liste des associations
-            System.out.println("Association ajoutée avec succès : " + newAssociation.getName()); // Confirmer l'ajout
+            Organization newOrganization = new Organization(name); // Créer une nouvelle organization
+            organizations.add(newOrganization); // Ajouter à la liste des organizations
+            System.out.println("Organization ajoutée avec succès : " + newOrganization.getName()); // Confirmer l'ajout
     }
-      // Méthode pour ajouter un volontaire à une association spécifique
-      private void addVolunteerToAssociation() { System.out.print("Entrez le nom de l'association : "); // Demander le nom de l'association
-        String associationName = scanner.nextLine(); // Lire le nom de l'association
-        Association association = findAssociation(associationName); // Trouver l'association par nom
-        if (association != null) { // Si l'association est trouvée
+      // Méthode pour ajouter un volontaire à une organization spécifique
+      private void addVolunteerToOrganization() { System.out.print("Entrez le nom de l'organization : "); // Demander le nom de l'organization
+        String organizationName = scanner.nextLine(); // Lire le nom de l'organization
+        Organization organization = findOrganization(organizationName); // Trouver l'organization par nom
+        if (organization != null) { // Si l'organization est trouvée
             System.out.print("Entrez le nom du volontaire : "); // Demander le nom du volontaire
             String volunteerName = scanner.nextLine(); // Lire le nom du membre
-            for (Association assoc : associations) {
+            for (Organization assoc : organizations) {
                 for (Volunteer volunteer : assoc.getVolunteers()) {
                     if (volunteer.getName().equalsIgnoreCase(volunteerName)) {
-                        System.out.println("Ce volontaire est déjà inscrit dans une association.");
+                        System.out.println("Ce volontaire est déjà inscrit dans une organization.");
                         return;
                     }
                 }
             }
-            for (Volunteer volunteer : association.getVolunteers()) {
+            for (Volunteer volunteer : organization.getVolunteers()) {
                 if (volunteer.getName().equalsIgnoreCase(volunteerName)) {
-                    System.out.println("Ce volontaire est déjà inscrit dans cette association.");
+                    System.out.println("Ce volontaire est déjà inscrit dans cette organization.");
                     return;
                 }
             }
             Volunteer newMember = new Volunteer(volunteerName); // Créer un nouveau volunteer
-            association.addVolunteer(newMember); // Ajouter le membre à l'association
+            organization.addVolunteer(newMember); // Ajouter le membre à l'organization
             System.out.println("Volontaire ajouté avec succès : " + newMember.getName()); // Confirmer l'ajout
         } else {
-            System.out.println("Association non trouvée."); // Afficher un message si l'association n'est pas trouvée
+            System.out.println("Organization non trouvée."); // Afficher un message si l'organization n'est pas trouvée
         }}
     public static void main(String[] args) {
         PlantingSystem system = new PlantingSystem();
