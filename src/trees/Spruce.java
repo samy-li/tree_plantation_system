@@ -28,5 +28,14 @@ public class Spruce extends Tree {
         System.out.println("L'épicéa " + getId() + " produit " + coneProduction + " cônes cette année.");
 
     }
-    public void checkWinterResilience(){}
+     /**
+     * Teste la résilience de l'épicéa en hiver en fonction de son état.
+     */
+    public void checkWinterResilience(){
+        if ("Excellent".equalsIgnoreCase(getcindition()) || "Bon".equalsIgnoreCase(getcindition())) {
+            System.out.println("L'épicéa " + getId() + " est résilient face aux conditions hivernales.");
+        } else {
+            System.out.println("L'épicéa " + getId() + " nécessite des soins pour survivre à l'hiver.");
+        }
+    }
 }
