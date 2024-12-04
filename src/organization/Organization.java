@@ -10,8 +10,13 @@ import java.util.ArrayList;
  * Cette classe représente una organisation.
  */
 public class Organization {
+    private int id;
     private String name;
-    private ArrayList<Volunteer> volunteers;
+    private String address;
+    private String telNumber;
+    private String email;
+    private ArrayList<Member> volunteers;
+    private ArrayList<Team> teams;
 
     /**
      * Constructeur pour initialiser une organization avec un nom.
