@@ -6,4 +6,5 @@ public class Spruce extends Tree {
         super(id, "Épicéa", postalCode, height, age, "Hiver", condition);
         this.coneProduction = coneProduction;
     }
+    public void produceCones(){}
 }
