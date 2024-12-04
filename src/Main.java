@@ -1,5 +1,5 @@
-import authentification.Authentication;
-import db.DataBase;
+import authentication.Authentication;
+import db.Database;
 import trees.Task;
 import trees.Tree;
 import users.Employee;
