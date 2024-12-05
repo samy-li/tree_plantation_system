@@ -175,7 +175,7 @@ public class PlantingSystem {
                     System.out.println("+ Type de la tâche: " + task.getTaskName());
                     System.out.println("+ Date d'attribution de la tâche: " + task.getAttrDate());
                     System.out.println("+ Date de finalisation de la tâche: " + (!task.getEndDate().isEmpty() ? task.getEndDate()  : "Pas encore effectuée"));
-                    System.out.println('\n');
+                    System.out.println(' ');
                 }
             } else {
                 System.out.println("Aucune tâche associée à cet arbre.");
