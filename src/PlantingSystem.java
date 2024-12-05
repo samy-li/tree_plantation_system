@@ -17,7 +17,11 @@ public class PlantingSystem {
     ArrayList<Team> teams;
     public PlantingSystem(ArrayList<Member> members, ArrayList<Task> tasks, ArrayList<Tree> trees, ArrayList<Team> teams) {
         this.organizations = new ArrayList<>();
-        this.scanner = new Scanner(System.in); 
+        this.scanner = new Scanner(System.in);
+        this.members = members;
+        this.tasks = tasks;
+        this.trees = trees;
+        this.teams = teams;
     }
     public void startSystem(String role) {
         boolean exit = false;
