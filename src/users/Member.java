@@ -28,5 +28,9 @@ public class Member {
     public String getRole() {
         return role;
     }
+
+    public ArrayList<Tree> getPlantedTrees() {
+        return null;
+    }
 }
 
