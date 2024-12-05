@@ -379,4 +379,13 @@ public class PlantingSystem {
         System.out.println("organisation ajoutée avec succès : " + neworganisation.getName());
     }
 
+    public Organization findOrganizationById(int id) {
+        for (Organization organization : organizations) {
+            if (organization.getId() == id) {
+                return organization;
+            }
+        }
+        return null;
+    }
+
 }
