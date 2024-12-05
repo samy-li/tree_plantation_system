@@ -10,6 +10,10 @@ import java.util.Scanner;
 public class PlantingSystem {
     private ArrayList<Organization> organizations;
     private Scanner scanner;
+    ArrayList<Member> members;
+    ArrayList<Task> tasks;
+    ArrayList<Tree> trees;
+    ArrayList<Team> teams;
     public PlantingSystem() {
         this.organizations = new ArrayList<>();
         this.scanner = new Scanner(System.in); 
