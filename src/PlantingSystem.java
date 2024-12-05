@@ -267,6 +267,15 @@ public class PlantingSystem {
         }
     }
 
+    public Team getTeamById(int teamId) {
+        for(Team t:this.teams){
+            if (t.getId() == teamId) {
+                return t;
+            }
+        }
+        return null;
+    }
+
 
     private void plantTree() {
         System.out.print("Entrez le nom de l'organization : ");
