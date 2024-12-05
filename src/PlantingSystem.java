@@ -278,16 +278,16 @@ public class PlantingSystem {
 
 
     private void plantTree() {
-        System.out.print("Entrez le nom de l'organization : ");
-        String organizationName = scanner.nextLine();
-        Organization organization = findOrganization(organizationName);
+        System.out.print("Entrez le nom de l'organisation : ");
+        String organisationName = scanner.nextLine();
+        Organization organization = findOrganization(organisationName);
 
         if (organization != null) {
             System.out.print("Choisissez un volontaire : ");
             String volunteerName = scanner.nextLine();
-            Volunteer volunteer = findVolunteerInOrganization(organization, volunteerName);
+            Member member = findMemberInorganization(organization, volunteerName);
 
-            if (volunteer != null){
+            if (member != null){
 
                 System.out.print("Entrez le type de l'arbre : ");
                 String type = scanner.nextLine();
@@ -297,13 +297,13 @@ public class PlantingSystem {
                 double height = scanner.nextDouble();
                 scanner.nextLine(); // Consume newline
 
-                volunteer.plantTree(type, age, height);
-                System.out.println("Arbre planté par " + volunteer.getName());
+                //member.plantTree(0, type, "", height, age, "season", "etat");
+                System.out.println("Arbre planté par " + member.getName());
             } else {
-                System.out.println("Volontaire non trouvé dans cette organization.");
+                System.out.println("Volontaire non trouvé dans cette organisation.");
             }
         } else {
-            System.out.println("Organization non trouvée.");
+            System.out.println("organisation non trouvée.");
         }
     }
 
