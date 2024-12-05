@@ -219,10 +219,12 @@ public class PlantingSystem {
                         }
 
 
-                    }if (taskCount == 0) {
+                    }
+                    if (taskCount == 0) {
                         System.out.println("Aucune tâche disponible pour ce membre");
                     }
                 }
+
             } else {
                 System.out.println("Aucne tâche ne peut être effectuée pour cette arbre");
             }
