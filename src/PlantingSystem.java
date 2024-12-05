@@ -171,10 +171,11 @@ public class PlantingSystem {
 
             if (treeTasks != null && !treeTasks.isEmpty()) {
                 for (Task task : treeTasks) {
-                    System.out.println("ID de la tâche: " + task.getTaskId());
-                    System.out.println("Type de la tâche: " + task.getTaskName());
-                    System.out.println("Date d'attribution de la tâche: " + task.getAttrDate());
-                    System.out.println("Date de finalisation de la tâche: " + (task.getEndDate() != null ? task.getEndDate()  : "Pas encore effectuée"));
+                    System.out.println("+ ID de la tâche: " + task.getTaskId());
+                    System.out.println("+ Type de la tâche: " + task.getTaskName());
+                    System.out.println("+ Date d'attribution de la tâche: " + task.getAttrDate());
+                    System.out.println("+ Date de finalisation de la tâche: " + (task.getEndDate() != null ? task.getEndDate()  : "Pas encore effectuée"));
+                    System.out.println(" ");
                 }
             } else {
                 System.out.println("Aucune tâche associée à cet arbre.");
