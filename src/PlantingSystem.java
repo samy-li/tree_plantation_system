@@ -388,4 +388,13 @@ public class PlantingSystem {
         return null;
     }
 
+    private Member findMemberInorganisation(Organization organization, String name) {
+        for (Member member : organization.getMembers()) {
+            if (member.getName().equalsIgnoreCase(name)) {
+                return member;
+            }
+        }
+        return null;
+    }
+
 }
