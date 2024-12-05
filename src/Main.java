@@ -1,4 +1,5 @@
 import authentication.Authentication;
+import db.DataManager;
 import db.Database;
 import trees.Task;
 import trees.Tree;
@@ -20,6 +21,16 @@ public class Main {
         ArrayList<Tree> trees = db.loadTreesFromCSV("D:/MGL7010/test projet2/mgl-7010-projet-2/src/tree.csv");
         System.out.println("Chargement des équipes...");
         ArrayList<Team> teams = db.loadTeamsFromCSV("D:/MGL7010/test projet2/mgl-7010-projet-2/src/team.csv");
+
+
+        DataManager dataManager = new DataManager();
+
+        // Récupérer les employés avec les tâches assignées
+        ArrayList<Employee> employees = dataManager.getEmployees(members,tasks);
+
+
+        ArrayList<Volunteer> volunteers = DataManager.getVolunteers(members,tasks);
+        ArrayList<Tree> treesByTask = DataManager.getTreesWithTask(tasks, trees);
 
 
         Authentication auth = new Authentication();
