@@ -345,16 +345,38 @@ public class PlantingSystem {
         }
     }
     private void addOrganization() {
-        System.out.print("Entrez le nom de l'organization : "); // Demander le nom de l'organization
-            String name = scanner.nextLine(); // Lire le nom
+        int organisationId = -1;
+        String organisationName = "";
+        while (organisationId == -1) {
+            System.out.println("Entrez l'id de l'organisation (obligatoire): ");
+            organisationId = scanner.nextInt();
+        }
 
-        if (findOrganization(name) != null) {
-            System.out.println("Une organization avec ce nom existe déjà. Veuillez choisir un autre nom.");
+        while (organisationName.isEmpty()){
+            System.out.print("Entrez le nom de l'organisation (obligatoire) : ");
+            organisationName = scanner.nextLine();
+        }
+        System.out.print("Entrez l'adresse de l'organisation : ");
+        String organisationAddress = scanner.nextLine();
+        System.out.print("Entrez le numéro de téléphone : ");
+        String orgTelNumber = scanner.nextLine();
+
+        System.out.print("Entrez l'adresse courriel : ");
+        String orgMail = scanner.nextLine();
+
+        if (findOrganizationById(organisationId) != null) {
+            System.out.println("Une organisation avec cet ID existe déjà. Veuillez en choisir un autre.");
             return;
         }
-            Organization newOrganization = new Organization(name); // Créer une nouvelle organization
-            organizations.add(newOrganization); // Ajouter à la liste des organizations
-            System.out.println("Organization ajoutée avec succès : " + newOrganization.getName()); // Confirmer l'ajout
+
+        if (findOrganization(organisationName) != null) {
+            System.out.println("Une organisation avec ce nom existe déjà. Veuillez choisir un autre nom.");
+            return;
+        }
+        Organization neworganisation = new Organization(organisationId, organisationName, organisationAddress, orgTelNumber,orgMail);
+
+        organizations.add(neworganisation);
+        System.out.println("organisation ajoutée avec succès : " + neworganisation.getName());
     }
 
 }
