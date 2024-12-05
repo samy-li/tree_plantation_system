@@ -20,8 +20,9 @@ public class Volunteer {
      *
      * @param name Le nom du volontaire.
      */
-    public Volunteer(String name){
-        this.name = name;
+    public Volunteer(int id, String name, String role, ArrayList<Task> tasks){
+        super(id, name, role);
+        this.tasks = tasks;
         this.plantedTrees = new ArrayList<>();
     }
 
