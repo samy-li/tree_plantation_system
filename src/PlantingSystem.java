@@ -68,7 +68,29 @@ public class PlantingSystem {
                             System.out.println("Option invalide. Veuillez réessayer.");
                     }
                 }
-            }
+            else if(Objects.equals(role, "organisation-admin")) {
+            while (!exit){
+                System.out.println("\n--- Système de Plantation d'Arbres ---");
+                System.out.println("1. Afficher la liste des organisations et leurs informations");
+                System.out.println("2. Ajouter un volontaire à une organisation");
+                System.out.println("3. Ajouter une nouvelle organisation");
+                option = scanner.nextInt();
+                scanner.nextLine();
+                switch (option) {
+                    case 1:
+                        affichageOrganisations();
+                        break;
+                    case 2:
+                        ajouterMembre();
+                        break;
+                    case 3:
+                        addOrganisation();
+                        break;
+                    default:
+                        System.out.println("Option invalide. Veuillez réessayer.");
+                }}
+        }
+
 
         }
     }
