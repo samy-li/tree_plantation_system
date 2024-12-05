@@ -165,6 +165,25 @@ public class PlantingSystem {
 
     }
 
+
+    private void afficherListeArbresSurveillesParEquipe()
+    {
+        System.out.println("Saisir l'ID de l'équipe");
+        int id = scanner.nextInt();
+        Team team = DataManager.getTeamById(id,this.teams);
+        if(team != null){
+            if(team.getPlantedTrees().isEmpty()){
+                System.out.println("Aucun arbre surveillé par ce membre");
+
+            }else {
+                for(Tree tree:team.getPlantedTrees()){
+                    System.out.println(tree.afficherDetails());
+                }
+            }}else {
+            System.out.println("Ce membre n'existe pas");
+        }
+    }
+
     private void plantTree() {
         System.out.print("Entrez le nom de l'organization : ");
         String organizationName = scanner.nextLine();
