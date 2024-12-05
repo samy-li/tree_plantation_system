@@ -204,6 +204,25 @@ public class PlantingSystem {
 
     }
 
+
+    private void ajouterMembreAEquipe() {
+        System.out.println("Saisissez l'ID de l'équipe");
+        int id = scanner.nextInt();
+        Team team = getTeamById(id);
+        if(team == null){
+            System.out.println("Cette équipe n'existe pas.");
+        }else {
+            System.out.println("Saisissez l'ID du membre");
+            int memberId = scanner.nextInt();
+            System.out.println("Saisissez le nom du membre");
+            String name = scanner.nextLine();
+            System.out.println("Saisissez le rôle du membre");
+            String role = scanner.nextLine();
+            team.addMember(new Member(memberId, name, role));
+        }
+    }
+
+
     private void plantTree() {
         System.out.print("Entrez le nom de l'organization : ");
         String organizationName = scanner.nextLine();
