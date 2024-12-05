@@ -28,7 +28,7 @@ public class Tree {
         this.tasks = new ArrayList<>();
     }
         // Getters et setters pour les attributs
-        public int getTreeId() {
+        public int getId() {
             return this.id;
         }
         public String getType() {
@@ -61,6 +61,6 @@ public class Tree {
      * @return Les détails de l'arbre incluant le type, l'âge et la hauteur.
      */
     public String afficherDetails() {
-        return "ID: " + this.getTreeId() +" Type: " + type + ", Âge: " + age + " ans, Hauteur: " + height;
+        return "ID: " + this.getId() +" Type: " + type + ", Âge: " + age + " ans, Hauteur: " + height;
     } 
 }
