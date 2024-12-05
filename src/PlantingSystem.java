@@ -184,6 +184,26 @@ public class PlantingSystem {
         }
     }
 
+
+    private void afficherListeArbresSurveillesParMembre()
+    {
+        System.out.println("Saisir l'ID du membre");
+        int id = scanner.nextInt();
+        Member member = DataManager.getMemberById(id,this.members);
+        if(member != null){
+            if(member.getPlantedTrees().isEmpty()){
+                System.out.println("Aucun arbre surveillé par ce membre");
+
+            }else {
+                for(Tree tree:member.getPlantedTrees()){
+                    System.out.println(tree.afficherDetails());
+                }
+            }}else {
+            System.out.println("Ce membre n'existe pas");
+        }
+
+    }
+
     private void plantTree() {
         System.out.print("Entrez le nom de l'organization : ");
         String organizationName = scanner.nextLine();
