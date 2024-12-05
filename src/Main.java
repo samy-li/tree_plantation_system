@@ -36,6 +36,14 @@ public class Main {
         Authentication auth = new Authentication();
         auth.login();
 
+        PlantingSystem system = new PlantingSystem(members,tasks, trees, teams);
+        if(auth.getCurrentUserRole()!= null) {
+            system.startSystem(auth.getCurrentUserRole());
+        }else {
+            System.out.println("Veuillez vous authentifier d'abord avant d'interagir avec le système");
+        }
+
+
 
     }
 }
