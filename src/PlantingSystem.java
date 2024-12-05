@@ -147,6 +147,51 @@ public class PlantingSystem {
         }
     }
 
+    private void performTaskOnTree(String role) {
+    }
+
+    private void signalerEtatArbre() {
+    }
+
+    private void afficherTachesArbre() {
+    }
+
+    private void afficherInformationsArbre() {
+    }
+
+    private void ajouterEquipeAOrganisation() {
+    }
+
+    private void afficherTachesFinaliseesEquipe() {
+    }
+
+    private void afficherTachesARealiserEquipe() {
+    }
+
+    private void afficherTachesEquipe() {
+    }
+
+    private void addOrganisation() {
+    }
+
+    private void ajouterMembre() {
+    }
+
+    private void affichageOrganisations() {
+    }
+
+    private void afficherListeOrganisations() {
+    }
+
+    private void afficherEquipesOrganisation() {
+    }
+
+    private void rechercherOrganisationParID() {
+    }
+
+    private void ajouterNouvelleOrganisation() {
+    }
+
     private void afficherListeArbresSurveillesParOrganisation() {
         System.out.println("Saisir l'ID de l'organisation");
         int id = scanner.nextInt();
