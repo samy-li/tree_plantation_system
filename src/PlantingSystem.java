@@ -158,6 +158,20 @@ public class PlantingSystem {
     }
 
     private void afficherInformationsArbre() {
+        System.out.println("Saisissez l'ID de l'arbre");
+        int id = scanner.nextInt();
+        Tree t = DataManager.getTreeById(id, trees);
+
+        if(t != null){
+            System.out.println("Type arbre : " + t.getType());
+            System.out.println("Code postal: " + t.getPostalCode());
+            System.out.println("Hauteur: " + t.getHeight());
+            System.out.println("Age: " + t.getAge());
+            System.out.println("Etat: " + t.getCondition());
+        }
+        else {
+            System.out.println("Cet arbre n'existe pas.");
+        }
     }
 
     private void ajouterEquipeAOrganisation() {
