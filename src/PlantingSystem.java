@@ -18,38 +18,58 @@ public class PlantingSystem {
         this.organizations = new ArrayList<>();
         this.scanner = new Scanner(System.in); 
     }
-    public void startSystem() {
+    public void startSystem(String role) {
         boolean exit = false;
         while (!exit) {
-            System.out.println("\n--- Système de Plantation d'Arbres ---");
-            System.out.println("1. Ajouter une nouvelle organization");
-            System.out.println("2. Ajouter un volontaire à une organization");
-            System.out.println("3. Planter un arbre");
-            System.out.println("4. Lister tous les arbres plantés par une organization");
-            System.out.println("5. Quitter");
-            System.out.print("Sélectionnez une option : ");
-            int option = scanner.nextInt(); 
-            scanner.nextLine(); 
-            switch (option) {
-                case 1:
-                    addOrganization();
-                    break;
-                case 2:
-                    addVolunteerToOrganization();
-                    break;
-                case 3:
-                    plantTree();
-                    break;
-                case 4:
-                    listTreesByOrganization();
-                    break;
-                case 5:
-                    exit = true;
-                    System.out.println("Fermeture du système.");
-                    break;
-                default:
-                    System.out.println("Option invalide. Veuillez réessayer.");
+            if (Objects.equals(role, "system-admin")) {
+                    System.out.println("\n--- Système de Plantation d'Arbres ---");
+                    System.out.println("1. Afficher les arbres surveillés par une organisation");
+                    System.out.println("2. Afficher les arbres surveillés par une équipe");
+                    System.out.println("3. Afficher les arbres surveillés par un membre");
+                    System.out.println("4. Ajouter un membre à une équipe");
+                    System.out.println("5. Ajouter une nouvelle organisation");
+                    System.out.println("6. Rechercher une organisation par ID");
+                    System.out.println("7. Lister les équipes associées à une organisation");
+                    System.out.println("8. Ajouter une équipe à une organisation");
+                    System.out.println("9. Quitter");
+                    System.out.print("Sélectionnez une option : ");
+                    option = scanner.nextInt();
+                    scanner.nextLine();
+                    switch (option) {
+                        case 1:
+                            afficherListeArbresSurveillesParOrganisation();
+                            break;
+                        case 2:
+                            afficherListeArbresSurveillesParEquipe();
+                            break;
+                        case 3:
+                            afficherListeArbresSurveillesParMembre();
+                            break;
+                        case 4:
+                            ajouterMembreAEquipe();
+                            break;
+                        case 5:
+                            ajouterNouvelleOrganisation();
+                            break;
+                        case 6:
+                            rechercherOrganisationParID();
+                            break;
+                        case 7:
+                            afficherEquipesOrganisation();
+                            break;
+                        case 8:
+                            afficherListeOrganisations(); // Méthode pour rechercher une organisation par ID
+                            break;
+                        case 9:
+                            exit = true;
+                            System.out.println("Fermeture du système.");
+                            break;
+                        default:
+                            System.out.println("Option invalide. Veuillez réessayer.");
+                    }
+                }
             }
+
         }
     }
 
