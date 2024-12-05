@@ -20,6 +20,7 @@ public class PlantingSystem {
     }
     public void startSystem(String role) {
         boolean exit = false;
+        int option = -1;
         while (!exit) {
             if (Objects.equals(role, "system-admin")) {
                     System.out.println("\n--- Système de Plantation d'Arbres ---");
