@@ -89,7 +89,58 @@ public class PlantingSystem {
                     default:
                         System.out.println("Option invalide. Veuillez réessayer.");
                 }}
-        }
+        }else if (Objects.equals(role, "team-admin")) {
+
+                System.out.println("\n--- Système de Plantation d'Arbres ---");
+                System.out.println("1. Afficher toutes les tâches d'une équipe");
+                System.out.println("2. Afficher les tâches en attente pour une équipe");
+                System.out.println("3. Afficher les tâches effectuées par une équipe");
+                System.out.println("4. Ajouter une équipe à une organisation");
+                option = scanner.nextInt();
+                scanner.nextLine();
+                switch (option) {
+                    case 1:
+                        afficherTachesEquipe();
+                        break;
+                    case 2:
+                        afficherTachesARealiserEquipe();
+                        break;
+                    case 3:
+                        afficherTachesFinaliseesEquipe();
+                        break;
+                    case 4:
+                        ajouterEquipeAOrganisation();
+                        break;
+                    default:
+                        System.out.println("Option invalide. Veuillez réessayer.");
+                }
+            } else if (Objects.equals(role, "employee") || Objects.equals(role, "volunteer")) {
+                System.out.println("\n--- Système de Plantation d'Arbres ---");
+                System.out.println("1. Rechercher un arbre par ID");
+                System.out.println("2. Lister les tâches à associèes");
+                System.out.println("3. Signlaer l'état d'un arbre");
+                System.out.println("4. Effectuer une tâche sur un arbre");
+                option = scanner.nextInt();
+                scanner.nextLine();
+                switch (option) {
+                    case 1:
+                        afficherInformationsArbre();
+                        break;
+                    case 2:
+                        afficherTachesArbre();;
+                        break;
+                    case 3:
+                        signalerEtatArbre();
+                        break;
+                    case 4:
+                        performTaskOnTree(role);
+                        break;
+                    default:
+                        System.out.println("Option invalide. Veuillez réessayer.");
+                }
+
+
+            }
 
 
         }
