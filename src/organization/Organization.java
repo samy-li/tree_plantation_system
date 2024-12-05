@@ -1,9 +1,10 @@
 package organization;
 
 import trees.Tree;
-import db.DataBase;
+import db.Database;
 import users.Member;
 import users.Team;
+import users.Volunteer;
 import java.util.ArrayList;
 
 /**
@@ -59,7 +60,7 @@ public class Organization {
      *
      * @return Le nombre total d'arbres plantés.
      */
-    private int getNumberOfPlantedTrees() {
+   /* private int getNumberOfPlantedTrees() {
         int count = 0;
         for(Volunteer volunteer:this.volunteers){
             if(volunteer.getPlantedTrees() != null){
@@ -67,7 +68,7 @@ public class Organization {
             }
         }
         return count;
-    }
+    }*/
 
 
     /**
@@ -75,10 +76,10 @@ public class Organization {
      *
      * @return Une liste des arbres plantés.
      */
-    public ArrayList<Tree> getPlantedTrees(){
+   public ArrayList<Tree> getPlantedTrees(){
         ArrayList<Tree> plantedTrees = new ArrayList<>();
-        for (Volunteer volunteer:this.volunteers){
-            ArrayList<Tree> VolunteerTrees = volunteer.getPlantedTrees();
+        for (Member member:this.members){
+            ArrayList<Tree> VolunteerTrees = member.getPlantedTrees();
             if(VolunteerTrees != null){
                 plantedTrees.addAll(VolunteerTrees);
             }
@@ -97,6 +98,23 @@ public class Organization {
         return name;
     }
 
+
+    public String getAddress() {
+        return address;
+    }
+
+
+    public String getTelNumber() {
+        return telNumber;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public int getId() {
+        return id;
+    }
 
     public ArrayList<Team> getTeams() {
         return teams;

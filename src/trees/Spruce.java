@@ -32,7 +32,7 @@ public class Spruce extends Tree {
      * Teste la résilience de l'épicéa en hiver en fonction de son état.
      */
     public void checkWinterResilience(){
-        if ("Excellent".equalsIgnoreCase(getcondition()) || "Bon".equalsIgnoreCase(getcondition())) {
+        if ("Excellent".equalsIgnoreCase(getCondition()) || "Bon".equalsIgnoreCase(getCondition())) {
             System.out.println("L'épicéa " + getId() + " est résilient face aux conditions hivernales.");
         } else {
             System.out.println("L'épicéa " + getId() + " nécessite des soins pour survivre à l'hiver.");

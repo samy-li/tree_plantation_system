@@ -1,0 +1,98 @@
+package db;
+
+import organization.Organization;
+import trees.Task;
+import users.Employee;
+import users.Member;
+import users.Team;
+import users.Volunteer;
+
+import java.util.ArrayList;
+
+public class DataManager {
+    public static Member getMemberById(int id, ArrayList<Member> members) {
+        for (Member member : members) {
+            if (member.getId() == id) {
+                return member;
+            }
+        }
+        return null;
+    }
+
+    public static Team getTeamById(int id, ArrayList<Team> teams) {
+        for (Team team : teams) {
+            if (team.getId() == id) {
+                return team;
+            }
+        }
+        return null;
+    }
+
+
+    public static ArrayList<Team> getTeamsWithMembers(ArrayList<Team> teams, ArrayList<Member> members) {
+        for (Team team : teams) {
+            for (Member member : members) {
+                if (member.getId() == team.getId()) {
+                    team.addMember(member);
+                }
+            }
+        }
+        return teams;
+    }
+
+
+    public ArrayList<Employee> getEmployees(ArrayList<Member> members, ArrayList<Task> tasks) {
+        ArrayList<Employee> employees = new ArrayList<>();
+
+        for (Member member : members) {
+
+            ArrayList<Task> taskList = new ArrayList<>();
+            if(!member.getRole().equalsIgnoreCase("volunteer")) {
+                //System.out.println(member.getRole());
+
+                for (Task task : tasks) {
+                    //System.out.println(task.getTreeId());
+                    if(task.getPersonId() == member.getId()) {
+                        taskList.add(task);
+
+                    }
+                }
+                employees.add(new Employee(member.getId(),member.getName(), member.getRole(), taskList));
+            }
+        }
+        return employees;
+    }
+
+    public static ArrayList<Volunteer> getVolunteers(ArrayList<Member> members, ArrayList<Task> tasks) {
+        ArrayList<Volunteer> volunteers = new ArrayList<>();
+
+        for (Member member : members) {
+
+            ArrayList<Task> taskList = new ArrayList<>();
+            if(member.getRole().equalsIgnoreCase("volunteer")) {
+                //System.out.println(member.getRole());
+
+                for (Task task : tasks) {
+                    //System.out.println(task.getTreeId());
+                    if(task.getPersonId() == member.getId()) {
+                        taskList.add(task);
+
+                    }
+                }
+                volunteers.add(new Volunteer(member.getId(),member.getName(), member.getRole(), taskList));
+            }
+        }
+        return volunteers;
+    }
+
+    public static Organization getOrganizationById(int orgId, ArrayList<Organization> organisations) {
+        for(Organization org:organisations){
+            if(org.getId() == orgId) {
+                return org;
+            }
+        }
+        return null;
+
+    }
+
+}
