@@ -41,6 +41,15 @@ public class DataManager {
         return teams;
     }
 
+    public static Tree getTreeById(int treeId, ArrayList<Tree> trees) {
+        for (Tree tree : trees) {
+            if(tree.getId() == treeId) {
+                return tree;
+            }
+
+        }
+        return null;
+    }
 
     public ArrayList<Employee> getEmployees(ArrayList<Member> members, ArrayList<Task> tasks) {
         ArrayList<Employee> employees = new ArrayList<>();
