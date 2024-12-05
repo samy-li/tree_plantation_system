@@ -331,7 +331,7 @@ public class PlantingSystem {
         Organization organization = findOrganization(organizationName);
 
         if (organization != null) {
-            List<Tree> trees = organization.getPlantedTrees();
+            ArrayList<Tree> trees = organization.getPlantedTrees();
             if (trees.isEmpty()) {
                 System.out.println("Aucun arbre planté par cette organization.");
             } else {
@@ -356,35 +356,5 @@ public class PlantingSystem {
             organizations.add(newOrganization); // Ajouter à la liste des organizations
             System.out.println("Organization ajoutée avec succès : " + newOrganization.getName()); // Confirmer l'ajout
     }
-      // Méthode pour ajouter un volontaire à une organization spécifique
-      private void addVolunteerToOrganization() { System.out.print("Entrez le nom de l'organization : "); // Demander le nom de l'organization
-        String organizationName = scanner.nextLine(); // Lire le nom de l'organization
-        Organization organization = findOrganization(organizationName); // Trouver l'organization par nom
-        if (organization != null) { // Si l'organization est trouvée
-            System.out.print("Entrez le nom du volontaire : "); // Demander le nom du volontaire
-            String volunteerName = scanner.nextLine(); // Lire le nom du membre
-            for (Organization assoc : organizations) {
-                for (Volunteer volunteer : assoc.getVolunteers()) {
-                    if (volunteer.getName().equalsIgnoreCase(volunteerName)) {
-                        System.out.println("Ce volontaire est déjà inscrit dans une organization.");
-                        return;
-                    }
-                }
-            }
-            for (Volunteer volunteer : organization.getVolunteers()) {
-                if (volunteer.getName().equalsIgnoreCase(volunteerName)) {
-                    System.out.println("Ce volontaire est déjà inscrit dans cette organization.");
-                    return;
-                }
-            }
-            Volunteer newMember = new Volunteer(volunteerName); // Créer un nouveau volunteer
-            organization.addVolunteer(newMember); // Ajouter le membre à l'organization
-            System.out.println("Volontaire ajouté avec succès : " + newMember.getName()); // Confirmer l'ajout
-        } else {
-            System.out.println("Organization non trouvée."); // Afficher un message si l'organization n'est pas trouvée
-        }}
-    public static void main(String[] args) {
-        PlantingSystem system = new PlantingSystem();
-        system.startSystem();
-    }
+
 }
