@@ -1,5 +1,7 @@
 package db;
 
+import trees.Task;
+import users.Employee;
 import users.Member;
 import users.Team;
 
@@ -34,6 +36,29 @@ public class DataManager {
             }
         }
         return teams;
+    }
+
+
+    public ArrayList<Employee> getEmployees(ArrayList<Member> members, ArrayList<Task> tasks) {
+        ArrayList<Employee> employees = new ArrayList<>();
+
+        for (Member member : members) {
+
+            ArrayList<Task> taskList = new ArrayList<>();
+            if(!member.getRole().equalsIgnoreCase("volunteer")) {
+                //System.out.println(member.getRole());
+
+                for (Task task : tasks) {
+                    //System.out.println(task.getTreeId());
+                    if(task.getPersonId() == member.getId()) {
+                        taskList.add(task);
+
+                    }
+                }
+                employees.add(new Employee(member.getId(),member.getName(), member.getRole(), taskList));
+            }
+        }
+        return employees;
     }
 
 }
