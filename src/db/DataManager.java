@@ -94,7 +94,7 @@ public class DataManager {
         }
         return volunteers;
     }
-    public Task getTaskById(int id, ArrayList<Task> tasks) {
+    public static Task getTaskById(int id, ArrayList<Task> tasks) {
         for (Task task : tasks) {
             if(task.getTaskId() == id) {
                 return task;

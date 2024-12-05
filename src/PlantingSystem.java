@@ -185,6 +185,15 @@ public class PlantingSystem {
                         if (task.getTaskType().equalsIgnoreCase("basic") && task.getTaskState().equalsIgnoreCase("todo")) {
                             taskCount++;
                             System.out.println("ID: " + task.getTaskId() + " Nom de la tâche: " + task.getTaskName());
+                            System.out.println("Saisissez l'ID de la tâche à effectuer");
+                            int taskId = scanner.nextInt();
+                            Task taskToDo = DataManager.getTaskById(taskId,this.tasks);
+                            if(taskToDo!=null){
+                                taskToDo.setTaskState("done");
+
+                            }else {
+                                System.out.println("Erreur lors de la récupération de la tâche");
+                            }
                         }
                         if (taskCount == 0) {
                             System.out.println("Aucune tâche disponible pour ce membre");
@@ -194,7 +203,7 @@ public class PlantingSystem {
                 } else {
                     for (Task task : tree.getTasks()) {
                         System.out.println(task.getTaskType());
-                        if (!task.getTaskType().equalsIgnoreCase("basic")) {
+                        if (!task.getTaskType().equalsIgnoreCase("basic") && task.getTaskState().equalsIgnoreCase("todo")) {
                             System.out.println("ID: " + task.getTaskId() + " Nom de la tâche: " + task.getTaskName());
 
                         }
