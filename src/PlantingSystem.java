@@ -196,7 +196,7 @@ public class PlantingSystem {
     private void afficherListeArbresSurveillesParOrganisation() {
         System.out.println("Saisir l'ID de l'organisation");
         int id = scanner.nextInt();
-        Organization organisation = DataManager.getOrganisationById(id,this.organizations);
+        Organization organisation = DataManager.getOrganizationById(id,this.organizations);
         if(organisation != null){
             if(organisation.getPlantedTrees().isEmpty()){
                 System.out.println("Aucun arbre surveillé par cette organisation");

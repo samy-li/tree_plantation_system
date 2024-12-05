@@ -1,5 +1,6 @@
 package db;
 
+import organization.Organization;
 import trees.Task;
 import users.Employee;
 import users.Member;
@@ -82,6 +83,16 @@ public class DataManager {
             }
         }
         return volunteers;
+    }
+
+    public static Organization getOrganizationById(int orgId, ArrayList<Organization> organisations) {
+        for(Organization org:organisations){
+            if(org.getId() == orgId) {
+                return org;
+            }
+        }
+        return null;
+
     }
 
 }
