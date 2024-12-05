@@ -316,14 +316,7 @@ public class PlantingSystem {
         return null;
     }
 
-    private Volunteer findVolunteerInOrganization(Organization organization, String name) {
-        for (Volunteer volunteer : organization.getVolunteers()) {
-            if (volunteer.getName().equalsIgnoreCase(name)) {
-                return volunteer;
-            }
-        }
-        return null;
-    }
+
 
     private void listTreesByOrganization() {
         System.out.print("Entrez le nom de l'organization : ");
