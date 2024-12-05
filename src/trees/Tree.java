@@ -62,5 +62,14 @@ public class Tree {
      */
     public String afficherDetails() {
         return "ID: " + this.getId() +" Type: " + type + ", Âge: " + age + " ans, Hauteur: " + height;
-    } 
+    }
+
+    public void addTask(Task task) {
+        this.tasks.add(task);
+    }
+
+    public ArrayList<Task> getTasks() {
+        return tasks;
+
+    }
 }
