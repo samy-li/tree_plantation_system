@@ -51,6 +51,9 @@ public class Tree {
         public String getCondition() {
             return condition;
         }
+        public void setCondition(String condition) {
+        this.condition = condition;
+        }
       /* Affiche les informations générales de l'arbre.
      */  
 
