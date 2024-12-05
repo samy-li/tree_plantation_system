@@ -1,6 +1,8 @@
 package authentication;
 
 
+import users.User;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -13,7 +15,9 @@ public class Authentication {
     private Map<String, User> userMap;
     private User currentUser;
 
-
+    public users.User getCurrentUser() {
+        return new users.User(this.currentUser.username,this.currentUser.password,this.currentUser.role);
+    }
 
 
     // Classe interne pour représenter les données d'un utilisateur
