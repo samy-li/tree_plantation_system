@@ -285,7 +285,7 @@ public class PlantingSystem {
         if (organization != null) {
             System.out.print("Choisissez un volontaire : ");
             String volunteerName = scanner.nextLine();
-            Member member = findMemberInorganization(organization, volunteerName);
+            Member member = findMemberInorganisation(organization, volunteerName);
 
             if (member != null){
 
