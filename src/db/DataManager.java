@@ -23,4 +23,17 @@ public class DataManager {
         }
         return null;
     }
+
+
+    public static ArrayList<Team> getTeamsWithMembers(ArrayList<Team> teams, ArrayList<Member> members) {
+        for (Team team : teams) {
+            for (Member member : members) {
+                if (member.getId() == team.getId()) {
+                    team.addMember(member);
+                }
+            }
+        }
+        return teams;
+    }
+
 }
