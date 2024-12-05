@@ -15,6 +15,24 @@ public class PlantingSystem {
     ArrayList<Task> tasks;
     ArrayList<Tree> trees;
     ArrayList<Team> teams;
+    public enum TreeState {
+        EXCELLENT("excellent"),
+        BON("bon"),
+        MAUVAIS("mauvais"),
+        MALADE("malade"),
+        A_REtirer("à retirer"),
+        MORT("mort");
+
+        public final String state;
+        TreeState(String state) {
+            this.state = state;
+        }
+
+        public String getState() {
+            return state;
+        }
+    }
+
     public PlantingSystem(ArrayList<Member> members, ArrayList<Task> tasks, ArrayList<Tree> trees, ArrayList<Team> teams) {
         this.organizations = new ArrayList<>();
         this.scanner = new Scanner(System.in);
