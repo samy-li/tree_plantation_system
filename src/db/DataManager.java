@@ -4,6 +4,7 @@ import trees.Task;
 import users.Employee;
 import users.Member;
 import users.Team;
+import users.Volunteer;
 
 import java.util.ArrayList;
 
@@ -59,6 +60,28 @@ public class DataManager {
             }
         }
         return employees;
+    }
+
+    public static ArrayList<Volunteer> getVolunteers(ArrayList<Member> members, ArrayList<Task> tasks) {
+        ArrayList<Volunteer> volunteers = new ArrayList<>();
+
+        for (Member member : members) {
+
+            ArrayList<Task> taskList = new ArrayList<>();
+            if(member.getRole().equalsIgnoreCase("volunteer")) {
+                //System.out.println(member.getRole());
+
+                for (Task task : tasks) {
+                    //System.out.println(task.getTreeId());
+                    if(task.getPersonId() == member.getId()) {
+                        taskList.add(task);
+
+                    }
+                }
+                volunteers.add(new Volunteer(member.getId(),member.getName(), member.getRole(), taskList));
+            }
+        }
+        return volunteers;
     }
 
 }
