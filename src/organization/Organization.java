@@ -76,17 +76,17 @@ public class Organization {
      *
      * @return Une liste des arbres plantés.
      */
-   /* public ArrayList<Tree> getPlantedTrees(){
+   public ArrayList<Tree> getPlantedTrees(){
         ArrayList<Tree> plantedTrees = new ArrayList<>();
-        for (Volunteer volunteer:this.volunteers){
-            ArrayList<Tree> VolunteerTrees = volunteer.getPlantedTrees();
+        for (Member member:this.members){
+            ArrayList<Tree> VolunteerTrees = member.getPlantedTrees();
             if(VolunteerTrees != null){
                 plantedTrees.addAll(VolunteerTrees);
             }
         }
         return plantedTrees;
 
-    }*/
+    }
 
 
     /**

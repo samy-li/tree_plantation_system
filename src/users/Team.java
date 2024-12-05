@@ -57,4 +57,8 @@ public class Team {
     public void addMember(Member member) {
         this.teamMembers.add(member);
     }
+
+   public ArrayList<Tree> getPlantedTrees() {
+        return null;
+   }
 }
