@@ -14,6 +14,8 @@ public class Authentication {
     private User currentUser;
 
 
+
+
     // Classe interne pour représenter les données d'un utilisateur
     private static class User {
         String username;
@@ -84,6 +86,11 @@ public class Authentication {
             default:
                 return "Rôle non reconnu. Accès limité.";
         }
+    }
+
+
+    public boolean isUserAuthenticated() {
+        return currentUser != null;
     }
 
     public  void login() {

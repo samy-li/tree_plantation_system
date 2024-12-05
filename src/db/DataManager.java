@@ -105,4 +105,20 @@ public class DataManager {
 
     }
 
+
+    public static ArrayList<Tree> getTreesWithTask(ArrayList<Task> tasks, ArrayList<Tree> trees) {
+        ArrayList<Tree> treesWithTasks = new ArrayList<>();
+
+        for (Tree tree : trees) {
+            for (Task task : tasks) {
+                if (task.getTreeId() == tree.getId() && !tree.getTasks().contains(task)) {
+                    tree.addTask(task);  // Ajoute la tâche à l'arbre uniquement si elle n'est pas déjà présente
+                }
+            }
+            treesWithTasks.add(tree);  // Ajoute l'arbre avec ses tâches à la liste finale
+        }
+
+        return treesWithTasks;  // Retourne la liste des arbres avec leurs tâches associées
+    }
+
 }
