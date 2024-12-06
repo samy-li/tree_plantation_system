@@ -1,6 +1,6 @@
 package users;
 
-import db.DataBase;
+import db.Database;
 import trees.Tree;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,9 +13,10 @@ public class Team {
     private String leaderName;
     private String leaderEmail;
     private int numberOfMembers;
-    private  String focusArea;
+    private String focusArea;
     private List<Member> teamMembers;
-    public Team(int id, String teamName,int organizationId, String leaderName, String leaderEmail, int numberOfMembers, String focusArea) {
+
+    public Team(int id, String teamName, int organizationId, String leaderName, String leaderEmail, int numberOfMembers, String focusArea) {
         this.id = id;
         this.teamName = teamName;
         this.organizationId = organizationId;
@@ -43,9 +44,9 @@ public class Team {
     }
 
 
-    public Member getMemberById(int id ) {
-        for(Member member : this.teamMembers) {
-            if(member.getId() == id) {
+    public Member getMemberById(int id) {
+        for (Member member : this.teamMembers) {
+            if (member.getId() == id) {
                 return member;
             }
         }
@@ -53,12 +54,11 @@ public class Team {
     }
 
 
-    private ArrayList<Member> getMembersFromCSV(){
-        ArrayList<Member> members = new ArrayList<>();
-        DataBase csvLoader = new DataBase();
-        return csvLoader.loadTeamMembersFromCSV(this.id);
-    }
-
-     public void addMember(Member member) {
+    public void addMember(Member member) {
         this.teamMembers.add(member);
     }
+
+   public ArrayList<Tree> getPlantedTrees() {
+        return null;
+   }
+}

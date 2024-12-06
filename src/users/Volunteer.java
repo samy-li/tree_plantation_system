@@ -1,3 +1,8 @@
+package users;
+
+
+import trees.Task;
+import trees.Tree;
 import java.util.ArrayList;
 
 /**
@@ -6,18 +11,20 @@ import java.util.ArrayList;
  */
 
 
-public class Volunteer {
+public class Volunteer extends Member{
 
     private String name;
     private ArrayList<Tree> plantedTrees;
+    private ArrayList<Task> tasks;
 
     /**
      * Constructeur pour initialiser un volontaire avec un nom.
      *
      * @param name Le nom du volontaire.
      */
-    public Volunteer(String name){
-        this.name = name;
+    public Volunteer(int id, String name, String role, ArrayList<Task> tasks){
+        super(id, name, role);
+        this.tasks = tasks;
         this.plantedTrees = new ArrayList<>();
     }
 
@@ -28,10 +35,7 @@ public class Volunteer {
      * @param age    L'âge de l'arbre à planter.
      * @param height La hauteur de l'arbre à planter.
      */
-    public void plantTree(String type, int age, double height){
-        Tree plantedTree = new Tree(type, age, height);
-        this.plantedTrees.add(plantedTree);
-    }
+
 
     /**
      * Récupère l'arbre planté par un volontaire.

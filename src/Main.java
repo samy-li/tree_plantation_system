@@ -1,5 +1,6 @@
-import authentification.Authentication;
-import db.DataBase;
+import authentication.Authentication;
+import db.DataManager;
+import db.Database;
 import trees.Task;
 import trees.Tree;
 import users.Employee;
@@ -22,8 +23,24 @@ public class Main {
         ArrayList<Team> teams = db.loadTeamsFromCSV("D:/MGL7010/test projet2/mgl-7010-projet-2/src/team.csv");
 
 
+        DataManager dataManager = new DataManager();
+
+        // Récupérer les employés avec les tâches assignées
+        ArrayList<Employee> employees = dataManager.getEmployees(members,tasks);
+
+
+        ArrayList<Volunteer> volunteers = DataManager.getVolunteers(members,tasks);
+        ArrayList<Tree> treesByTask = DataManager.getTreesWithTask(tasks, trees);
+
+
         Authentication auth = new Authentication();
         auth.login();
+
+        PlantingSystem system = new PlantingSystem(members,tasks, trees, teams);
+        if(auth.isUserAuthenticated())
+            system.startSystem(auth.getCurrentUserRole());
+
+
 
 
     }

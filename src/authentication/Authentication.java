@@ -1,4 +1,4 @@
-package authentification;
+package authentication;
 
 
 import java.io.BufferedReader;
@@ -12,6 +12,8 @@ public class Authentication {
     private static final String CSV_FILE_PATH = "D:/MGL7010/test projet2/mgl-7010-projet-2/src/users.csv";
     private Map<String, User> userMap;
     private User currentUser;
+
+
 
 
     // Classe interne pour représenter les données d'un utilisateur
@@ -84,6 +86,11 @@ public class Authentication {
             default:
                 return "Rôle non reconnu. Accès limité.";
         }
+    }
+
+
+    public boolean isUserAuthenticated() {
+        return currentUser != null;
     }
 
     public  void login() {
