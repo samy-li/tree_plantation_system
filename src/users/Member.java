@@ -9,6 +9,7 @@ public class Member {
     private String name;
     private String role;
     private String postalCode;
+    private Team team;
     private ArrayList<Tree> plantedTrees;
 
     public Member(int id, String name, String role, String postalCode) {
@@ -16,7 +17,9 @@ public class Member {
         this.name = name;
         this.role = role;
         this.postalCode = postalCode;
+        this.team = null;
         this.plantedTrees = new ArrayList<>();
+
 
     }
 
