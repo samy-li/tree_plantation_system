@@ -173,11 +173,16 @@ public class Database implements Loadable {
                 String[] data = line.split(",");
                 int id = Integer.parseInt(data[0]);
                 String name = data[1].trim();
-                String address = data[2].trim();
-                String telNumber = data[3].trim();
-                String email = data[4].trim();
+                String type = data[2].trim();
+                String contactPerson = data[3].trim();
+                String contactEmail = data[4].trim();
+                String telNumber = data[5].trim();
+                String address = data[6].trim();
+                String country = data[7].trim();
+                String postalCode = data[8].trim();
 
-                organisations.add(new Organization(id, name, address, telNumber, email));
+
+                organisations.add(new Organization(id, name, type, contactPerson, contactEmail, telNumber, address, country, postalCode));
             }
 
         } catch (IOException e) {
