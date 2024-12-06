@@ -44,7 +44,7 @@ public class Member {
     }
 
     public ArrayList<Tree> getPlantedTrees() {
-        return null;
+        return this.plantedTrees;
     }
 
 
