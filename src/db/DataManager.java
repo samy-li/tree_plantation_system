@@ -155,7 +155,7 @@ public class DataManager {
         return teamsWithOrganizations;
     }
 
-    public ArrayList<Member> getMembersWithTasks(ArrayList<Task> tasks, ArrayList<Member> members) {
+    public static ArrayList<Member> getMembersWithTasks(ArrayList<Task> tasks, ArrayList<Member> members) {
         ArrayList<Member> membersWithTasks = new ArrayList<>();
         for (Member member : members) {
             for (Task task : tasks) {
@@ -167,5 +167,6 @@ public class DataManager {
         }
         return membersWithTasks;
     }
+
 
 }
