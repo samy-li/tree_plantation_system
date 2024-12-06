@@ -140,4 +140,18 @@ public class DataManager {
         return organizationsWithTeams;
     }
 
+    public static ArrayList<Team> getTeamsWithOrganizations(ArrayList<Team> teams, ArrayList<Organization> organizations) {
+        ArrayList<Team> teamsWithOrganizations = new ArrayList<>();
+        for(Team team : teams) {
+            for(Organization org:organizations){
+                if(org.getId() == team.getId()) {
+                    team.setOrganization = org;
+                    break;
+                }
+                teamsWithOrganizations.add(team);
+            }
+        }
+        return teamsWithOrganizations;
+    }
+
 }
