@@ -132,7 +132,7 @@ public class DataManager {
         ArrayList<Organization> organizationsWithTeams = new ArrayList<>();
         for(Organization org : organizations) {
         for(Team team:teams){
-            if(team.getOrganizationId() == org.getId()) {
+            if(team.getOrganizationId() == org.getId() && !org.getTeams().contains(team)) {
                 org.getTeams().add(team);
             }
         }

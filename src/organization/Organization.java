@@ -1,5 +1,6 @@
 package organization;
 
+import trees.Task;
 import trees.Tree;
 import db.Database;
 import users.Member;
@@ -206,4 +207,19 @@ public class Organization {
                 "}\n";
     }
 
+    public void addTeam(Team team) {
+        this.teams.add(team);
+    }
+
+    public ArrayList<Task> getTasks() {
+        ArrayList<Task> tasks = new ArrayList<>();
+        for(Team team:this.teams){
+            for(Member member:team.getMembers()){
+                for(Task task:member.getTasks()){
+                    tasks.add(task);
+                }
+            }
+        }
+        return tasks;
+    }
 }

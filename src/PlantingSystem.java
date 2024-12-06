@@ -103,7 +103,7 @@ public class PlantingSystem {
                             afficherEquipesOrganisation();
                             break;
                         case 13:
-                            afficherListeOrganisations(); // Méthode pour rechercher une organisation par ID
+                            ajouterEquipeAOrganisation();
                             break;
                         case 14:
                             exit = true;
@@ -116,20 +116,20 @@ public class PlantingSystem {
             else if(Objects.equals(currentUser.getRole(), "organisation-admin")) {
             while (!exit){
                 System.out.println("\n--- Système de Plantation d'Arbres ---");
-                System.out.println("1. Afficher la liste des organisations et leurs informations");
-                System.out.println("2. Ajouter un volontaire à une organisation");
-                System.out.println("3. Ajouter une nouvelle organisation");
+                System.out.println("1. Afficher les tâches d'une organisation");
+                System.out.println("2. Afficher les tâches à réaliser d'une organisation");
+                System.out.println("3. Afficher les tâches finalisées d'une organisation");
                 option = scanner.nextInt();
                 scanner.nextLine();
                 switch (option) {
                     case 1:
-                        affichageOrganisations();
+                        afficherTachesOrganisation();
                         break;
                     case 2:
-                        ajouterMembre();
+                        afficherTachesARealiserOrganisation();
                         break;
                     case 3:
-                        addOrganisation();
+                        afficherTachesFinaliseesOrganisation();
                         break;
                     default:
                         System.out.println("Option invalide. Veuillez réessayer.");
@@ -188,6 +188,61 @@ public class PlantingSystem {
             }
 
 
+        }
+    }
+
+    private void afficherTachesFinaliseesOrganisation() {
+        System.out.println("Saisissez l'ID de l'organisation");
+        int id = scanner.nextInt();
+        Organization org = DataManager.getOrganizationById(id,organizations);
+        if(org != null) {
+            for(Task task:org.getTasks()){
+                if(task.getTaskState().equalsIgnoreCase("done")) {
+                    System.out.println("ID de la tâche : " + task.getTaskId());
+                    System.out.println("Type de la tâche : " + task.getTaskType());
+                    System.out.println("Nom de la tâche : " + task.getTaskName());
+                    System.out.println("Etat : " + task.getTaskState());
+                    System.out.println("Date d'attribution : " + task.getAttrDate());
+                }
+
+            }
+
+        }
+    }
+
+    private void afficherTachesARealiserOrganisation() {
+        System.out.println("Saisissez l'ID de l'organisation");
+        int id = scanner.nextInt();
+        Organization org = DataManager.getOrganizationById(id,organizations);
+        if(org != null) {
+            for(Task task:org.getTasks()){
+                if(task.getTaskState().equalsIgnoreCase("todo")) {
+                    System.out.println("ID de la tâche : " + task.getTaskId());
+                    System.out.println("Type de la tâche : " + task.getTaskType());
+                    System.out.println("Nom de la tâche : " + task.getTaskName());
+                    System.out.println("Etat : " + task.getTaskState());
+                    System.out.println("Date d'attribution : " + task.getAttrDate());
+                }
+
+            }
+
+        }
+
+    }
+
+    private void afficherTachesOrganisation() {
+        System.out.println("Saisissez l'ID de l'organisation");
+        int id = scanner.nextInt();
+        Organization org = DataManager.getOrganizationById(id,organizations);
+        if(org != null){
+            for(Task task:org.getTasks()){
+                System.out.println("ID de la tâche : " + task.getTaskId());
+                System.out.println("Type de la tâche : " + task.getTaskType());
+                System.out.println("Nom de la tâche : " + task.getTaskName());
+                System.out.println("Etat : " + task.getTaskState());
+                System.out.println("Date d'attribution : " + task.getAttrDate());
+
+            }
         }
     }
 
@@ -401,6 +456,25 @@ public class PlantingSystem {
     }
 
     private void ajouterEquipeAOrganisation() {
+        System.out.println("Saisissez l'ID de l'organisation");
+        int id = scanner.nextInt();
+        Organization org = DataManager.getOrganizationById(id,organizations);
+        if (org != null) {
+            System.out.println("Saisissez l'id de l'équipe");
+            Team team = DataManager.getTeamById(id,teams);
+            if(team != null){
+                if(team.getOrganization().getId() != org.getId()){
+                    team.setOrganization(org);
+                    org.addTeam(team);
+                }else{
+                    System.out.println("Cette équipe est fait déjà partie de cette organisation");
+                }
+            }else {
+                System.out.println("Cette équipe n'existe pas");
+            }
+        }else{
+            System.out.println("Cette organisation n'existe pas");
+        }
     }
 
     private void afficherTachesFinaliseesEquipe() {
@@ -413,18 +487,46 @@ public class PlantingSystem {
     }
 
     private void addOrganisation() {
+        System.out.println("Saisissez l'ID de l'organisation à ajouter");
+        int id = scanner.nextInt();
+        if(DataManager.getOrganizationById(id,organizations) != null) {
+            System.out.println("Saisissez le nom de l'organisation");
+            String name = scanner.nextLine();
+            System.out.println("Saisissez l'adresse de l'organisation");
+            String address = scanner.nextLine();
+            System.out.println( "Saisissez le numéro de téléphone de l'organisation");
+            String telNumber = scanner.nextLine();
+            System.out.println( "Saisissez l'adresse courriel de l'organisation");
+            String email = scanner.nextLine();
+            this.organizations.add(new Organization(id, name, address, telNumber, email));
+        }else{
+            System.out.println("Erreur :  une organisation avec le même ID existe déjà dans le système");
+        }
     }
 
     private void ajouterMembre() {
     }
 
     private void affichageOrganisations() {
+
     }
 
     private void afficherListeOrganisations() {
     }
 
     private void afficherEquipesOrganisation() {
+        System.out.println("Saisissez l'ID de l'organisation");
+        int id = scanner.nextInt();
+        Organization org = DataManager.getOrganizationById(id, organizations);
+        if (org != null) {
+            for(Team team : org.getTeams()) {
+
+                System.out.println("+ ID de la team: " + team.getId());
+                System.out.println("+ Nom : " + team.getTeamName());
+                System.out.println("");
+            }
+        }
+
     }
 
     private void rechercherOrganisationParID() {
