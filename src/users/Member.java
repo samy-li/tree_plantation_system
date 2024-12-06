@@ -8,12 +8,20 @@ public class Member {
     private int id;
     private String name;
     private String role;
+    private String postalCode;
 
-    public Member(int id, String name, String role) {
+    public Member(int id, String name, String role, String postalCode) {
         this.id = id;
         this.name = name;
         this.role = role;
+        this.postalCode = postalCode;
 
+    }
+
+    public Member(int id,String name, String role){
+        this.id = id;
+        this.name = name;
+        this.role = role;
     }
 
 
@@ -29,8 +37,14 @@ public class Member {
         return role;
     }
 
+    public String getPostalCode(){
+        return this.postalCode;
+    }
+
     public ArrayList<Tree> getPlantedTrees() {
         return null;
     }
+
+
 }
 

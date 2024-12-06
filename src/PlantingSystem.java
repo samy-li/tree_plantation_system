@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Scanner;
 import db.DataManager;
+import users.User;
 
 public class PlantingSystem {
     private ArrayList<Organization> organizations;
@@ -15,54 +16,96 @@ public class PlantingSystem {
     ArrayList<Task> tasks;
     ArrayList<Tree> trees;
     ArrayList<Team> teams;
-    public PlantingSystem(ArrayList<Member> members, ArrayList<Task> tasks, ArrayList<Tree> trees, ArrayList<Team> teams) {
-        this.organizations = new ArrayList<>();
-        this.scanner = new Scanner(System.in); 
+    public enum TreeState {
+        EXCELLENT("excellent"),
+        BON("bon"),
+        MAUVAIS("mauvais"),
+        MALADE("malade"),
+        A_REtirer("à retirer"),
+        MORT("mort");
+
+        public final String state;
+        TreeState(String state) {
+            this.state = state;
+        }
+
+        public String getState() {
+            return state;
+        }
     }
-    public void startSystem(String role) {
+
+    public PlantingSystem(ArrayList<Member> members, ArrayList<Task> tasks, ArrayList<Tree> trees, ArrayList<Team> teams, ArrayList<Organization> organizations) {
+        this.organizations = organizations;
+        this.scanner = new Scanner(System.in);
+        this.members = members;
+        this.tasks = tasks;
+        this.trees = trees;
+        this.teams = teams;
+    }
+    public void startSystem(User currentUser) {
         boolean exit = false;
         int option = -1;
         while (!exit) {
-            if (Objects.equals(role, "system-admin")) {
+            if (Objects.equals(currentUser.getRole(), "system-admin")) {
                     System.out.println("\n--- Système de Plantation d'Arbres ---");
-                    System.out.println("1. Afficher les arbres surveillés par une organisation");
-                    System.out.println("2. Afficher les arbres surveillés par une équipe");
-                    System.out.println("3. Afficher les arbres surveillés par un membre");
-                    System.out.println("4. Ajouter un membre à une équipe");
-                    System.out.println("5. Ajouter une nouvelle organisation");
-                    System.out.println("6. Rechercher une organisation par ID");
-                    System.out.println("7. Lister les équipes associées à une organisation");
-                    System.out.println("8. Ajouter une équipe à une organisation");
-                    System.out.println("9. Quitter");
+                    System.out.println("1. Rechercher un membre par ID");
+                    System.out.println("2. Lister les tâches de ce membre");
+                    System.out.println("3. Lister les tâches à réaliser par ce membre");
+                    System.out.println("4. Lister les tâches finalisées ce membre");
+                    System.out.println("5. Lister les tâches par code postal");
+                    System.out.println("6. Afficher les arbres surveillés par une organisation");
+                    System.out.println("7. Afficher les arbres surveillés par une équipe");
+                    System.out.println("8. Afficher les arbres surveillés par un membre");
+                    System.out.println("9. Ajouter un membre à une équipe");
+                    System.out.println("10. Ajouter une nouvelle organisation");
+                    System.out.println("11. Rechercher une organisation par ID");
+                    System.out.println("12. Lister les équipes associées à une organisation");
+                    System.out.println("13. Ajouter une équipe à une organisation");
+                    System.out.println("14. Quitter");
                     System.out.print("Sélectionnez une option : ");
                     option = scanner.nextInt();
                     scanner.nextLine();
                     switch (option) {
                         case 1:
-                            afficherListeArbresSurveillesParOrganisation();
+                            afficherInformationsMembre();
                             break;
                         case 2:
-                            afficherListeArbresSurveillesParEquipe();
+                            obtenirTachesMembre();
                             break;
                         case 3:
-                            afficherListeArbresSurveillesParMembre();
+                            obtenirTachesARealiserMembre();
                             break;
                         case 4:
-                            ajouterMembreAEquipe();
+                            obtenirTachesFinaliseesMembre();
                             break;
                         case 5:
-                            ajouterNouvelleOrganisation();
+                            afficherTachesParZone();
                             break;
                         case 6:
-                            rechercherOrganisationParID();
+                            afficherListeArbresSurveillesParOrganisation();
                             break;
                         case 7:
-                            afficherEquipesOrganisation();
+                            afficherListeArbresSurveillesParEquipe();
                             break;
                         case 8:
-                            afficherListeOrganisations(); // Méthode pour rechercher une organisation par ID
+                            afficherListeArbresSurveillesParMembre();
                             break;
                         case 9:
+                            ajouterMembreAEquipe();
+                            break;
+                        case 10:
+                            ajouterNouvelleOrganisation();
+                            break;
+                        case 11:
+                            rechercherOrganisationParID();
+                            break;
+                        case 12:
+                            afficherEquipesOrganisation();
+                            break;
+                        case 13:
+                            afficherListeOrganisations(); // Méthode pour rechercher une organisation par ID
+                            break;
+                        case 14:
                             exit = true;
                             System.out.println("Fermeture du système.");
                             break;
@@ -70,7 +113,7 @@ public class PlantingSystem {
                             System.out.println("Option invalide. Veuillez réessayer.");
                     }
                 }
-            else if(Objects.equals(role, "organisation-admin")) {
+            else if(Objects.equals(currentUser.getRole(), "organisation-admin")) {
             while (!exit){
                 System.out.println("\n--- Système de Plantation d'Arbres ---");
                 System.out.println("1. Afficher la liste des organisations et leurs informations");
@@ -91,7 +134,7 @@ public class PlantingSystem {
                     default:
                         System.out.println("Option invalide. Veuillez réessayer.");
                 }}
-        }else if (Objects.equals(role, "team-admin")) {
+        }else if (Objects.equals(currentUser.getRole(), "team-admin")) {
 
                 System.out.println("\n--- Système de Plantation d'Arbres ---");
                 System.out.println("1. Afficher toutes les tâches d'une équipe");
@@ -116,7 +159,7 @@ public class PlantingSystem {
                     default:
                         System.out.println("Option invalide. Veuillez réessayer.");
                 }
-            } else if (Objects.equals(role, "employee") || Objects.equals(role, "volunteer")) {
+            } else if (Objects.equals(currentUser.getRole(), "employee") || Objects.equals(currentUser.getRole(), "volunteer")) {
                 System.out.println("\n--- Système de Plantation d'Arbres ---");
                 System.out.println("1. Rechercher un arbre par ID");
                 System.out.println("2. Lister les tâches à associèes");
@@ -135,7 +178,7 @@ public class PlantingSystem {
                         signalerEtatArbre();
                         break;
                     case 4:
-                        performTaskOnTree(role);
+                        performTaskOnTree(currentUser);
                         break;
                     default:
                         System.out.println("Option invalide. Veuillez réessayer.");
@@ -148,13 +191,196 @@ public class PlantingSystem {
         }
     }
 
-    private void performTaskOnTree(String role) {
+    private void afficherTachesParZone() {
+        System.out.println("Saisissez le code postal");
+        String postalCode = scanner.nextLine();
+        int taskCount = 0;
+        for(Tree tree:trees){
+            if(tree.getPostalCode().equalsIgnoreCase(postalCode)){
+
+                if(!tree.getTasks().isEmpty()) {
+                    System.out.println(" - Pour " + tree.getType() + " avec l'ID: " + tree.getId());
+                    taskCount++;
+                    for (Task task : tree.getTasks()) {
+                        taskCount++;
+                        System.out.println("ID tâche: " + task.getTaskId());
+                        System.out.println("Nom tâche");
+                        System.out.println("Etat tâche: " + task.getTaskState());
+                    }
+                }
+
+            }
+
+        }if(taskCount==0){
+            System.out.println("Aucune tâche trouvée pour ce code postal");
+        }
     }
 
-    private void signalerEtatArbre() {
+    private void obtenirTachesFinaliseesMembre() {
     }
+
+    private void obtenirTachesARealiserMembre() {
+    }
+
+    private void obtenirTachesMembre() {
+    }
+
+    private void afficherInformationsMembre() {
+        System.out.println("Saisissez l'ID du membre");
+        int id = scanner.nextInt();
+        Member member = DataManager.getMemberById(id, members);
+        if(member != null) {
+            System.out.println("ID du membre: " + member.getId());
+            System.out.println("Nom du membre: " + member.getName());
+            System.out.println("Code postal: " + member.getPostalCode());
+        }else {
+            System.out.println("Ce membre n'existe pas.");
+        }
+    }
+
+    private void performTaskOnTree(User currentUser) {
+        System.out.println("Saisissez l'id de l'arbre");
+        int id = scanner.nextInt();
+        Tree tree = DataManager.getTreeById(id, trees);
+        if (tree != null) {
+            if (!tree.getTasks().isEmpty()) {
+                System.out.println("Voici la liste des tâches disponibles à effectuer: ");
+                if (Objects.equals(currentUser.getRole(), "volunteer")) {
+                    int taskCount = 0;
+                    for (Task task : tree.getTasks()) {
+
+                        if (task.getTaskType().equalsIgnoreCase("basic") && task.getTaskState().equalsIgnoreCase("todo")) {
+                            taskCount++;
+                            System.out.println("ID: " + task.getTaskId() + " Nom de la tâche: " + task.getTaskName());
+                            System.out.println("Saisissez l'ID de la tâche à effectuer");
+                            int taskId = scanner.nextInt();
+                            Task taskToDo = DataManager.getTaskById(taskId,this.tasks);
+                            if(taskToDo!=null){
+                                taskToDo.setTaskState("done");
+
+                            }else {
+                                System.out.println("Erreur lors de la récupération de la tâche");
+                            }
+                        }
+                        if (taskCount == 0) {
+                            System.out.println("Aucune tâche disponible pour ce membre");
+                        }
+
+                    }
+                } else {
+                    int taskCount = 0;
+                    for (Task task : tree.getTasks()) {
+
+                        if (!task.getTaskType().equalsIgnoreCase("basic") && task.getTaskState().equalsIgnoreCase("todo")) {
+                            taskCount++;
+                            System.out.println("ID: " + task.getTaskId() + " Nom de la tâche: " + task.getTaskName());
+                            System.out.println("Saisissez l'ID de la tâche à effectuer");
+                            int taskId = scanner.nextInt();
+                            Task taskToDo = DataManager.getTaskById(taskId,this.tasks);
+                            if(taskToDo!=null){
+                                taskToDo.setTaskState("done");
+
+                            }else {
+                                System.out.println("Erreur lors de la récupération de la tâche");
+                            }
+                        }
+
+
+                    }
+                    if (taskCount == 0) {
+                        System.out.println("Aucune tâche disponible pour ce membre");
+                    }
+                }
+
+            } else {
+                System.out.println("Aucne tâche ne peut être effectuée pour cette arbre");
+            }
+
+        } else {
+            System.out.println("Cette arbre n'existe pas");
+        }
+    }
+
+    public void signalerEtatArbre() {
+
+        System.out.println("Saisissez l'ID de l'arbre :");
+        int id = scanner.nextInt();
+        scanner.nextLine();  // Consomme la nouvelle ligne après l'entier
+
+
+        Tree tree = DataManager.getTreeById(id, trees);
+        if (tree != null) {
+            System.out.println("Saisissez l'état de l'arbre parmi les choix suivants :");
+            System.out.println("1. excellent");
+            System.out.println("2. bon");
+            System.out.println("3. mauvais");
+            System.out.println("4. malade");
+            System.out.println("5. à retirer");
+            System.out.println("6. mort");
+
+            int choix = scanner.nextInt();
+
+            TreeState etat = null;
+
+            switch (choix) {
+                case 1:
+                    etat = TreeState.EXCELLENT;
+                    break;
+                case 2:
+                    etat = TreeState.BON;
+                    break;
+                case 3:
+                    etat = TreeState.MAUVAIS;
+                    break;
+                case 4:
+                    etat = TreeState.MALADE;
+                    break;
+                case 5:
+                    etat = TreeState.A_REtirer;
+                    break;
+                case 6:
+                    etat = TreeState.MORT;
+                    break;
+                default:
+                    System.out.println("Choix invalide.");
+                    return;
+            }
+            tree.setCondition(etat.getState());
+
+            // Afficher l'état choisi
+            System.out.println("L'arbre "+ tree.getType() + " avec l'ID " + tree.getId() + " est maintenat dans l'état suivant : " + tree.getCondition());
+        } else {
+            System.out.println("Cet arbre n'existe pas");
+
+        }
+    }
+
 
     private void afficherTachesArbre() {
+        System.out.println("Saisissez l'ID de l'arbre");
+        int id = scanner.nextInt();
+
+        ArrayList<Tree> treesWithTasks = DataManager.getTreesWithTask(this.tasks, this.trees);
+
+        Tree tree = DataManager.getTreeById(id, trees);
+
+        if (tree != null) {
+            ArrayList<Task> treeTasks = tree.getTasks();
+
+            if (treeTasks != null && !treeTasks.isEmpty()) {
+                for (Task task : treeTasks) {
+                    System.out.println("+ ID de la tâche: " + task.getTaskId());
+                    System.out.println("+ Type de la tâche: " + task.getTaskName());
+                    System.out.println("+ Date d'attribution de la tâche: " + task.getAttrDate());
+                    System.out.println("+ Date de finalisation de la tâche: " + (!task.getEndDate().isEmpty() ? task.getEndDate()  : "Pas encore effectuée"));
+                    System.out.println(' ');
+                }
+            } else {
+                System.out.println("Aucune tâche associée à cet arbre.");
+            }
+        } else {
+            System.out.println("Aucun arbre trouvé avec cet ID.");
+        }
     }
 
     private void afficherInformationsArbre() {
@@ -202,6 +428,23 @@ public class PlantingSystem {
     }
 
     private void rechercherOrganisationParID() {
+        System.out.println("Saisissez l'ID de l'organisation");
+        int id = scanner.nextInt();
+        Organization org = DataManager.getOrganizationById(id, organizations);
+        if (org != null) {
+            System.out.println("ID de l'organisation : " + org.getId());
+            System.out.println("Nom de l'organisation : " + org.getName());
+            System.out.println("Type : " + org.getType());
+            System.out.println("Personne à contacter : " + org.getContactPerson());
+            System.out.println("Adresse de l'organisation : " + org.getAddress());
+            System.out.println("Code postal : " + org.getPostalCode());
+            System.out.println("Pays : " + org.getCountry());
+            System.out.println("Courriel de l'organisation : " + org.getEmail());
+            System.out.println("Numéro de téléphone : " + org.getTelNumber());
+        }else {
+            System.out.println("Cette organisation n'existe pas.");
+        }
+
     }
 
     private void ajouterNouvelleOrganisation() {
