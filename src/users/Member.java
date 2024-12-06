@@ -9,12 +9,14 @@ public class Member {
     private String name;
     private String role;
     private String postalCode;
+    private ArrayList<Tree> plantedTrees;
 
     public Member(int id, String name, String role, String postalCode) {
         this.id = id;
         this.name = name;
         this.role = role;
         this.postalCode = postalCode;
+        this.plantedTrees = new ArrayList<>();
 
     }
 
