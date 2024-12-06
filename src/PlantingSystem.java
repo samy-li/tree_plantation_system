@@ -519,7 +519,49 @@ public class PlantingSystem {
     }
     
 
-    private void afficherTachesARealiserEquipe() {
+    
+        private void afficherTachesARealiserEquipe(ArrayList<Task> tasks, ArrayList<Team> teams, int teamId) {
+            System.out.println("Voici les tâches à réaliser pour l'équipe avec ID  " + teamId);
+            
+            // Recherche de l'équipe par ID
+            Team team = DataManager.getTeamById(teamId, teams);
+            
+            if (team == null) {
+                System.out.println("L'équipe avec l'ID " + teamId + " n'existe pas");
+                return;
+            }
+        
+            // Filtrage des tâches à réaliser (celles dont l'état est 'à réaliser')
+            ArrayList<Task> tasksToDo = new ArrayList<>();
+            for (Task task : tasks) {
+                if ("à réaliser".equalsIgnoreCase(task.getTaskState())) {
+                    // Vérifier si la tâche correspond à l'équipe 
+                    if (task.getTaskType().equalsIgnoreCase("team") && task.getTreeId() == team.getId()) {
+                        tasksToDo.add(task);
+                    }
+                }
+            }
+        
+            if (tasksToDo.isEmpty()) {
+                System.out.println("Aucune tâche à réaliser pour cette équipe");
+            } else {
+                // Affichage des tâches à réaliser pour l'équipe
+                for (Task task : tasksToDo) {
+        
+                    System.out.println("ID de la tâche est  " + task.getTaskId());
+                    System.out.println("Le nom de la tâche est  " + task.getTaskName());
+                    System.out.println("Le type de la tâche est " + task.getTaskType());
+                    System.out.println("La date d'attribution est  " + task.getAttrDate());
+                    System.out.println("La date de fin : " + task.getEndDate());
+                    System.out.println("l'etat de la tâche est " + task.getTaskState());
+                    System.out.println("La description de la tache  " + task.getDescription());
+                    System.out.println("La durée estimée : " + task.getTaskDuration() );
+                    System.out.println("voici le Commentaire  " + task.getComment());
+                    
+                }
+            }
+        }
+        
     }
 
     private void afficherTachesEquipe() {
