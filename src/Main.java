@@ -37,7 +37,7 @@ public class Main {
         ArrayList<Organization> organizationsWithTeams = DataManager.getOrganizationsWithTeams(teamsWithOrgs, organizations);
 
 
-        ArrayList<Volunteer> volunteers = DataManager.getVolunteers(members,tasks);
+
         ArrayList<Tree> treesByTask = DataManager.getTreesWithTask(tasks, trees);
 
 
