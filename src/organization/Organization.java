@@ -206,4 +206,7 @@ public class Organization {
                 "}\n";
     }
 
+    public void addTeam(Team team) {
+        this.teams.add(team);
+    }
 }
