@@ -62,6 +62,10 @@ public class Member {
         this.team = team;
     }
 
+    public ArrayList<Task> getTasks() {
+        return tasks;
+    }
+
 
 
 }
