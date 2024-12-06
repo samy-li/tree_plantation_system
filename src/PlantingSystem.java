@@ -192,6 +192,28 @@ public class PlantingSystem {
     }
 
     private void afficherTachesParZone() {
+        System.out.println("Saisissez le code postal");
+        String postalCode = scanner.nextLine();
+        int taskCount = 0;
+        for(Tree tree:trees){
+            if(tree.getPostalCode().equalsIgnoreCase(postalCode)){
+
+                if(!tree.getTasks().isEmpty()) {
+                    System.out.println(" - Pour " + tree.getType() + " avec l'ID: " + tree.getId());
+                    taskCount++;
+                    for (Task task : tree.getTasks()) {
+                        taskCount++;
+                        System.out.println("ID tâche: " + task.getTaskId());
+                        System.out.println("Nom tâche");
+                        System.out.println("Etat tâche: " + task.getTaskState());
+                    }
+                }
+
+            }
+            if(taskCount==0){
+                System.out.println("Aucune tâche trouvée pour ce code postal");
+            }
+        }
     }
 
     private void obtenirTachesFinaliseesMembre() {
