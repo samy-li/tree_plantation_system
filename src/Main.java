@@ -31,8 +31,12 @@ public class Main {
         // Récupérer les employés avec les tâches assignées
         ArrayList<Employee> employees = dataManager.getEmployees(members,tasks);
 
+
+        // Récupérer les équipes avec leur organisation assignée
+        ArrayList<Team> teamsWithOrgs = DataManager.getTeamsWithOrganizations(teams,organizations);
+
         // Récupérer les organisations avec les équipes assignées
-        ArrayList<Organization> organizationsWithTeams = DataManager.getOrganizationsWithTeams(teams, organizations);
+        ArrayList<Organization> organizationsWithTeams = DataManager.getOrganizationsWithTeams(teamsWithOrgs, organizations);
 
 
         ArrayList<Volunteer> volunteers = DataManager.getVolunteers(members,tasks);
