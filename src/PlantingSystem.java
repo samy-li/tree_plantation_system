@@ -271,9 +271,7 @@ public class PlantingSystem {
         }
     }
 
-    private void obtenirTachesFinaliseesMembre() {
-    }
-
+    
     private void obtenirTachesARealiserMembre() {
     }
 
@@ -505,14 +503,65 @@ public class PlantingSystem {
     }
 
     private void ajouterMembre() {
+    
+          System.out.println("Saisissez l'ID du membre ");
+int id = scanner.nextInt();
+scanner.nextLine(); // Consomme la ligne restante après nextInt()
+
+if (DataManager.getMemberById(id, members) != null) {
+    System.out.println("Un membre avec cet ID existe déjà");
+} else {
+    System.out.println("Saisissez le nom du membre  ");
+    String name = scanner.nextLine();
+
+    System.out.println("Rôle du membre (employee, volunteer, team-admin, organization-admin, system-admin)  ");
+    String role = scanner.nextLine().toLowerCase();
+
+    // Validation des rôles
+    if (!role.equals("employee") && !role.equals("volunteer") &&
+        !role.equals("team-admin") && !role.equals("organization-admin") &&
+        !role.equals("system-admin")) {
+        System.out.println("Rôle invalide. Les rôles valides sont : employee, volunteer, team-admin, organization-admin, system-admin.");
+        return; // Arrête la méthode si le rôle est invalide
     }
 
-    private void affichageOrganisations() {
+    System.out.println("Saisissez le code postal du membre ");
+    String postalCode = scanner.nextLine();
+
+    Member newMember = new Member(id, name, postalCode);
+
+    // Ajout du membre à la liste
+    members.add(newMember);
+    System.out.println("Membre ajouté avec succès  " + newMember.getName() + " (Rôle : " + role + ")");
+}
+
+    
+        
+    
+        private void affichageOrganisations() {
 
     }
 
     private void afficherListeOrganisations() {
+        System.out.println("Voici la liste des organisations disponibles : ");
+        if (organizations.isEmpty()) {
+            System.out.println("Aucune organisation disponible");
+        } else {
+            for (Organization org : organizations) {
+                System.out.println(" ID de l'organisation " + org.getId());
+                System.out.println(" Le nom de l'organisation est  " + org.getName());
+                System.out.println(" Le type : " + org.getType());
+                System.out.println(" le contact personnel est " + org.getContactPerson());
+                System.out.println(" l'email  " + org.getEmail());
+                System.out.println(" Téléphone : " + org.getTelNumber());
+                System.out.println(" Adresse est : " + org.getAddress());
+                System.out.println("Pays est  : " + org.getCountry());
+                System.out.println(" Code Postal : " + org.getPostalCode());
+                
+            }
+        }
     }
+    
 
     private void afficherEquipesOrganisation() {
         System.out.println("Saisissez l'ID de l'organisation");
