@@ -1,6 +1,7 @@
 import authentication.Authentication;
 import db.DataManager;
 import db.Database;
+import organization.Organization;
 import trees.Task;
 import trees.Tree;
 import users.Employee;
@@ -13,6 +14,8 @@ import java.util.ArrayList;
 public class Main {
     public static void main(String[] args){
         Database db = new Database();
+        System.out.println("Chargement des organisations...");
+        ArrayList<Organization> organizations = db.loadOrganizationsFromCSV("D:/MGL7010/test projet2/mgl-7010-projet-2/src/organization.csv");
         System.out.println("Chargement des membres...");
         ArrayList<Member> members = db.loadMembersFromCSV("D:/MGL7010/test projet2/mgl-7010-projet-2/src/person.csv");
         System.out.println("Chargement des tâches...");
