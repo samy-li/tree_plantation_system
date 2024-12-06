@@ -8,11 +8,13 @@ public class Member {
     private int id;
     private String name;
     private String role;
+    private String postalCode;
 
-    public Member(int id, String name, String role) {
+    public Member(int id, String name, String role, String postalCode) {
         this.id = id;
         this.name = name;
         this.role = role;
+        this.postalCode = postalCode;
 
     }
 
@@ -32,5 +34,6 @@ public class Member {
     public ArrayList<Tree> getPlantedTrees() {
         return null;
     }
+
 }
 
