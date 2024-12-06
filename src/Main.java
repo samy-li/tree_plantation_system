@@ -38,7 +38,7 @@ public class Main {
 
         PlantingSystem system = new PlantingSystem(members,tasks, trees, teams);
         if(auth.isUserAuthenticated())
-            system.startSystem(auth.getCurrentUserRole());
+            system.startSystem(auth.getCurrentUser());
 
 
 
