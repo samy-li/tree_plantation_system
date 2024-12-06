@@ -117,7 +117,7 @@ public class PlantingSystem {
             while (!exit){
                 System.out.println("\n--- Système de Plantation d'Arbres ---");
                 System.out.println("1. Afficher les tâches d'une organisation");
-                System.out.println("2. Ajouter un volontaire à une organisation");
+                System.out.println("2. Afficher les tâches à réaliser d'une organisation");
                 System.out.println("3. Ajouter une nouvelle organisation");
                 option = scanner.nextInt();
                 scanner.nextLine();
@@ -126,7 +126,7 @@ public class PlantingSystem {
                         afficherTachesOrganisation();
                         break;
                     case 2:
-                        ajouterMembre();
+                        afficherTachesARealiserOrganisation();
                         break;
                     case 3:
                         addOrganisation();
