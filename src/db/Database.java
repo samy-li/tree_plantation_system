@@ -203,8 +203,9 @@ public class Database implements Loadable {
                 int id = Integer.parseInt(data[0].trim());
                 String name = data[1].trim();
                 String role = data[2].trim();
+                String postalCode = data[6].trim();
 
-                members.add(new Member(id, name, role));
+                members.add(new Member(id, name, role, postalCode));
             }
 
         } catch (IOException e) {
