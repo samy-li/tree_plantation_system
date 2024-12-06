@@ -25,10 +25,6 @@ public class Main {
         ArrayList<Team> teams = db.loadTeamsFromCSV("D:/MGL7010/test projet2/mgl-7010-projet-2/src/team.csv");
 
 
-        DataManager dataManager = new DataManager();
-
-
-
 
         // Récupérer les équipes avec leur organisation assignée
         ArrayList<Team> teamsWithOrgs = DataManager.getTeamsWithOrganizations(teams,organizations);
@@ -40,11 +36,13 @@ public class Main {
 
         ArrayList<Tree> treesByTask = DataManager.getTreesWithTask(tasks, trees);
 
+        ArrayList<Member> membersWithTasks = DataManager.getMembersWithTasks(tasks, members);
+
 
         Authentication auth = new Authentication();
         auth.login();
 
-        PlantingSystem system = new PlantingSystem(members,tasks, treesByTask, teams, organizationsWithTeams);
+        PlantingSystem system = new PlantingSystem(membersWithTasks,tasks, treesByTask, teams, organizationsWithTeams);
         if(auth.isUserAuthenticated())
             system.startSystem(auth.getCurrentUser());
 

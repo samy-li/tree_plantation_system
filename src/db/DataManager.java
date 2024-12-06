@@ -155,4 +155,18 @@ public class DataManager {
         return teamsWithOrganizations;
     }
 
+    public static ArrayList<Member> getMembersWithTasks(ArrayList<Task> tasks, ArrayList<Member> members) {
+        ArrayList<Member> membersWithTasks = new ArrayList<>();
+        for (Member member : members) {
+            for (Task task : tasks) {
+                if (task.getPersonId() == member.getId()) {
+                    member.addTask(task);
+                }
+            }
+            membersWithTasks.add(member);
+        }
+        return membersWithTasks;
+    }
+
+
 }
