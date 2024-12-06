@@ -61,4 +61,8 @@ public class Team {
    public ArrayList<Tree> getPlantedTrees() {
         return null;
    }
+
+    public int getOrganizationId() {
+        return organizationId;
+    }
 }
