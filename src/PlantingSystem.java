@@ -48,6 +48,8 @@ public class PlantingSystem {
         while (!exit) {
             if (Objects.equals(currentUser.getRole(), "system-admin")) {
                     System.out.println("\n--- Système de Plantation d'Arbres ---");
+                    System.out.println("1. Rechercher un membre par ID");
+                    System.out.println("2. Afficher les arbres surveillés par une organisation");
                     System.out.println("1. Afficher les arbres surveillés par une organisation");
                     System.out.println("2. Afficher les arbres surveillés par une équipe");
                     System.out.println("3. Afficher les arbres surveillés par un membre");
@@ -62,6 +64,9 @@ public class PlantingSystem {
                     scanner.nextLine();
                     switch (option) {
                         case 1:
+                            afficherInformationsMembre();
+                            break;
+                        case 10:
                             afficherListeArbresSurveillesParOrganisation();
                             break;
                         case 2:
@@ -168,6 +173,17 @@ public class PlantingSystem {
             }
 
 
+        }
+    }
+
+    private void afficherInformationsMembre() {
+        System.out.println("Saisissez l'ID du membre");
+        int id = scanner.nextInt();
+        Member member = DataManager.getMemberById(id, members);
+        if(member != null) {
+            System.out.println("ID du membre: " + member.getId());
+            System.out.println("Nom du membre: " + member.getName());
+            System.out.println("Le code postal du membre: " + member.getPostalCode());
         }
     }
 
