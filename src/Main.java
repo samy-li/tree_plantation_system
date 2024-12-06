@@ -39,7 +39,7 @@ public class Main {
         Authentication auth = new Authentication();
         auth.login();
 
-        PlantingSystem system = new PlantingSystem(members,tasks, trees, teams);
+        PlantingSystem system = new PlantingSystem(members,tasks, trees, teams, organizations);
         if(auth.isUserAuthenticated())
             system.startSystem(auth.getCurrentUser());
 
