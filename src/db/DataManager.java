@@ -146,7 +146,7 @@ public class DataManager {
         for(Team team : teams) {
             for(Organization org:organizations){
                 if(org.getId() == team.getId()) {
-                    team.setOrganization = org;
+                    team.setOrganization(org);
                     break;
                 }
                 teamsWithOrganizations.add(team);
