@@ -25,10 +25,6 @@ public class Main {
         ArrayList<Team> teams = db.loadTeamsFromCSV("D:/MGL7010/test projet2/mgl-7010-projet-2/src/team.csv");
 
 
-        DataManager dataManager = new DataManager();
-
-
-
 
         // Récupérer les équipes avec leur organisation assignée
         ArrayList<Team> teamsWithOrgs = DataManager.getTeamsWithOrganizations(teams,organizations);
