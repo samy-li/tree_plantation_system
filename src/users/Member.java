@@ -47,6 +47,10 @@ public class Member {
         return this.plantedTrees;
     }
 
+    public void addTreeToPlantedTrees(Tree tree) {
+        this.plantedTrees.add(tree);
+    }
+
 
 }
 
