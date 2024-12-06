@@ -76,10 +76,10 @@ public class PlantingSystem {
                             obtenirTachesARealiserMembre();
                             break;
                         case 4:
-                            afficherTachesParZone();
+                            obtenirTachesFinaliseesMembre();
                             break;
                         case 5:
-                            obtenirTachesFinaliseesMembre();
+                            afficherTachesParZone();
                             break;
                         case 6:
                             afficherListeArbresSurveillesParOrganisation();
