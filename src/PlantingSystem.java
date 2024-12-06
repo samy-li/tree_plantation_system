@@ -428,6 +428,18 @@ public class PlantingSystem {
     }
 
     private void rechercherOrganisationParID() {
+        System.out.println("Saisissez l'ID de l'organisation");
+        int id = scanner.nextInt();
+        Organization org = DataManager.getOrganizationById(id, organizations);
+        if (org != null) {
+            System.out.println("ID de l'organisation : " + org.getId());
+            System.out.println("Nom de l'organisation : " + org.getName());
+            System.out.println("Adresse de l'organisation : " + org.getAddress());
+            System.out.println("Courriel de l'organisation : " + org.getEmail());
+        }else {
+            System.out.println("Cette organisation n'existe pas.");
+        }
+
     }
 
     private void ajouterNouvelleOrganisation() {
