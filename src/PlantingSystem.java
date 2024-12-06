@@ -183,7 +183,7 @@ public class PlantingSystem {
         if(member != null) {
             System.out.println("ID du membre: " + member.getId());
             System.out.println("Nom du membre: " + member.getName());
-            System.out.println("Le code postal du membre: " + member.getPostalCode());
+            System.out.println("Code postal: " + member.getPostalCode());
         }else {
             System.out.println("Ce membre n'existe pas.");
         }
