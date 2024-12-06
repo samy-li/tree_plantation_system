@@ -34,8 +34,8 @@ public class PlantingSystem {
         }
     }
 
-    public PlantingSystem(ArrayList<Member> members, ArrayList<Task> tasks, ArrayList<Tree> trees, ArrayList<Team> teams) {
-        this.organizations = new ArrayList<>();
+    public PlantingSystem(ArrayList<Member> members, ArrayList<Task> tasks, ArrayList<Tree> trees, ArrayList<Team> teams, ArrayList<Organization> organizations) {
+        this.organizations = organizations;
         this.scanner = new Scanner(System.in);
         this.members = members;
         this.tasks = tasks;
