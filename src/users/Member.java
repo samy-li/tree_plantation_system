@@ -31,9 +31,14 @@ public class Member {
         return role;
     }
 
+    public String getPostalCode(){
+        return this.postalCode;
+    }
+
     public ArrayList<Tree> getPlantedTrees() {
         return null;
     }
+
 
 }
 
