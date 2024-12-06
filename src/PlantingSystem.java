@@ -434,8 +434,13 @@ public class PlantingSystem {
         if (org != null) {
             System.out.println("ID de l'organisation : " + org.getId());
             System.out.println("Nom de l'organisation : " + org.getName());
+            System.out.println("Type : " + org.getType());
+            System.out.println("Personne à contacter : " + org.getContactPerson());
             System.out.println("Adresse de l'organisation : " + org.getAddress());
+            System.out.println("Code postal : " + org.getPostalCode());
+            System.out.println("Pays : " + org.getCountry());
             System.out.println("Courriel de l'organisation : " + org.getEmail());
+            System.out.println("Numéro de téléphone : " + org.getTelNumber());
         }else {
             System.out.println("Cette organisation n'existe pas.");
         }
