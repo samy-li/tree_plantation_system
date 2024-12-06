@@ -78,7 +78,7 @@ public class PlantingSystem {
                         case 4:
                             afficherTachesParZone();
                             break;
-                        case 4:
+                        case 5:
                             obtenirTachesFinaliseesMembre();
                             break;
                         case 6:
