@@ -103,7 +103,7 @@ public class PlantingSystem {
                             afficherEquipesOrganisation();
                             break;
                         case 13:
-                            afficherListeOrganisations(); // Méthode pour rechercher une organisation par ID
+                            ajouterEquipeAOrganisation();
                             break;
                         case 14:
                             exit = true;
@@ -401,6 +401,25 @@ public class PlantingSystem {
     }
 
     private void ajouterEquipeAOrganisation() {
+        System.out.println("Saisissez l'ID de l'organisation");
+        int id = scanner.nextInt();
+        Organization org = DataManager.getOrganizationById(id,organizations);
+        if (org != null) {
+            System.out.println("Saisissez l'id de l'équipe");
+            Team team = DataManager.getTeamById(id,teams);
+            if(team != null){
+                if(team.getOrganization().getId() != org.getId()){
+                    team.setOrganization(org);
+                    org.addTeam(team);
+                }else{
+                    System.out.println("Cette équipe est fait déjà partie de cette organisation");
+                }
+            }else {
+                System.out.println("Cette équipe n'existe pas");
+            }
+        }else{
+            System.out.println("Cette organisation n'existe pas");
+        }
     }
 
     private void afficherTachesFinaliseesEquipe() {
