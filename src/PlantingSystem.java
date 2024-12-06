@@ -210,9 +210,9 @@ public class PlantingSystem {
                 }
 
             }
-            if(taskCount==0){
-                System.out.println("Aucune tâche trouvée pour ce code postal");
-            }
+
+        }if(taskCount==0){
+            System.out.println("Aucune tâche trouvée pour ce code postal");
         }
     }
 
