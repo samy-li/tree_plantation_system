@@ -49,16 +49,19 @@ public class PlantingSystem {
             if (Objects.equals(currentUser.getRole(), "system-admin")) {
                     System.out.println("\n--- Système de Plantation d'Arbres ---");
                     System.out.println("1. Rechercher un membre par ID");
-                    System.out.println("2. Afficher les arbres surveillés par une organisation");
-                    System.out.println("1. Afficher les arbres surveillés par une organisation");
-                    System.out.println("2. Afficher les arbres surveillés par une équipe");
-                    System.out.println("3. Afficher les arbres surveillés par un membre");
-                    System.out.println("4. Ajouter un membre à une équipe");
-                    System.out.println("5. Ajouter une nouvelle organisation");
-                    System.out.println("6. Rechercher une organisation par ID");
-                    System.out.println("7. Lister les équipes associées à une organisation");
-                    System.out.println("8. Ajouter une équipe à une organisation");
-                    System.out.println("9. Quitter");
+                    System.out.println("2. Lister les tâches de ce membre");
+                    System.out.println("3. Lister les tâches à réaliser par ce membre");
+                    System.out.println("4. Lister les tâches finalisées ce membre");
+                    System.out.println("5. Lister les tâches par code postal");
+                    System.out.println("6. Afficher les arbres surveillés par une organisation");
+                    System.out.println("7. Afficher les arbres surveillés par une équipe");
+                    System.out.println("8. Afficher les arbres surveillés par un membre");
+                    System.out.println("9. Ajouter un membre à une équipe");
+                    System.out.println("10. Ajouter une nouvelle organisation");
+                    System.out.println("11. Rechercher une organisation par ID");
+                    System.out.println("12. Lister les équipes associées à une organisation");
+                    System.out.println("13. Ajouter une équipe à une organisation");
+                    System.out.println("14. Quitter");
                     System.out.print("Sélectionnez une option : ");
                     option = scanner.nextInt();
                     scanner.nextLine();
@@ -66,31 +69,43 @@ public class PlantingSystem {
                         case 1:
                             afficherInformationsMembre();
                             break;
-                        case 10:
-                            afficherListeArbresSurveillesParOrganisation();
-                            break;
                         case 2:
-                            afficherListeArbresSurveillesParEquipe();
+                            obtenirTachesMembre();
                             break;
                         case 3:
-                            afficherListeArbresSurveillesParMembre();
+                            obtenirTachesARealiserMembre();
                             break;
                         case 4:
-                            ajouterMembreAEquipe();
+                            afficherTachesParZone();
                             break;
-                        case 5:
-                            ajouterNouvelleOrganisation();
+                        case 4:
+                            obtenirTachesFinaliseesMembre();
                             break;
                         case 6:
-                            rechercherOrganisationParID();
+                            afficherListeArbresSurveillesParOrganisation();
                             break;
                         case 7:
-                            afficherEquipesOrganisation();
+                            afficherListeArbresSurveillesParEquipe();
                             break;
                         case 8:
-                            afficherListeOrganisations(); // Méthode pour rechercher une organisation par ID
+                            afficherListeArbresSurveillesParMembre();
                             break;
                         case 9:
+                            ajouterMembreAEquipe();
+                            break;
+                        case 10:
+                            ajouterNouvelleOrganisation();
+                            break;
+                        case 11:
+                            rechercherOrganisationParID();
+                            break;
+                        case 12:
+                            afficherEquipesOrganisation();
+                            break;
+                        case 13:
+                            afficherListeOrganisations(); // Méthode pour rechercher une organisation par ID
+                            break;
+                        case 14:
                             exit = true;
                             System.out.println("Fermeture du système.");
                             break;
@@ -174,6 +189,18 @@ public class PlantingSystem {
 
 
         }
+    }
+
+    private void afficherTachesParZone() {
+    }
+
+    private void obtenirTachesFinaliseesMembre() {
+    }
+
+    private void obtenirTachesARealiserMembre() {
+    }
+
+    private void obtenirTachesMembre() {
     }
 
     private void afficherInformationsMembre() {
