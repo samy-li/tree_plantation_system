@@ -432,6 +432,21 @@ public class PlantingSystem {
     }
 
     private void addOrganisation() {
+        System.out.println("Saisissez l'ID de l'organisation à ajouter");
+        int id = scanner.nextInt();
+        if(DataManager.getOrganizationById(id,organizations) != null) {
+            System.out.println("Saisissez le nom de l'organisation");
+            String name = scanner.nextLine();
+            System.out.println("Saisissez l'adresse de l'organisation");
+            String address = scanner.nextLine();
+            System.out.println( "Saisissez le numéro de téléphone de l'organisation");
+            String telNumber = scanner.nextLine();
+            System.out.println( "Saisissez l'adresse courriel de l'organisation");
+            String email = scanner.nextLine();
+            this.organizations.add(new Organization(id, name, address, telNumber, email));
+        }else{
+            System.out.println("Erreur :  une organisation avec le même ID existe déjà dans le système");
+        }
     }
 
     private void ajouterMembre() {
