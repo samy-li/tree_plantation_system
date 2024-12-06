@@ -54,6 +54,11 @@ public class Member {
         this.plantedTrees.add(tree);
     }
 
+    public Team getTeam() {
+        return team;
+    }
+
+
 
 }
 
