@@ -133,9 +133,10 @@ public class DataManager {
         for(Organization org : organizations) {
         for(Team team:teams){
             if(team.getOrganizationId() == org.getId()) {
-                organizationsWithTeams.add(org);
+                org.getTeams().add(team);
             }
         }
+        organizationsWithTeams.add(org);
         }
         return organizationsWithTeams;
     }
