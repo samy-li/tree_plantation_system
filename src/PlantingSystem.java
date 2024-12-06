@@ -475,8 +475,49 @@ public class PlantingSystem {
         }
     }
 
-    private void afficherTachesFinaliseesEquipe() {
+    private void afficherTachesFinaliseesEquipe(ArrayList<Team> teams, ArrayList<Task> tasks) {
+        System.out.println("Saisissez l'ID de l'équipe ");
+        int teamId = scanner.nextInt();
+        scanner.nextLine(); 
+    
+        Team team = DataManager.getTeamById(teamId, teams);
+        if (team == null) {
+            System.out.println("Aucune équipe trouvée avec cet ID");
+            return;
+        }
+    
+        ArrayList<Task> teamTasks = new ArrayList<>();
+        for (Task task : tasks) {
+            if (task.getTreeId() == team.getId()) { 
+                teamTasks.add(task);
+            }
+        }
+    
+        if (teamTasks.isEmpty()) {
+            System.out.println("Aucune tâche assignée à cette équipe.");
+            return;
+        }
+    
+        System.out.println("les tâches finalisées pour l'équipe " + team.getTeamName());
+        boolean hasCompletedTasks = false;
+    
+        for (Task task : teamTasks) {
+            if ("done".equalsIgnoreCase(task.getTaskState())) {
+                hasCompletedTasks = true;
+                System.out.println("ID de la tâche : " + task.getTaskId());
+                System.out.println("Nom de la tâche : " + task.getTaskName());
+                System.out.println("Type de tâche : " + task.getTaskType());
+                System.out.println("Description : " + task.getDescription());
+                System.out.println("Durée : " + task.getTaskDuration() + " heures");
+                System.out.println("Commentaire : " + task.getComment());
+            }
+        }
+    
+        if (!hasCompletedTasks) {
+            System.out.println("Aucune tâche finalisée pour cette équipe.");
+        }
     }
+    
 
     private void afficherTachesARealiserEquipe() {
     }
