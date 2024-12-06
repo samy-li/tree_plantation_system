@@ -181,7 +181,7 @@ public class Database implements Loadable {
             }
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.err.println("Erreur: impossible d'ouvrir le fichier");
         }
         return organisations;
     }
