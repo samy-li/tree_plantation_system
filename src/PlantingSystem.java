@@ -118,7 +118,7 @@ public class PlantingSystem {
                 System.out.println("\n--- Système de Plantation d'Arbres ---");
                 System.out.println("1. Afficher les tâches d'une organisation");
                 System.out.println("2. Afficher les tâches à réaliser d'une organisation");
-                System.out.println("3. Ajouter une nouvelle organisation");
+                System.out.println("3. Afficher les tâches finalisées d'une organisation");
                 option = scanner.nextInt();
                 scanner.nextLine();
                 switch (option) {
@@ -129,7 +129,7 @@ public class PlantingSystem {
                         afficherTachesARealiserOrganisation();
                         break;
                     case 3:
-                        addOrganisation();
+                        afficherTachesFinaliseesOrganisation();
                         break;
                     default:
                         System.out.println("Option invalide. Veuillez réessayer.");
