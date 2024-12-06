@@ -116,7 +116,7 @@ public class PlantingSystem {
             else if(Objects.equals(currentUser.getRole(), "organisation-admin")) {
             while (!exit){
                 System.out.println("\n--- Système de Plantation d'Arbres ---");
-                System.out.println("1. Afficher la liste des organisations et leurs informations");
+                System.out.println("1. Afficher les tâches d'une organisation");
                 System.out.println("2. Ajouter un volontaire à une organisation");
                 System.out.println("3. Ajouter une nouvelle organisation");
                 option = scanner.nextInt();
@@ -453,6 +453,7 @@ public class PlantingSystem {
     }
 
     private void affichageOrganisations() {
+
     }
 
     private void afficherListeOrganisations() {
