@@ -34,8 +34,8 @@ public class PlantingSystem {
         }
     }
 
-    public PlantingSystem(ArrayList<Member> members, ArrayList<Task> tasks, ArrayList<Tree> trees, ArrayList<Team> teams) {
-        this.organizations = new ArrayList<>();
+    public PlantingSystem(ArrayList<Member> members, ArrayList<Task> tasks, ArrayList<Tree> trees, ArrayList<Team> teams, ArrayList<Organization> organizations) {
+        this.organizations = organizations;
         this.scanner = new Scanner(System.in);
         this.members = members;
         this.tasks = tasks;
@@ -48,44 +48,64 @@ public class PlantingSystem {
         while (!exit) {
             if (Objects.equals(currentUser.getRole(), "system-admin")) {
                     System.out.println("\n--- Système de Plantation d'Arbres ---");
-                    System.out.println("1. Afficher les arbres surveillés par une organisation");
-                    System.out.println("2. Afficher les arbres surveillés par une équipe");
-                    System.out.println("3. Afficher les arbres surveillés par un membre");
-                    System.out.println("4. Ajouter un membre à une équipe");
-                    System.out.println("5. Ajouter une nouvelle organisation");
-                    System.out.println("6. Rechercher une organisation par ID");
-                    System.out.println("7. Lister les équipes associées à une organisation");
-                    System.out.println("8. Ajouter une équipe à une organisation");
-                    System.out.println("9. Quitter");
+                    System.out.println("1. Rechercher un membre par ID");
+                    System.out.println("2. Lister les tâches de ce membre");
+                    System.out.println("3. Lister les tâches à réaliser par ce membre");
+                    System.out.println("4. Lister les tâches finalisées ce membre");
+                    System.out.println("5. Lister les tâches par code postal");
+                    System.out.println("6. Afficher les arbres surveillés par une organisation");
+                    System.out.println("7. Afficher les arbres surveillés par une équipe");
+                    System.out.println("8. Afficher les arbres surveillés par un membre");
+                    System.out.println("9. Ajouter un membre à une équipe");
+                    System.out.println("10. Ajouter une nouvelle organisation");
+                    System.out.println("11. Rechercher une organisation par ID");
+                    System.out.println("12. Lister les équipes associées à une organisation");
+                    System.out.println("13. Ajouter une équipe à une organisation");
+                    System.out.println("14. Quitter");
                     System.out.print("Sélectionnez une option : ");
                     option = scanner.nextInt();
                     scanner.nextLine();
                     switch (option) {
                         case 1:
-                            afficherListeArbresSurveillesParOrganisation();
+                            afficherInformationsMembre();
                             break;
                         case 2:
-                            afficherListeArbresSurveillesParEquipe();
+                            obtenirTachesMembre();
                             break;
                         case 3:
-                            afficherListeArbresSurveillesParMembre();
+                            obtenirTachesARealiserMembre();
                             break;
                         case 4:
-                            ajouterMembreAEquipe();
+                            obtenirTachesFinaliseesMembre();
                             break;
                         case 5:
-                            ajouterNouvelleOrganisation();
+                            afficherTachesParZone();
                             break;
                         case 6:
-                            rechercherOrganisationParID();
+                            afficherListeArbresSurveillesParOrganisation();
                             break;
                         case 7:
-                            afficherEquipesOrganisation();
+                            afficherListeArbresSurveillesParEquipe();
                             break;
                         case 8:
-                            afficherListeOrganisations(); // Méthode pour rechercher une organisation par ID
+                            afficherListeArbresSurveillesParMembre();
                             break;
                         case 9:
+                            ajouterMembreAEquipe();
+                            break;
+                        case 10:
+                            ajouterNouvelleOrganisation();
+                            break;
+                        case 11:
+                            rechercherOrganisationParID();
+                            break;
+                        case 12:
+                            afficherEquipesOrganisation();
+                            break;
+                        case 13:
+                            afficherListeOrganisations(); // Méthode pour rechercher une organisation par ID
+                            break;
+                        case 14:
                             exit = true;
                             System.out.println("Fermeture du système.");
                             break;
@@ -168,6 +188,53 @@ public class PlantingSystem {
             }
 
 
+        }
+    }
+
+    private void afficherTachesParZone() {
+        System.out.println("Saisissez le code postal");
+        String postalCode = scanner.nextLine();
+        int taskCount = 0;
+        for(Tree tree:trees){
+            if(tree.getPostalCode().equalsIgnoreCase(postalCode)){
+
+                if(!tree.getTasks().isEmpty()) {
+                    System.out.println(" - Pour " + tree.getType() + " avec l'ID: " + tree.getId());
+                    taskCount++;
+                    for (Task task : tree.getTasks()) {
+                        taskCount++;
+                        System.out.println("ID tâche: " + task.getTaskId());
+                        System.out.println("Nom tâche");
+                        System.out.println("Etat tâche: " + task.getTaskState());
+                    }
+                }
+
+            }
+
+        }if(taskCount==0){
+            System.out.println("Aucune tâche trouvée pour ce code postal");
+        }
+    }
+
+    private void obtenirTachesFinaliseesMembre() {
+    }
+
+    private void obtenirTachesARealiserMembre() {
+    }
+
+    private void obtenirTachesMembre() {
+    }
+
+    private void afficherInformationsMembre() {
+        System.out.println("Saisissez l'ID du membre");
+        int id = scanner.nextInt();
+        Member member = DataManager.getMemberById(id, members);
+        if(member != null) {
+            System.out.println("ID du membre: " + member.getId());
+            System.out.println("Nom du membre: " + member.getName());
+            System.out.println("Code postal: " + member.getPostalCode());
+        }else {
+            System.out.println("Ce membre n'existe pas.");
         }
     }
 
@@ -361,6 +428,23 @@ public class PlantingSystem {
     }
 
     private void rechercherOrganisationParID() {
+        System.out.println("Saisissez l'ID de l'organisation");
+        int id = scanner.nextInt();
+        Organization org = DataManager.getOrganizationById(id, organizations);
+        if (org != null) {
+            System.out.println("ID de l'organisation : " + org.getId());
+            System.out.println("Nom de l'organisation : " + org.getName());
+            System.out.println("Type : " + org.getType());
+            System.out.println("Personne à contacter : " + org.getContactPerson());
+            System.out.println("Adresse de l'organisation : " + org.getAddress());
+            System.out.println("Code postal : " + org.getPostalCode());
+            System.out.println("Pays : " + org.getCountry());
+            System.out.println("Courriel de l'organisation : " + org.getEmail());
+            System.out.println("Numéro de téléphone : " + org.getTelNumber());
+        }else {
+            System.out.println("Cette organisation n'existe pas.");
+        }
+
     }
 
     private void ajouterNouvelleOrganisation() {

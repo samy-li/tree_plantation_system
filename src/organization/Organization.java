@@ -11,6 +11,10 @@ import java.util.ArrayList;
  * Cette classe représente una organisation.
  */
 public class Organization {
+    private String postalCode;
+    private String country;
+    private String contactPerson;
+    private String type;
     private int id;
     private String name;
     private String address;
@@ -33,6 +37,20 @@ public class Organization {
         this.members = new ArrayList<>();
         this.teams = new ArrayList<>();
 
+    }
+
+    public Organization(int id,String name, String type, String contactPerson,String contactEmail, String telNumber, String address, String country,String postalCode){
+        this.id = id;
+        this.name = name;
+        this.type = type;
+        this.contactPerson = contactPerson;
+        this.email = contactEmail;
+        this.address = address;
+        this.telNumber = telNumber;
+        this.country = country;
+        this.postalCode = postalCode;
+        this.members = new ArrayList<>();
+        this.teams = new ArrayList<>();
     }
 
     /**
@@ -120,6 +138,57 @@ public class Organization {
         return teams;
     }
 
+    public String getPostalCode() {
+        return postalCode;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public String getContactPerson() {
+        return contactPerson;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setPostalCode(String postalCode) {
+        this.postalCode = postalCode;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public void setContactPerson(String contactPerson) {
+        this.contactPerson = contactPerson;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public void setTelNumber(String telNumber) {
+        this.telNumber = telNumber;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
     /**
      * Retourne les informations d'une Organization.
