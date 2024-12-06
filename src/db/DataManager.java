@@ -128,5 +128,16 @@ public class DataManager {
 
         return treesWithTasks;  // Retourne la liste des arbres avec leurs tâches associées
     }
+    public static ArrayList<Organization> getOrganizationsWithTeams(ArrayList<Team> teams, ArrayList<Organization> organizations) {
+        ArrayList<Organization> organizationsWithTeams = new ArrayList<>();
+        for(Organization org : organizations) {
+        for(Team team:teams){
+            if(team.getOrganizationId() == org.getId()) {
+                organizationsWithTeams.add(org);
+            }
+        }
+        }
+        return organizationsWithTeams;
+    }
 
 }
