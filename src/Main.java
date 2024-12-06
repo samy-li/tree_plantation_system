@@ -27,8 +27,7 @@ public class Main {
 
         DataManager dataManager = new DataManager();
 
-        // Récupérer les employés avec les tâches assignées
-        ArrayList<Employee> employees = dataManager.getEmployees(members,tasks);
+
 
 
         // Récupérer les équipes avec leur organisation assignée
