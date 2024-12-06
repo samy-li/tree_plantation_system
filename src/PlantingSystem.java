@@ -425,6 +425,18 @@ public class PlantingSystem {
     }
 
     private void afficherEquipesOrganisation() {
+        System.out.println("Saisissez l'ID de l'organisation");
+        int id = scanner.nextInt();
+        Organization org = DataManager.getOrganizationById(id, organizations);
+        if (org != null) {
+            for(Team team : org.getTeams()) {
+
+                System.out.println("+ ID de la team: " + team.getId());
+                System.out.println("+ Nom : " + team.getTeamName());
+                System.out.println("");
+            }
+        }
+
     }
 
     private void rechercherOrganisationParID() {
