@@ -123,7 +123,7 @@ public class PlantingSystem {
                 scanner.nextLine();
                 switch (option) {
                     case 1:
-                        affichageOrganisations();
+                        afficherTachesOrganisation();
                         break;
                     case 2:
                         ajouterMembre();
