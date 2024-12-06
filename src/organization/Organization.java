@@ -11,6 +11,10 @@ import java.util.ArrayList;
  * Cette classe représente una organisation.
  */
 public class Organization {
+    private String postalCode;
+    private String country;
+    private String contactPerson;
+    private String type;
     private int id;
     private String name;
     private String address;
@@ -33,6 +37,20 @@ public class Organization {
         this.members = new ArrayList<>();
         this.teams = new ArrayList<>();
 
+    }
+
+    public Organization(int id,String name, String type, String contactPerson,String contactEmail, String telNumber, String address, String country,String postalCode){
+        this.id = id;
+        this.name = name;
+        this.type = type;
+        this.contactPerson = contactPerson;
+        this.email = contactEmail;
+        this.address = address;
+        this.telNumber = telNumber;
+        this.country = country;
+        this.postalCode = postalCode;
+        this.members = new ArrayList<>();
+        this.teams = new ArrayList<>();
     }
 
     /**
