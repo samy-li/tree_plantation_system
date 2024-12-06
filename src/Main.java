@@ -8,7 +8,6 @@ import users.Employee;
 import users.Member;
 import users.Team;
 import users.Volunteer;
-import java.io.FileNotFoundException;
 import java.util.ArrayList;
 
 public class Main {
@@ -28,21 +27,24 @@ public class Main {
 
         DataManager dataManager = new DataManager();
 
-        // Récupérer les employés avec les tâches assignées
-        ArrayList<Employee> employees = dataManager.getEmployees(members,tasks);
+
+
+
+        // Récupérer les équipes avec leur organisation assignée
+        ArrayList<Team> teamsWithOrgs = DataManager.getTeamsWithOrganizations(teams,organizations);
 
         // Récupérer les organisations avec les équipes assignées
-        ArrayList<Organization> organizationsWithTeams = DataManager.getOrganizationsWithTeams(teams, organizations);
+        ArrayList<Organization> organizationsWithTeams = DataManager.getOrganizationsWithTeams(teamsWithOrgs, organizations);
 
 
-        ArrayList<Volunteer> volunteers = DataManager.getVolunteers(members,tasks);
+
         ArrayList<Tree> treesByTask = DataManager.getTreesWithTask(tasks, trees);
 
 
         Authentication auth = new Authentication();
         auth.login();
 
-        PlantingSystem system = new PlantingSystem(members,tasks, trees, teams, organizationsWithTeams);
+        PlantingSystem system = new PlantingSystem(members,tasks, treesByTask, teams, organizationsWithTeams);
         if(auth.isUserAuthenticated())
             system.startSystem(auth.getCurrentUser());
 
