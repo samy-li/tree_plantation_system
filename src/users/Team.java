@@ -72,4 +72,9 @@ public class Team {
     public void setOrganization(Organization org) {
         this.organization = org;
     }
+    public Organization getOrganization(){
+        return this.organization;
+    }
+
+
 }
