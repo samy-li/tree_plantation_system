@@ -1,6 +1,7 @@
 package users;
 
 
+import trees.Task;
 import trees.Tree;
 import java.util.ArrayList;
 
@@ -11,6 +12,7 @@ public class Member {
     private String postalCode;
     private Team team;
     private ArrayList<Tree> plantedTrees;
+    private ArrayList<Task> tasks;
 
     public Member(int id, String name, String role, String postalCode) {
         this.id = id;
@@ -19,8 +21,7 @@ public class Member {
         this.postalCode = postalCode;
         this.team = null;
         this.plantedTrees = new ArrayList<>();
-
-
+        this.tasks = new ArrayList<>();
     }
 
     public Member(int id,String name, String role){
