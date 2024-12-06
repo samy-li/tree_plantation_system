@@ -40,11 +40,13 @@ public class Main {
 
         ArrayList<Tree> treesByTask = DataManager.getTreesWithTask(tasks, trees);
 
+        ArrayList<Member> membersWithTasks = DataManager.getMembersWithTasks(tasks, members);
+
 
         Authentication auth = new Authentication();
         auth.login();
 
-        PlantingSystem system = new PlantingSystem(members,tasks, treesByTask, teams, organizationsWithTeams);
+        PlantingSystem system = new PlantingSystem(membersWithTasks,tasks, treesByTask, teams, organizationsWithTeams);
         if(auth.isUserAuthenticated())
             system.startSystem(auth.getCurrentUser());
 
