@@ -31,6 +31,9 @@ public class Main {
         // Récupérer les employés avec les tâches assignées
         ArrayList<Employee> employees = dataManager.getEmployees(members,tasks);
 
+        // Récupérer les organisations avec les équipes assignées
+        ArrayList<Organization> organizationsWithTeams = DataManager.getOrganizationsWithTeams(teams, organizations);
+
 
         ArrayList<Volunteer> volunteers = DataManager.getVolunteers(members,tasks);
         ArrayList<Tree> treesByTask = DataManager.getTreesWithTask(tasks, trees);
@@ -39,7 +42,7 @@ public class Main {
         Authentication auth = new Authentication();
         auth.login();
 
-        PlantingSystem system = new PlantingSystem(members,tasks, trees, teams, organizations);
+        PlantingSystem system = new PlantingSystem(members,tasks, trees, teams, organizationsWithTeams);
         if(auth.isUserAuthenticated())
             system.startSystem(auth.getCurrentUser());
 
