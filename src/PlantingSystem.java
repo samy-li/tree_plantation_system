@@ -271,9 +271,7 @@ public class PlantingSystem {
         }
     }
 
-    private void obtenirTachesFinaliseesMembre() {
-    }
-
+    
     private void obtenirTachesARealiserMembre() {
     }
 
@@ -477,10 +475,93 @@ public class PlantingSystem {
         }
     }
 
-    private void afficherTachesFinaliseesEquipe() {
+    private void afficherTachesFinaliseesEquipe(ArrayList<Team> teams, ArrayList<Task> tasks) {
+        System.out.println("Saisissez l'ID de l'équipe ");
+        int teamId = scanner.nextInt();
+        scanner.nextLine(); 
+    
+        Team team = DataManager.getTeamById(teamId, teams);
+        if (team == null) {
+            System.out.println("Aucune équipe trouvée avec cet ID");
+            return;
+        }
+    
+        ArrayList<Task> teamTasks = new ArrayList<>();
+        for (Task task : tasks) {
+            if (task.getTreeId() == team.getId()) { 
+                teamTasks.add(task);
+            }
+        }
+    
+        if (teamTasks.isEmpty()) {
+            System.out.println("Aucune tâche assignée à cette équipe.");
+            return;
+        }
+    
+        System.out.println("les tâches finalisées pour l'équipe " + team.getTeamName());
+        boolean hasCompletedTasks = false;
+    
+        for (Task task : teamTasks) {
+            if ("done".equalsIgnoreCase(task.getTaskState())) {
+                hasCompletedTasks = true;
+                System.out.println("ID de la tâche : " + task.getTaskId());
+                System.out.println("Nom de la tâche : " + task.getTaskName());
+                System.out.println("Type de tâche : " + task.getTaskType());
+                System.out.println("Description : " + task.getDescription());
+                System.out.println("Durée : " + task.getTaskDuration() + " heures");
+                System.out.println("Commentaire : " + task.getComment());
+            }
+        }
+    
+        if (!hasCompletedTasks) {
+            System.out.println("Aucune tâche finalisée pour cette équipe.");
+        }
     }
+    
 
-    private void afficherTachesARealiserEquipe() {
+    
+        private void afficherTachesARealiserEquipe(ArrayList<Task> tasks, ArrayList<Team> teams, int teamId) {
+            System.out.println("Voici les tâches à réaliser pour l'équipe avec ID  " + teamId);
+            
+            // Recherche de l'équipe par ID
+            Team team = DataManager.getTeamById(teamId, teams);
+            
+            if (team == null) {
+                System.out.println("L'équipe avec l'ID " + teamId + " n'existe pas");
+                return;
+            }
+        
+            // Filtrage des tâches à réaliser (celles dont l'état est 'à réaliser')
+            ArrayList<Task> tasksToDo = new ArrayList<>();
+            for (Task task : tasks) {
+                if ("à réaliser".equalsIgnoreCase(task.getTaskState())) {
+                    // Vérifier si la tâche correspond à l'équipe 
+                    if (task.getTaskType().equalsIgnoreCase("team") && task.getTreeId() == team.getId()) {
+                        tasksToDo.add(task);
+                    }
+                }
+            }
+        
+            if (tasksToDo.isEmpty()) {
+                System.out.println("Aucune tâche à réaliser pour cette équipe");
+            } else {
+                // Affichage des tâches à réaliser pour l'équipe
+                for (Task task : tasksToDo) {
+        
+                    System.out.println("ID de la tâche est  " + task.getTaskId());
+                    System.out.println("Le nom de la tâche est  " + task.getTaskName());
+                    System.out.println("Le type de la tâche est " + task.getTaskType());
+                    System.out.println("La date d'attribution est  " + task.getAttrDate());
+                    System.out.println("La date de fin : " + task.getEndDate());
+                    System.out.println("l'etat de la tâche est " + task.getTaskState());
+                    System.out.println("La description de la tache  " + task.getDescription());
+                    System.out.println("La durée estimée : " + task.getTaskDuration() );
+                    System.out.println("voici le Commentaire  " + task.getComment());
+                    
+                }
+            }
+        }
+        
     }
 
     private void afficherTachesEquipe() {
@@ -505,14 +586,65 @@ public class PlantingSystem {
     }
 
     private void ajouterMembre() {
+    
+          System.out.println("Saisissez l'ID du membre ");
+int id = scanner.nextInt();
+scanner.nextLine(); // Consomme la ligne restante après nextInt()
+
+if (DataManager.getMemberById(id, members) != null) {
+    System.out.println("Un membre avec cet ID existe déjà");
+} else {
+    System.out.println("Saisissez le nom du membre  ");
+    String name = scanner.nextLine();
+
+    System.out.println("Rôle du membre (employee, volunteer, team-admin, organization-admin, system-admin)  ");
+    String role = scanner.nextLine().toLowerCase();
+
+    // Validation des rôles
+    if (!role.equals("employee") && !role.equals("volunteer") &&
+        !role.equals("team-admin") && !role.equals("organization-admin") &&
+        !role.equals("system-admin")) {
+        System.out.println("Rôle invalide. Les rôles valides sont : employee, volunteer, team-admin, organization-admin, system-admin.");
+        return; // Arrête la méthode si le rôle est invalide
     }
 
-    private void affichageOrganisations() {
+    System.out.println("Saisissez le code postal du membre ");
+    String postalCode = scanner.nextLine();
+
+    Member newMember = new Member(id, name, postalCode);
+
+    // Ajout du membre à la liste
+    members.add(newMember);
+    System.out.println("Membre ajouté avec succès  " + newMember.getName() + " (Rôle : " + role + ")");
+}
+
+    
+        
+    
+        private void affichageOrganisations() {
 
     }
 
     private void afficherListeOrganisations() {
+        System.out.println("Voici la liste des organisations disponibles : ");
+        if (organizations.isEmpty()) {
+            System.out.println("Aucune organisation disponible");
+        } else {
+            for (Organization org : organizations) {
+                System.out.println(" ID de l'organisation " + org.getId());
+                System.out.println(" Le nom de l'organisation est  " + org.getName());
+                System.out.println(" Le type : " + org.getType());
+                System.out.println(" le contact personnel est " + org.getContactPerson());
+                System.out.println(" l'email  " + org.getEmail());
+                System.out.println(" Téléphone : " + org.getTelNumber());
+                System.out.println(" Adresse est : " + org.getAddress());
+                System.out.println("Pays est  : " + org.getCountry());
+                System.out.println(" Code Postal : " + org.getPostalCode());
+                
+            }
+        }
     }
+    
 
     private void afficherEquipesOrganisation() {
         System.out.println("Saisissez l'ID de l'organisation");
