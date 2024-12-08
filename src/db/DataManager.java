@@ -119,7 +119,7 @@ public class DataManager {
 
         for (Tree tree : trees) {
             for (Task task : tasks) {
-                if (task.getTreeId() == tree.getId()) {
+                if (task.getTreeId() == tree.getId() && !tree.getTasks().contains(task)) {
                     tree.addTask(task);
                 }
             }
