@@ -272,13 +272,117 @@ public class PlantingSystem {
     }
 
     private void obtenirTachesFinaliseesMembre() {
+        System.out.println("Veuillez Saisissir l'ID du membre ");
+        int memberId = scanner.nextInt();
+        scanner.nextLine(); 
+    
+        // Récupération du membre par ID
+        Member member = DataManager.getMemberById(memberId, members);
+    
+        // Vérifier si le membre existe
+        if (member == null) {
+            System.out.println("Aucun membre trouvé avec cet ID");
+            return;
+        }
+    
+        System.out.println("Tâches finalisées pour le membre : " + member.getName());
+        
+    
+        // Parcourir les tâches du membre pour les tâches finalisées
+        for (Task task : member.getTasks()) {
+            if (task.getTaskState().equalsIgnoreCase("done")) {
+                
+                System.out.println("ID de la tâche est  " + task.getTaskId());
+                System.out.println("Le type de la tâche est  " + task.getTaskType());
+                System.out.println("le nom de la tâche : " + task.getTaskName());
+                System.out.println("État : " + task.getTaskState());
+                System.out.println("Date d'attribution : " + task.getAttrDate());
+                System.out.println("Date de fin : " + task.getEndDate());
+            
+            }
+        }
+    
+       
+        
     }
-
+    
     private void obtenirTachesARealiserMembre() {
+        //  Demander l'ID du membre à l'utilisateur
+        System.out.println("Saisissez l'ID du membre ");
+        int id = scanner.nextInt();
+        scanner.nextLine(); 
+    
+        // 2Récupérer le membre à partir de l'ID
+        Member member = DataManager.getMemberById(id, members);
+    
+        //  Vérifier si le membre existe
+        if (member == null) {
+            System.out.println("Aucun membre trouvé avec l'ID saisi");
+            return;
+        }
+    
+        //  Récupérer et parcourir les tâches assignées au membre
+        System.out.println("Tâches à réaliser pour le membre " + member.getName());
+        boolean hasPendingTasks = false;
+    
+        for (Task task : member.getTasks()) {
+            if (task.getTaskState().equalsIgnoreCase("todo")) {
+                // Afficher les détails de la tâche
+                System.out.println("l'ID de la tâche est  " + task.getTaskId());
+                System.out.println("Type de la tâche est  " + task.getTaskType());
+                System.out.println("Nom de la tâche est  " + task.getTaskName());
+                System.out.println("l État est  " + task.getTaskState());
+                System.out.println("la date d'attribution : " + task.getAttrDate());
+                hasPendingTasks = true;
+            }
+        }
+    
+        // 5. Si aucune tâche à réaliser n'a été trouvée
+        if (!hasPendingTasks) {
+            System.out.println("Aucune tâche à réaliser assignée à ce membre");
+        }
     }
-
+    
+  
     private void obtenirTachesMembre() {
-    }
+         // Création d'un objet Scanner pour lire l'entrée de l'utilisateur
+         Scanner scanner = new Scanner(System.in);
+        
+         // Demander à l'utilisateur de saisir l'ID du membre
+         System.out.println("Saisissez l'ID du membre ");
+         int memberId = scanner.nextInt(); // Lire l'ID du membre
+         scanner.nextLine();  // Consommer la ligne restante dans le buffer (pour éviter un problème de lecture ultérieure)
+     
+         // Récupérer l'objet membre correspondant à l'ID fourni
+         Member member = DataManager.getMemberById(memberId, members);
+         
+         // Vérifier si le membre existe
+         if (member == null) {
+             // Si aucun membre n'est trouvé avec cet ID, afficher un message d'erreur et quitter la méthode
+             System.out.println("L'ID fourni ne correspond à aucun membre.");
+             return;  // Sortir de la méthode si le membre n'existe pas
+         }
+     
+         // Récupérer la liste des tâches assignées au membre
+         ArrayList<Task> memberTasks = member.getTasks();
+         
+         // Vérifier si le membre a des tâches
+         if (memberTasks.isEmpty()) {
+             // Si la liste des tâches est vide, afficher un message indiquant que le membre n'a pas de tâches
+             System.out.println("Ce membre n'a aucune tâche.");
+             return;  // Sortir de la méthode si le membre n'a pas de tâches
+         }
+     
+         // Afficher un message indiquant le nom du membre et ses tâches
+         System.out.println("Les tâches qui sont assignées au membre " + member.getName());
+     
+         // Parcourir toutes les tâches du membre et afficher les détails de chaque tâche
+         for (Task task : memberTasks) {
+             task.afficherDetailsTask(task);  // Afficher les détails de la tâche en appelant la méthode appropriée
+         }
+     }
+ 
+    
 
     private void afficherInformationsMembre() {
         System.out.println("Saisissez l'ID du membre");
@@ -477,12 +581,15 @@ public class PlantingSystem {
         }
     }
 
-    private void afficherTachesFinaliseesEquipe(ArrayList<Team> teams, ArrayList<Task> tasks) {
-        System.out.println("Saisissez l'ID de l'équipe ");
+    private void afficherTachesFinaliseesEquipe() {
+        System.out.println("Veuillez Saisissir l'ID de l'équipe ");
         int teamId = scanner.nextInt();
         scanner.nextLine(); 
     
+        
         Team team = DataManager.getTeamById(teamId, teams);
+    
+        // Vérifier si l'équipe existe
         if (team == null) {
             System.out.println("Aucune équipe trouvée avec cet ID");
             return;
@@ -569,7 +676,7 @@ public class PlantingSystem {
     private void afficherTachesEquipe() {
     }
 
-    private void addOrganisation() {
+    private void  ajouterNouvelleOrganisation() {
         System.out.println("Saisissez l'ID de l'organisation à ajouter");
         int id = scanner.nextInt();
         if(DataManager.getOrganizationById(id,organizations) != null) {
@@ -632,8 +739,6 @@ public class PlantingSystem {
 
     }
 
-    private void ajouterNouvelleOrganisation() {
-    }
 
     private void afficherListeArbresSurveillesParOrganisation() {
         System.out.println("Saisir l'ID de l'organisation");
@@ -771,7 +876,7 @@ public class PlantingSystem {
             if (trees.isEmpty()) {
                 System.out.println("Aucun arbre planté par cette organization.");
             } else {
-                System.out.println("Arbres plantés par " + organization.getName() + ":");
+                System.out.println("Arbres plantés par " + organization.getName() );
                 for (Tree tree : trees) {
                     System.out.println(tree.afficherDetails());
                 }
@@ -780,40 +885,7 @@ public class PlantingSystem {
             System.out.println("Organization non trouvée.");
         }
     }
-    private void addOrganization() {
-        int organisationId = -1;
-        String organisationName = "";
-        while (organisationId == -1) {
-            System.out.println("Entrez l'id de l'organisation (obligatoire): ");
-            organisationId = scanner.nextInt();
-        }
-
-        while (organisationName.isEmpty()){
-            System.out.print("Entrez le nom de l'organisation (obligatoire) : ");
-            organisationName = scanner.nextLine();
-        }
-        System.out.print("Entrez l'adresse de l'organisation : ");
-        String organisationAddress = scanner.nextLine();
-        System.out.print("Entrez le numéro de téléphone : ");
-        String orgTelNumber = scanner.nextLine();
-
-        System.out.print("Entrez l'adresse courriel : ");
-        String orgMail = scanner.nextLine();
-
-        if (findOrganizationById(organisationId) != null) {
-            System.out.println("Une organisation avec cet ID existe déjà. Veuillez en choisir un autre.");
-            return;
-        }
-
-        if (findOrganization(organisationName) != null) {
-            System.out.println("Une organisation avec ce nom existe déjà. Veuillez choisir un autre nom.");
-            return;
-        }
-        Organization neworganisation = new Organization(organisationId, organisationName, organisationAddress, orgTelNumber,orgMail);
-
-        organizations.add(neworganisation);
-        System.out.println("organisation ajoutée avec succès : " + neworganisation.getName());
-    }
+    
 
     public Organization findOrganizationById(int id) {
         for (Organization organization : organizations) {
