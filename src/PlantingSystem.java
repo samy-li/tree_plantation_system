@@ -273,49 +273,44 @@ public class PlantingSystem {
 
     private void obtenirTachesFinaliseesMembre() {
     }
-
     private void obtenirTachesARealiserMembre() {
-        Scanner scanner = new Scanner(System.in);
-    
-        System.out.println("Saisissez l'ID du membre :");
-        int memberId = scanner.nextInt();
+        //  Demander l'ID du membre à l'utilisateur
+        System.out.println("Saisissez l'ID du membre ");
+        int id = scanner.nextInt();
         scanner.nextLine(); 
     
-        
-        Member member = DataManager.getMemberById(memberId, members);
+        // 2Récupérer le membre à partir de l'ID
+        Member member = DataManager.getMemberById(id, members);
+    
+        //  Vérifier si le membre existe
         if (member == null) {
-            System.out.println("Aucun membre trouvé avec cet ID");
+            System.out.println("Aucun membre trouvé avec l'ID saisi");
             return;
         }
     
-        
-        ArrayList<Task> memberTasks = member.getTasks();
+        //  Récupérer et parcourir les tâches assignées au membre
+        System.out.println("Tâches à réaliser pour le membre " + member.getName());
+        boolean hasPendingTasks = false;
     
-        if (memberTasks.isEmpty()) {
-            System.out.println("Aucune tâche assignée à ce membre.");
-            return;
-        }
-    
-        
-        ArrayList<Task> pendingTasks = new ArrayList<>();
-        for (Task task : memberTasks) {
-            if (!task.getTaskState().equalsIgnoreCase("done")) {
-                pendingTasks.add(task);
+        for (Task task : member.getTasks()) {
+            if (task.getTaskState().equalsIgnoreCase("todo")) {
+                // Afficher les détails de la tâche
+                System.out.println("l'ID de la tâche est  " + task.getTaskId());
+                System.out.println("Type de la tâche est  " + task.getTaskType());
+                System.out.println("Nom de la tâche est  " + task.getTaskName());
+                System.out.println("l État est  " + task.getTaskState());
+                System.out.println("la date d'attribution : " + task.getAttrDate());
+                hasPendingTasks = true;
             }
         }
     
-        if (pendingTasks.isEmpty()) {
-            System.out.println("Toutes les tâches assignées à ce membre sont terminées");
-            return;
-        }
-    
-    
-        System.out.println("Les tâches à réaliser pour le membre " + member.getName() );
-        for (Task task : pendingTasks) {
-            task.afficherDetailsTask(task);
+        // 5. Si aucune tâche à réaliser n'a été trouvée
+        if (!hasPendingTasks) {
+            System.out.println("Aucune tâche à réaliser assignée à ce membre");
         }
     }
-
+    
+  
     private void obtenirTachesMembre() {
          // Création d'un objet Scanner pour lire l'entrée de l'utilisateur
          Scanner scanner = new Scanner(System.in);
