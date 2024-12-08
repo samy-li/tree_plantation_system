@@ -21,7 +21,7 @@ Le Système de **Gestion de Plantation d'Arbres** est une application Java perme
 **Afficher les tâches par état**: Lister les tâches à réaliser, en cours ou finalisées par membre, équipe ou organisation.
 **Effectuer une tâche**: Permet à un membre d'effectuer une tâche assignée à un arbre.
 ## Système d'Authentification
-**Authentification par rôle**: Chaque utilisateur peut se connecter via son identifiant, mot de passe et rôle (volontaire, employé, administrateur d'équipe, etc.).
+**Authentification par rôle** : Chaque utilisateur peut se connecter via son identifiant, mot de passe et rôle (volontaire, employé, administrateur d'équipe, etc.).
 **Gestion des rôles**: En fonction du rôle, l'accès aux fonctionnalités du système est restreint.
 - 
 
@@ -34,24 +34,24 @@ Le Système de **Gestion de Plantation d'Arbres** est une application Java perme
 
 1. Clonez le dépôt :
    ```bash
-   git clone https://gitlab.info.uqam.ca/limani.samy/mgl7010-projet1.git
+   git clone https://gitlab.info.uqam.ca/limani.samy/mgl7010-projet2.git
 
 2. Naviguez dans le répertoire du projet :
     ```bash
-    cd mgl7010-projet1
+    cd mgl7010-projet2
 
 3. Compilation et éxecution :
 
- - Option 1: Ouvrez le projet dans un IDE et cliquez sur l'icône "run"
+ - Option 1: Ouvrez le projet dans un IDE, rendez-vous dans le fichier 'main.java' et cliquez sur l'icône "run".
 
 - Option 2: Compilez le projet manuellement :
     ```bash
-    javac src/*.java
+    javac src/authentication/*.java src/users/*.java src/trees/*.java src/organization/*.java src/db/*.java
 
 - Exécutez l'application :
     ```bash
     cd src
-    java PlantingSystem
+    java Main
 
 4. (Interagissez avec le système selon les instructions à l'écran)
 
