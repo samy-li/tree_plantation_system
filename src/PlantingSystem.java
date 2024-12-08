@@ -417,7 +417,7 @@ public class PlantingSystem {
 
         ArrayList<Tree> treesWithTasks = DataManager.getTreesWithTask(this.tasks, this.trees);
 
-        Tree tree = DataManager.getTreeById(id, trees);
+        Tree tree = DataManager.getTreeById(id, treesWithTasks);
 
         if (tree != null) {
             ArrayList<Task> treeTasks = tree.getTasks();
