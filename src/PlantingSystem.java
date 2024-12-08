@@ -604,7 +604,19 @@ public class PlantingSystem {
             return;
         }
     
-        System.out.println("Les tâches finalisées pour l'équipe  " + team.getTeamName());
+        ArrayList<Task> teamTasks = new ArrayList<>();
+        for (Task task : tasks) {
+            if (task.getTreeId() == team.getId()) { 
+                teamTasks.add(task);
+            }
+        }
+    
+        if (teamTasks.isEmpty()) {
+            System.out.println("Aucune tâche assignée à cette équipe.");
+            return;
+        }
+    
+        System.out.println("les tâches finalisées pour l'équipe " + team.getTeamName());
         boolean hasCompletedTasks = false;
     
     
@@ -626,50 +638,7 @@ public class PlantingSystem {
                 }
             }
         }
-    
-        // Si aucune tâche finalisée n'est trouvée
-        if (!hasCompletedTasks) {
-            System.out.println("Aucune tâche finalisée pour cette équipe ");
-        }
-    }
-    
-
-    private void afficherTachesARealiserEquipe() {
-        System.out.println("Veuillez Saisissir l'ID de l'équipe s'il vous plait ");
-    int teamId = scanner.nextInt();
-    scanner.nextLine(); 
-
-
-    Team team = DataManager.getTeamById(teamId, teams);
-
-    
-    if (team == null) {
-        System.out.println("Aucune équipe trouvée avec cet ID");
-        return;
-    }
-
-    System.out.println("Tâches à réaliser pour l'équipe " + team.getTeamName());
-
-    
-
-    
-    for (Member member : team.getMembers()) {
         
-        for (Task task : member.getTasks()) {
-            if (task.getTaskState().equalsIgnoreCase("todo")) {
-                
-
-                System.out.println("L 'ID de la tâche est " + task.getTaskId());
-                System.out.println("Le Type de la tâche est  " + task.getTaskType());
-                System.out.println("Le nom de la tâche est  " + task.getTaskName());
-                System.out.println("l'etat de la tache est  " + task.getTaskState());
-                System.out.println("la date d'attribution est " + task.getAttrDate());
-            
-            }
-        }
-    }
-
-    
     }
 
     private void afficherTachesEquipe() {
