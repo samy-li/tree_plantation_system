@@ -2,15 +2,28 @@
 
 ## Description
 
-Le **Système de plantation d'arbres** est un logiciel écrit en Java qui permet de gérer des associations, des volontaires, et la plantation d'arbres. L'utilisateurs peut ainsi ajouter des associations, inscrire des volontaires, planter des arbres et lister les arbres plantés par chaque association.
+Le Système de **Gestion de Plantation d'Arbres** est une application Java permettant de gérer des associations, des équipes, des membres (volontaires et employés), des arbres et les tâches associées. Ce système offre une interface en ligne de commande pour interagir avec les utilisateurs et est basé sur une architecture orientée objet. Les données sont stockées et mises à jour dans des fichiers .csv.
 
 ## Fonctionnalités
-
-- **Ajouter une nouvelle association** : Permet à l'utilisateur de créer une nouvelle association.
-- **Ajouter un volontaire à une association** : Inscrit un volontaire dans une association existante.
-- **Planter un arbre** : Permet à un volontaire de planter un arbre au nom de son association.
-- **Lister tous les arbres plantés par une association** : Affiche la liste des arbres plantés pour une association donnée.
-- **Quitter le système** : Ferme l'application.
+## Gestion des Organisations
+**Créer une organisation** : Permet de créer une nouvelle organisation avec des informations telles que l'ID, le nom, l'adresse et les informations de contact.
+**Afficher les organisations** : Lister toutes les organisations avec leurs informations, telles que le nombre d'équipes, membres et arbres plantés.
+## Gestion des Membres
+**Ajouter un membre à une organisation** : Ajouter un membre (volontaire ou employé) à une organisation et à une équipe.
+**Afficher les informations d'un membre** : Permet de consulter les informations détaillées d'un membre (ID, nom, rôle).
+**Afficher les tâches d'un membre** : Lister les tâches assignées à un membre spécifique.
+## Gestion des Arbres
+**Ajouter un arbre** : Permet d'ajouter un arbre avec des informations comme l'ID, le type, la localisation, et l'état de l'arbre.
+**Afficher les arbres**: Lister tous les arbres plantés ou surveillés.
+**Mettre à jour l'état d'un arbre**: Signaler l'état d'un arbre (ex. : malade, en bonne santé, etc.).
+## Gestion des Tâches
+**Ajouter une tâche** : Ajouter une tâche spécifique à un arbre (ex. : arrosage, élagage, etc.).
+**Afficher les tâches par état**: Lister les tâches à réaliser, en cours ou finalisées par membre, équipe ou organisation.
+**Effectuer une tâche**: Permet à un membre d'effectuer une tâche assignée à un arbre.
+## Système d'Authentification
+**Authentification par rôle**: Chaque utilisateur peut se connecter via son identifiant, mot de passe et rôle (volontaire, employé, administrateur d'équipe, etc.).
+**Gestion des rôles**: En fonction du rôle, l'accès aux fonctionnalités du système est restreint.
+- 
 
 ## Prérequis
 - Système d'exploitation: Windows, MacOS ou Linux
