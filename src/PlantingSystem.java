@@ -162,7 +162,7 @@ public class PlantingSystem {
             } else if (Objects.equals(currentUser.getRole(), "employee") || Objects.equals(currentUser.getRole(), "volunteer")) {
                 System.out.println("\n--- Système de Plantation d'Arbres ---");
                 System.out.println("1. Rechercher un arbre par ID");
-                System.out.println("2. Lister les tâches à associèes");
+                System.out.println("2. Lister les tâches associèes à un arbre");
                 System.out.println("3. Signlaer l'état d'un arbre");
                 System.out.println("4. Effectuer une tâche sur un arbre");
                 option = scanner.nextInt();
