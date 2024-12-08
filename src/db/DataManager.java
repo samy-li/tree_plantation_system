@@ -120,13 +120,13 @@ public class DataManager {
         for (Tree tree : trees) {
             for (Task task : tasks) {
                 if (task.getTreeId() == tree.getId() && !tree.getTasks().contains(task)) {
-                    tree.addTask(task);  // Ajoute la tâche à l'arbre uniquement si elle n'est pas déjà présente
+                    tree.addTask(task);
                 }
             }
-            treesWithTasks.add(tree);  // Ajoute l'arbre avec ses tâches à la liste finale
+            treesWithTasks.add(tree);
         }
 
-        return treesWithTasks;  // Retourne la liste des arbres avec leurs tâches associées
+        return treesWithTasks;
     }
     public static ArrayList<Organization> getOrganizationsWithTeams(ArrayList<Team> teams, ArrayList<Organization> organizations) {
         ArrayList<Organization> organizationsWithTeams = new ArrayList<>();
