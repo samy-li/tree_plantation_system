@@ -170,7 +170,7 @@ public class PlantingSystem {
             } else if (Objects.equals(currentUser.getRole(), "employee") || Objects.equals(currentUser.getRole(), "volunteer")) {
                 System.out.println("\n--- Système de Plantation d'Arbres ---");
                 System.out.println("1. Rechercher un arbre par ID");
-                System.out.println("2. Lister les tâches à associèes");
+                System.out.println("2. Lister les tâches associèes à un arbre");
                 System.out.println("3. Signlaer l'état d'un arbre");
                 System.out.println("4. Effectuer une tâche sur un arbre");
                 option = scanner.nextInt();
@@ -429,10 +429,11 @@ public class PlantingSystem {
                                 System.out.println("Erreur lors de la récupération de la tâche");
                             }
                         }
-                        if (taskCount == 0) {
-                            System.out.println("Aucune tâche disponible pour ce membre");
-                        }
 
+
+                    }
+                    if (taskCount == 0) {
+                        System.out.println("Aucune tâche disponible pour ce membre");
                     }
                 } else {
                     int taskCount = 0;
@@ -529,7 +530,7 @@ public class PlantingSystem {
 
         ArrayList<Tree> treesWithTasks = DataManager.getTreesWithTask(this.tasks, this.trees);
 
-        Tree tree = DataManager.getTreeById(id, trees);
+        Tree tree = DataManager.getTreeById(id, treesWithTasks);
 
         if (tree != null) {
             ArrayList<Task> treeTasks = tree.getTasks();
