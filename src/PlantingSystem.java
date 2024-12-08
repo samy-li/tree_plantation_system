@@ -199,7 +199,42 @@ public class PlantingSystem {
         }
     }
 
-    private void afficherTachesFinaliseesOrganisation() {
+    private void afficherTachesARealiserEquipe() {
+        System.out.println("Saisissez l'ID de l'équipe :");
+        int teamId = scanner.nextInt();
+        scanner.nextLine();
+
+
+        Team team = DataManager.getTeamById(teamId, teams);
+
+
+        if (team == null) {
+            System.out.println("Aucune équipe trouvée avec cet ID.");
+            return;
+        }
+
+        System.out.println("Tâches à réaliser pour l'équipe : " + team.getTeamName());
+
+
+        for (Member member : team.getMembers()) {
+            for (Task task : member.getTasks()) {
+
+                if (task.getTaskState().equalsIgnoreCase("todo")) {
+
+
+                    System.out.println("ID de la tâche : " + task.getTaskId());
+                    System.out.println("Type de la tâche : " + task.getTaskType());
+                    System.out.println("Nom de la tâche : " + task.getTaskName());
+                    System.out.println("État : " + task.getTaskState());
+                    System.out.println("Date d'attribution : " + task.getAttrDate());
+
+                }
+            }
+        }
+    }
+
+
+        private void afficherTachesFinaliseesOrganisation() {
         System.out.println("Saisissez l'ID de l'organisation");
         int id = scanner.nextInt();
         Organization org = DataManager.getOrganizationById(id,organizations);
