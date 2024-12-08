@@ -61,7 +61,10 @@ public class PlantingSystem {
                     System.out.println("11. Rechercher une organisation par ID");
                     System.out.println("12. Lister les équipes associées à une organisation");
                     System.out.println("13. Ajouter une équipe à une organisation");
-                    System.out.println("14. Quitter");
+                    System.out.println("14. afficher de la liste des organisations avec leurs informations détaillées");
+                    
+
+                    System.out.println("15. Quitter");
                     System.out.print("Sélectionnez une option : ");
                     option = scanner.nextInt();
                     scanner.nextLine();
@@ -105,10 +108,15 @@ public class PlantingSystem {
                         case 13:
                             ajouterEquipeAOrganisation();
                             break;
-                        case 14:
+                            case 14:
+                            affichageOrganisations();
+                            break;
+                        case 15:
                             exit = true;
                             System.out.println("Fermeture du système.");
                             break;
+                       
+
                         default:
                             System.out.println("Option invalide. Veuillez réessayer.");
                     }
@@ -307,15 +315,15 @@ public class PlantingSystem {
     }
     
     private void obtenirTachesARealiserMembre() {
-        //  Demander l'ID du membre à l'utilisateur
+        
         System.out.println("Saisissez l'ID du membre ");
         int id = scanner.nextInt();
         scanner.nextLine(); 
     
-        // 2Récupérer le membre à partir de l'ID
+        
         Member member = DataManager.getMemberById(id, members);
     
-        //  Vérifier si le membre existe
+        
         if (member == null) {
             System.out.println("Aucun membre trouvé avec l'ID saisi");
             return;
@@ -345,40 +353,40 @@ public class PlantingSystem {
     
   
     private void obtenirTachesMembre() {
-         // Création d'un objet Scanner pour lire l'entrée de l'utilisateur
+        
          Scanner scanner = new Scanner(System.in);
         
-         // Demander à l'utilisateur de saisir l'ID du membre
+         
          System.out.println("Saisissez l'ID du membre ");
-         int memberId = scanner.nextInt(); // Lire l'ID du membre
-         scanner.nextLine();  // Consommer la ligne restante dans le buffer (pour éviter un problème de lecture ultérieure)
+         int memberId = scanner.nextInt(); 
+         scanner.nextLine();  
      
-         // Récupérer l'objet membre correspondant à l'ID fourni
+         
          Member member = DataManager.getMemberById(memberId, members);
          
-         // Vérifier si le membre existe
+         
          if (member == null) {
-             // Si aucun membre n'est trouvé avec cet ID, afficher un message d'erreur et quitter la méthode
+            
              System.out.println("L'ID fourni ne correspond à aucun membre.");
-             return;  // Sortir de la méthode si le membre n'existe pas
+             return;  
          }
      
-         // Récupérer la liste des tâches assignées au membre
+         
          ArrayList<Task> memberTasks = member.getTasks();
          
-         // Vérifier si le membre a des tâches
+         
          if (memberTasks.isEmpty()) {
-             // Si la liste des tâches est vide, afficher un message indiquant que le membre n'a pas de tâches
+    
              System.out.println("Ce membre n'a aucune tâche.");
-             return;  // Sortir de la méthode si le membre n'a pas de tâches
+             return;  
          }
      
-         // Afficher un message indiquant le nom du membre et ses tâches
+         
          System.out.println("Les tâches qui sont assignées au membre " + member.getName());
      
-         // Parcourir toutes les tâches du membre et afficher les détails de chaque tâche
+         
          for (Task task : memberTasks) {
-             task.afficherDetailsTask(task);  // Afficher les détails de la tâche en appelant la méthode appropriée
+             task.afficherDetailsTask(task);  
          }
      }
  
@@ -465,7 +473,7 @@ public class PlantingSystem {
 
         System.out.println("Saisissez l'ID de l'arbre :");
         int id = scanner.nextInt();
-        scanner.nextLine();  // Consomme la nouvelle ligne après l'entier
+        scanner.nextLine();  
 
 
         Tree tree = DataManager.getTreeById(id, trees);
@@ -611,63 +619,22 @@ public class PlantingSystem {
         System.out.println("les tâches finalisées pour l'équipe " + team.getTeamName());
         boolean hasCompletedTasks = false;
     
-        for (Task task : teamTasks) {
-            if ("done".equalsIgnoreCase(task.getTaskState())) {
-                hasCompletedTasks = true;
-                System.out.println("ID de la tâche : " + task.getTaskId());
-                System.out.println("Nom de la tâche : " + task.getTaskName());
-                System.out.println("Type de tâche : " + task.getTaskType());
-                System.out.println("Description : " + task.getDescription());
-                System.out.println("Durée : " + task.getTaskDuration() + " heures");
-                System.out.println("Commentaire : " + task.getComment());
-            }
-        }
     
-        if (!hasCompletedTasks) {
-            System.out.println("Aucune tâche finalisée pour cette équipe.");
-        }
-    }
+        for (Member member : team.getMembers()) {
+            System.out.println("Membre : " + member.getName());
     
-
-    
-        private void afficherTachesARealiserEquipe(ArrayList<Task> tasks, ArrayList<Team> teams, int teamId) {
-            System.out.println("Voici les tâches à réaliser pour l'équipe avec ID  " + teamId);
-            
-            // Recherche de l'équipe par ID
-            Team team = DataManager.getTeamById(teamId, teams);
-            
-            if (team == null) {
-                System.out.println("L'équipe avec l'ID " + teamId + " n'existe pas");
-                return;
-            }
         
-            // Filtrage des tâches à réaliser (celles dont l'état est 'à réaliser')
-            ArrayList<Task> tasksToDo = new ArrayList<>();
-            for (Task task : tasks) {
-                if ("à réaliser".equalsIgnoreCase(task.getTaskState())) {
-                    // Vérifier si la tâche correspond à l'équipe 
-                    if (task.getTaskType().equalsIgnoreCase("team") && task.getTreeId() == team.getId()) {
-                        tasksToDo.add(task);
-                    }
-                }
-            }
-        
-            if (tasksToDo.isEmpty()) {
-                System.out.println("Aucune tâche à réaliser pour cette équipe");
-            } else {
-                // Affichage des tâches à réaliser pour l'équipe
-                for (Task task : tasksToDo) {
-        
-                    System.out.println("ID de la tâche est  " + task.getTaskId());
-                    System.out.println("Le nom de la tâche est  " + task.getTaskName());
-                    System.out.println("Le type de la tâche est " + task.getTaskType());
-                    System.out.println("La date d'attribution est  " + task.getAttrDate());
-                    System.out.println("La date de fin : " + task.getEndDate());
-                    System.out.println("l'etat de la tâche est " + task.getTaskState());
-                    System.out.println("La description de la tache  " + task.getDescription());
-                    System.out.println("La durée estimée : " + task.getTaskDuration() );
-                    System.out.println("voici le Commentaire  " + task.getComment());
+            for (Task task : member.getTasks()) {
+                if (task.getTaskState().equalsIgnoreCase("done")) {
                     
+                
+                    System.out.println("ID de la tâche : " + task.getTaskId());
+                    System.out.println("Type de la tâche : " + task.getTaskType());
+                    System.out.println("Nom de la tâche : " + task.getTaskName());
+                    System.out.println("État : " + task.getTaskState());
+                    System.out.println("Date d'attribution : " + task.getAttrDate());
+                    System.out.println("Date de fin : " + task.getEndDate());
+                    hasCompletedTasks = true; 
                 }
             }
         }
@@ -698,9 +665,49 @@ public class PlantingSystem {
     private void ajouterMembre() {
     }
 
+    
     private void affichageOrganisations() {
+        System.out.println("Voici la liste des Organisations");
+    
+    
+        if (organizations.isEmpty()) {
+            System.out.println("Aucune organisation disponible pour le moment ");
+            return;
+        }
+        for (Organization org : organizations) {
+            System.out.println("ID : " + org.toString());
+           
+    
+            System.out.println("Nombre d'équipes associées : " + org.getTeams().size());
+    
+        
+            int numberOfMembers = 0;
+            for (Team team : org.getTeams()) {
+                numberOfMembers += team.getMembers().size();
+            }
+            System.out.println("Nombre de membres est " + numberOfMembers);
+    
+            
+            int treesPlanted = 0;
+            int treesMonitored = 0;
+            for (Team team : org.getTeams()) {
+                for (Member member : team.getMembers()) {
+                    for (Tree t : member.getPlantedTrees()) {
+                        treesPlanted++;
+                    }
+                    for (Task task : member.getTasks()) {
+                        if (task.getTaskType().equalsIgnoreCase("surveillance")) {
+                            treesMonitored++;
+                        }
+                    }
+                }
+            }
+            System.out.println("Nombre d'arbres plantés : " + treesPlanted);
+            System.out.println("Nombre d'arbres surveillés : " + treesMonitored);
 
+        }
     }
+    
 
     private void afficherListeOrganisations() {
     }
@@ -844,9 +851,9 @@ public class PlantingSystem {
                 int age = scanner.nextInt();
                 System.out.print("Entrez la hauteur de l'arbre en mètre : ");
                 double height = scanner.nextDouble();
-                scanner.nextLine(); // Consume newline
+                scanner.nextLine(); 
 
-                //member.plantTree(0, type, "", height, age, "season", "etat");
+            
                 System.out.println("Arbre planté par " + member.getName());
             } else {
                 System.out.println("Volontaire non trouvé dans cette organisation.");
