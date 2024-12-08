@@ -317,10 +317,11 @@ public class PlantingSystem {
                                 System.out.println("Erreur lors de la récupération de la tâche");
                             }
                         }
-                        if (taskCount == 0) {
-                            System.out.println("Aucune tâche disponible pour ce membre");
-                        }
 
+
+                    }
+                    if (taskCount == 0) {
+                        System.out.println("Aucune tâche disponible pour ce membre");
                     }
                 } else {
                     int taskCount = 0;
