@@ -272,7 +272,7 @@ public class PlantingSystem {
     }
 
     private void obtenirTachesFinaliseesMembre() {
-        System.out.println("Saisissez l'ID du membre :");
+        System.out.println("Veuillez Saisissir l'ID du membre ");
         int memberId = scanner.nextInt();
         scanner.nextLine(); 
     
@@ -281,38 +281,31 @@ public class PlantingSystem {
     
         // Vérifier si le membre existe
         if (member == null) {
-            System.out.println("Aucun membre trouvé avec cet ID.");
+            System.out.println("Aucun membre trouvé avec cet ID");
             return;
         }
     
-        // Récupérer les tâches assignées au membre
-        ArrayList<Task> memberTasks = member.getTasks();
+        System.out.println("Tâches finalisées pour le membre : " + member.getName());
+        
     
-        if (memberTasks.isEmpty()) {
-            System.out.println("Aucune tâche n'est assignée a ce  membre ");
-            return;
-        }
-    
-        // Filtrer les tâches finalisées 
-        ArrayList<Task> finalisedTasks = new ArrayList<>();
-        for (Task task : memberTasks) {
+        // Parcourir les tâches du membre pour les tâches finalisées
+        for (Task task : member.getTasks()) {
             if (task.getTaskState().equalsIgnoreCase("done")) {
-                finalisedTasks.add(task);
+                
+                System.out.println("ID de la tâche est  " + task.getTaskId());
+                System.out.println("Le type de la tâche est  " + task.getTaskType());
+                System.out.println("le nom de la tâche : " + task.getTaskName());
+                System.out.println("État : " + task.getTaskState());
+                System.out.println("Date d'attribution : " + task.getAttrDate());
+                System.out.println("Date de fin : " + task.getEndDate());
+            
             }
         }
     
-        // Vérifier si des tâches finalisées existent
-        if (finalisedTasks.isEmpty()) {
-            System.out.println("Aucune tâche finalisée pour ce membre  " + member.getName());
-            return;
-        }
-    
-        // Afficher les détails des tâches finalisées
-        System.out.println("Les tâches finalisées pour le membre " + member.getName() );
-        for (Task task : finalisedTasks) {
-            task.afficherDetailsTask(task); 
-        }
+       
+        
     }
+    
     private void obtenirTachesARealiserMembre() {
         //  Demander l'ID du membre à l'utilisateur
         System.out.println("Saisissez l'ID du membre ");
