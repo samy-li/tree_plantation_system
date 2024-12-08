@@ -866,7 +866,7 @@ public class PlantingSystem {
             if (trees.isEmpty()) {
                 System.out.println("Aucun arbre planté par cette organization.");
             } else {
-                System.out.println("Arbres plantés par " + organization.getName() + ":");
+                System.out.println("Arbres plantés par " + organization.getName() );
                 for (Tree tree : trees) {
                     System.out.println(tree.afficherDetails());
                 }
@@ -875,40 +875,7 @@ public class PlantingSystem {
             System.out.println("Organization non trouvée.");
         }
     }
-    private void addOrganization() {
-        int organisationId = -1;
-        String organisationName = "";
-        while (organisationId == -1) {
-            System.out.println("Entrez l'id de l'organisation (obligatoire): ");
-            organisationId = scanner.nextInt();
-        }
-
-        while (organisationName.isEmpty()){
-            System.out.print("Entrez le nom de l'organisation (obligatoire) : ");
-            organisationName = scanner.nextLine();
-        }
-        System.out.print("Entrez l'adresse de l'organisation : ");
-        String organisationAddress = scanner.nextLine();
-        System.out.print("Entrez le numéro de téléphone : ");
-        String orgTelNumber = scanner.nextLine();
-
-        System.out.print("Entrez l'adresse courriel : ");
-        String orgMail = scanner.nextLine();
-
-        if (findOrganizationById(organisationId) != null) {
-            System.out.println("Une organisation avec cet ID existe déjà. Veuillez en choisir un autre.");
-            return;
-        }
-
-        if (findOrganization(organisationName) != null) {
-            System.out.println("Une organisation avec ce nom existe déjà. Veuillez choisir un autre nom.");
-            return;
-        }
-        Organization neworganisation = new Organization(organisationId, organisationName, organisationAddress, orgTelNumber,orgMail);
-
-        organizations.add(neworganisation);
-        System.out.println("organisation ajoutée avec succès : " + neworganisation.getName());
-    }
+    
 
     public Organization findOrganizationById(int id) {
         for (Organization organization : organizations) {
