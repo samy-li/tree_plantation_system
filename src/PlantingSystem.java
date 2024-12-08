@@ -593,6 +593,41 @@ public class PlantingSystem {
     }
 
     private void afficherTachesARealiserEquipe() {
+        System.out.println("Veuillez Saisissir l'ID de l'équipe s'il vous plait ");
+    int teamId = scanner.nextInt();
+    scanner.nextLine(); 
+
+
+    Team team = DataManager.getTeamById(teamId, teams);
+
+    
+    if (team == null) {
+        System.out.println("Aucune équipe trouvée avec cet ID");
+        return;
+    }
+
+    System.out.println("Tâches à réaliser pour l'équipe " + team.getTeamName());
+
+    
+
+    
+    for (Member member : team.getMembers()) {
+        
+        for (Task task : member.getTasks()) {
+            if (task.getTaskState().equalsIgnoreCase("todo")) {
+                // Afficher les détails des tâches qui ont  l'état "todo"
+
+                System.out.println("L 'ID de la tâche est " + task.getTaskId());
+                System.out.println("Le Type de la tâche est  " + task.getTaskType());
+                System.out.println("Le nom de la tâche est  " + task.getTaskName());
+                System.out.println("l'etat de la tache est  " + task.getTaskState());
+                System.out.println("la date d'attribution est " + task.getAttrDate());
+            
+            }
+        }
+    }
+
+    
     }
 
     private void afficherTachesEquipe() {
