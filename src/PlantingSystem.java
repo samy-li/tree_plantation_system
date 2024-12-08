@@ -272,6 +272,46 @@ public class PlantingSystem {
     }
 
     private void obtenirTachesFinaliseesMembre() {
+        System.out.println("Saisissez l'ID du membre :");
+        int memberId = scanner.nextInt();
+        scanner.nextLine(); 
+    
+        // Récupération du membre par ID
+        Member member = DataManager.getMemberById(memberId, members);
+    
+        // Vérifier si le membre existe
+        if (member == null) {
+            System.out.println("Aucun membre trouvé avec cet ID.");
+            return;
+        }
+    
+        // Récupérer les tâches assignées au membre
+        ArrayList<Task> memberTasks = member.getTasks();
+    
+        if (memberTasks.isEmpty()) {
+            System.out.println("Aucune tâche n'est assignée a ce  membre ");
+            return;
+        }
+    
+        // Filtrer les tâches finalisées 
+        ArrayList<Task> finalisedTasks = new ArrayList<>();
+        for (Task task : memberTasks) {
+            if (task.getTaskState().equalsIgnoreCase("done")) {
+                finalisedTasks.add(task);
+            }
+        }
+    
+        // Vérifier si des tâches finalisées existent
+        if (finalisedTasks.isEmpty()) {
+            System.out.println("Aucune tâche finalisée pour ce membre  " + member.getName());
+            return;
+        }
+    
+        // Afficher les détails des tâches finalisées
+        System.out.println("Les tâches finalisées pour le membre " + member.getName() );
+        for (Task task : finalisedTasks) {
+            task.afficherDetailsTask(task); 
+        }
     }
     private void obtenirTachesARealiserMembre() {
         //  Demander l'ID du membre à l'utilisateur
