@@ -595,72 +595,82 @@ public class PlantingSystem {
             return;
         }
     
-        System.out.println("Les tâches finalisées pour l'équipe  " + team.getTeamName());
+        ArrayList<Task> teamTasks = new ArrayList<>();
+        for (Task task : tasks) {
+            if (task.getTreeId() == team.getId()) { 
+                teamTasks.add(task);
+            }
+        }
+    
+        if (teamTasks.isEmpty()) {
+            System.out.println("Aucune tâche assignée à cette équipe.");
+            return;
+        }
+    
+        System.out.println("les tâches finalisées pour l'équipe " + team.getTeamName());
         boolean hasCompletedTasks = false;
     
-        // Parcourir les membres de l'équipe
-        for (Member member : team.getMembers()) {
-            System.out.println("Membre : " + member.getName());
+        for (Task task : teamTasks) {
+            if ("done".equalsIgnoreCase(task.getTaskState())) {
+                hasCompletedTasks = true;
+                System.out.println("ID de la tâche : " + task.getTaskId());
+                System.out.println("Nom de la tâche : " + task.getTaskName());
+                System.out.println("Type de tâche : " + task.getTaskType());
+                System.out.println("Description : " + task.getDescription());
+                System.out.println("Durée : " + task.getTaskDuration() + " heures");
+                System.out.println("Commentaire : " + task.getComment());
+            }
+        }
     
-            // Parcourir les tâches du membre
-            for (Task task : member.getTasks()) {
-                if (task.getTaskState().equalsIgnoreCase("done")) {
-                    // Afficher les détails des tâches finalisées
-                
-                    System.out.println("ID de la tâche : " + task.getTaskId());
-                    System.out.println("Type de la tâche : " + task.getTaskType());
-                    System.out.println("Nom de la tâche : " + task.getTaskName());
-                    System.out.println("État : " + task.getTaskState());
-                    System.out.println("Date d'attribution : " + task.getAttrDate());
-                    System.out.println("Date de fin : " + task.getEndDate());
-                    hasCompletedTasks = true; // Une tâche "done" a été trouvée
+        if (!hasCompletedTasks) {
+            System.out.println("Aucune tâche finalisée pour cette équipe.");
+        }
+    }
+    
+
+    
+        private void afficherTachesARealiserEquipe(ArrayList<Task> tasks, ArrayList<Team> teams, int teamId) {
+            System.out.println("Voici les tâches à réaliser pour l'équipe avec ID  " + teamId);
+            
+            // Recherche de l'équipe par ID
+            Team team = DataManager.getTeamById(teamId, teams);
+            
+            if (team == null) {
+                System.out.println("L'équipe avec l'ID " + teamId + " n'existe pas");
+                return;
+            }
+        
+            // Filtrage des tâches à réaliser (celles dont l'état est 'à réaliser')
+            ArrayList<Task> tasksToDo = new ArrayList<>();
+            for (Task task : tasks) {
+                if ("à réaliser".equalsIgnoreCase(task.getTaskState())) {
+                    // Vérifier si la tâche correspond à l'équipe 
+                    if (task.getTaskType().equalsIgnoreCase("team") && task.getTreeId() == team.getId()) {
+                        tasksToDo.add(task);
+                    }
+                }
+            }
+        
+            if (tasksToDo.isEmpty()) {
+                System.out.println("Aucune tâche à réaliser pour cette équipe");
+            } else {
+                // Affichage des tâches à réaliser pour l'équipe
+                for (Task task : tasksToDo) {
+        
+                    System.out.println("ID de la tâche est  " + task.getTaskId());
+                    System.out.println("Le nom de la tâche est  " + task.getTaskName());
+                    System.out.println("Le type de la tâche est " + task.getTaskType());
+                    System.out.println("La date d'attribution est  " + task.getAttrDate());
+                    System.out.println("La date de fin : " + task.getEndDate());
+                    System.out.println("l'etat de la tâche est " + task.getTaskState());
+                    System.out.println("La description de la tache  " + task.getDescription());
+                    System.out.println("La durée estimée : " + task.getTaskDuration() );
+                    System.out.println("voici le Commentaire  " + task.getComment());
+                    
                 }
             }
         }
-    
-        // Si aucune tâche finalisée n'est trouvée
-        if (!hasCompletedTasks) {
-            System.out.println("Aucune tâche finalisée pour cette équipe ");
-        }
-    }
-    
-
-    private void afficherTachesARealiserEquipe() {
-        System.out.println("Veuillez Saisissir l'ID de l'équipe s'il vous plait ");
-    int teamId = scanner.nextInt();
-    scanner.nextLine(); 
-
-
-    Team team = DataManager.getTeamById(teamId, teams);
-
-    
-    if (team == null) {
-        System.out.println("Aucune équipe trouvée avec cet ID");
-        return;
-    }
-
-    System.out.println("Tâches à réaliser pour l'équipe " + team.getTeamName());
-
-    
-
-    
-    for (Member member : team.getMembers()) {
         
-        for (Task task : member.getTasks()) {
-            if (task.getTaskState().equalsIgnoreCase("todo")) {
-                // Afficher les détails des tâches qui ont  l'état "todo"
-
-                System.out.println("L 'ID de la tâche est " + task.getTaskId());
-                System.out.println("Le Type de la tâche est  " + task.getTaskType());
-                System.out.println("Le nom de la tâche est  " + task.getTaskName());
-                System.out.println("l'etat de la tache est  " + task.getTaskState());
-                System.out.println("la date d'attribution est " + task.getAttrDate());
-            
-            }
-        }
-    }
-
-    
     }
 
     private void afficherTachesEquipe() {
