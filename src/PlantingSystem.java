@@ -278,7 +278,44 @@ public class PlantingSystem {
     }
 
     private void obtenirTachesMembre() {
-    }
+         // Création d'un objet Scanner pour lire l'entrée de l'utilisateur
+         Scanner scanner = new Scanner(System.in);
+        
+         // Demander à l'utilisateur de saisir l'ID du membre
+         System.out.println("Saisissez l'ID du membre ");
+         int memberId = scanner.nextInt(); // Lire l'ID du membre
+         scanner.nextLine();  // Consommer la ligne restante dans le buffer (pour éviter un problème de lecture ultérieure)
+     
+         // Récupérer l'objet membre correspondant à l'ID fourni
+         Member member = DataManager.getMemberById(memberId, members);
+         
+         // Vérifier si le membre existe
+         if (member == null) {
+             // Si aucun membre n'est trouvé avec cet ID, afficher un message d'erreur et quitter la méthode
+             System.out.println("L'ID fourni ne correspond à aucun membre.");
+             return;  // Sortir de la méthode si le membre n'existe pas
+         }
+     
+         // Récupérer la liste des tâches assignées au membre
+         ArrayList<Task> memberTasks = member.getTasks();
+         
+         // Vérifier si le membre a des tâches
+         if (memberTasks.isEmpty()) {
+             // Si la liste des tâches est vide, afficher un message indiquant que le membre n'a pas de tâches
+             System.out.println("Ce membre n'a aucune tâche.");
+             return;  // Sortir de la méthode si le membre n'a pas de tâches
+         }
+     
+         // Afficher un message indiquant le nom du membre et ses tâches
+         System.out.println("Les tâches qui sont assignées au membre " + member.getName());
+     
+         // Parcourir toutes les tâches du membre et afficher les détails de chaque tâche
+         for (Task task : memberTasks) {
+             task.afficherDetailsTask(task);  // Afficher les détails de la tâche en appelant la méthode appropriée
+         }
+     }
+ 
+    
 
     private void afficherInformationsMembre() {
         System.out.println("Saisissez l'ID du membre");
