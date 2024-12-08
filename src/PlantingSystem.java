@@ -554,6 +554,7 @@ public class PlantingSystem {
     }
 
     private void afficherTachesFinaliseesEquipe() {
+        
     }
 
     private void afficherTachesARealiserEquipe() {
@@ -625,8 +626,6 @@ public class PlantingSystem {
 
     }
 
-    private void ajouterNouvelleOrganisation() {
-    }
 
     private void afficherListeArbresSurveillesParOrganisation() {
         System.out.println("Saisir l'ID de l'organisation");
@@ -773,7 +772,7 @@ public class PlantingSystem {
             System.out.println("Organization non trouvée.");
         }
     }
-    private void addOrganization() {
+    private void ajouterNouvelleOrganisation(){
         int organisationId = -1;
         String organisationName = "";
         while (organisationId == -1) {
