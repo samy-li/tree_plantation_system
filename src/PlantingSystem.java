@@ -275,6 +275,45 @@ public class PlantingSystem {
     }
 
     private void obtenirTachesARealiserMembre() {
+        Scanner scanner = new Scanner(System.in);
+    
+        System.out.println("Saisissez l'ID du membre :");
+        int memberId = scanner.nextInt();
+        scanner.nextLine(); 
+    
+        
+        Member member = DataManager.getMemberById(memberId, members);
+        if (member == null) {
+            System.out.println("Aucun membre trouvé avec cet ID");
+            return;
+        }
+    
+        
+        ArrayList<Task> memberTasks = member.getTasks();
+    
+        if (memberTasks.isEmpty()) {
+            System.out.println("Aucune tâche assignée à ce membre.");
+            return;
+        }
+    
+        
+        ArrayList<Task> pendingTasks = new ArrayList<>();
+        for (Task task : memberTasks) {
+            if (!task.getTaskState().equalsIgnoreCase("done")) {
+                pendingTasks.add(task);
+            }
+        }
+    
+        if (pendingTasks.isEmpty()) {
+            System.out.println("Toutes les tâches assignées à ce membre sont terminées");
+            return;
+        }
+    
+    
+        System.out.println("Les tâches à réaliser pour le membre " + member.getName() );
+        for (Task task : pendingTasks) {
+            task.afficherDetailsTask(task);
+        }
     }
 
     private void obtenirTachesMembre() {
