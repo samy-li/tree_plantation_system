@@ -563,7 +563,7 @@ public class PlantingSystem {
     private void afficherTachesEquipe() {
     }
 
-    private void addOrganisation() {
+    private void  ajouterNouvelleOrganisation() {
         System.out.println("Saisissez l'ID de l'organisation à ajouter");
         int id = scanner.nextInt();
         if(DataManager.getOrganizationById(id,organizations) != null) {
@@ -772,7 +772,7 @@ public class PlantingSystem {
             System.out.println("Organization non trouvée.");
         }
     }
-    private void ajouterNouvelleOrganisation(){
+    private void addOrganization() {
         int organisationId = -1;
         String organisationName = "";
         while (organisationId == -1) {
