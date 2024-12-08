@@ -19,11 +19,10 @@ Le Système de **Gestion de Plantation d'Arbres** est une application Java perme
 ## Gestion des Tâches
 **Ajouter une tâche** : Ajouter une tâche spécifique à un arbre (ex. : arrosage, élagage, etc.).
 **Afficher les tâches par état**: Lister les tâches à réaliser, en cours ou finalisées par membre, équipe ou organisation.
-**Effectuer une tâche**: Permet à un membre d'effectuer une tâche assignée à un arbre.
+**Effectuer une tâche** : Permet à un membre d'effectuer une tâche assignée à un arbre.
 ## Système d'Authentification
-**Authentification par rôle** : Chaque utilisateur peut se connecter via son identifiant, mot de passe et rôle (volontaire, employé, administrateur d'équipe, etc.).
-**Gestion des rôles**: En fonction du rôle, l'accès aux fonctionnalités du système est restreint.
-- 
+**Authentification par rôle** :Chaque utilisateur peut se connecter via son identifiant, mot de passe et rôle (volontaire, employé, administrateur d'équipe, etc.).
+**Gestion des rôles** : En fonction du rôle, l'accès aux fonctionnalités du système est restreint.
 
 ## Prérequis
 - Système d'exploitation: Windows, MacOS ou Linux
