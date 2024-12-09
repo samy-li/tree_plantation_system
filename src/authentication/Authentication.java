@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Scanner;
 
 public class Authentication {
-    private static final String CSV_FILE_PATH = "D:/MGL7010/test projet2/mgl-7010-projet-2/src/users.csv";
+    private static final String CSV_FILE_PATH = "users.csv";
     private Map<String, User> userMap;
     private User currentUser;
 
