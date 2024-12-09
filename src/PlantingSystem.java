@@ -638,7 +638,7 @@ public class PlantingSystem {
             return;
         }
     
-        System.out.println("Tâches finalisées pour l'équipe : " + team.getName());
+        System.out.println("Tâches finalisées pour l'équipe : " + team.getTeamName());
     
         
         for (Member member : team.getMembers()) {
