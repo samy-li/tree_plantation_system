@@ -45,7 +45,7 @@ Le Système de **Gestion de Plantation d'Arbres** est une application Java perme
 
 - Option 2: Compilez le projet manuellement :
     ```bash
-    javac src/authentication/*.java src/users/*.java src/trees/*.java src/organization/*.java src/db/*.java
+    javac src/*.java src/authentication/*.java src/users/*.java src/trees/*.java src/organization/*.java src/db/*.java
 
 - Exécutez l'application :
     ```bash
