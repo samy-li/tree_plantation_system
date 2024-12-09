@@ -1,0 +1,21 @@
+id_team,team_name,id_organization,leader_name,leader_email,num_members,focus_area
+1,Tree Planters,1,John Planter,john.planter@gea.org,10,Planting
+2,Urban Green Team,2,Jane Urban,jane.urban@uti.org,8,Urban Green Spaces
+3,Forest Guardians,3,Mark Forest,mark.forest@fcs.org,15,Forest Conservation
+4,Eco Volunteers,4,Lucy Eco,lucy.eco@ew.org,12,Volunteer Activities
+5,Tree Coordinators,5,Emma Plant,emma.plant@tpu.org,7,Event Coordination
+6,Green Gardeners,6,Tom Thumb,tom.thumb@gts.org,9,Community Gardening
+7,Youth Leaders,7,Alex Youth,alex.youth@yft.org,6,Youth Engagement
+8,Tree Advocates,8,Nina Hugger,nina.hugger@thc.org,11,Environmental Advocacy
+9,City Greeners,9,Luke Green,luke.green@ugs.org,10,Urban Planting
+10,Tree Networkers,10,Sophie Guardian,sophie.guardian@tgn.org,5,Networking
+11,Sustainable Growers,1,Bob Sustainable,bob.sustainable@gea.org,8,Organic Farming
+12,Community Planters,2,Claire Community,claire.community@uti.org,10,Community Events
+13,Forest Stewards,3,Grace Steward,grace.steward@fcs.org,13,Forest Restoration
+14,Environmental Educators,4,Helen Eco,helen.eco@ew.org,9,Public Education
+15,Event Planners,5,Ian Plan,ian.plan@tpu.org,6,Event Management
+16,Backyard Botanists,6,Julia Botany,julia.botany@gts.org,11,Home Gardening
+17,Youth Activists,7,Kevin Youth,kevin.youth@yft.org,7,Climate Action
+18,Tree Ambassadors,8,Liam Hugger,liam.hugger@thc.org,12,Public Relations
+19,Urban Foresters,9,Mia Green,mia.green@ugs.org,9,City Forestry
+20,Conservation Advocates,10,Nathan Guardian,nathan.guardian@tgn.org,8,Policy Advocacy
