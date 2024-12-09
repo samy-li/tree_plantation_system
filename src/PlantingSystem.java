@@ -626,56 +626,41 @@ public class PlantingSystem {
     }
 
     private void afficherTachesFinaliseesEquipe() {
-        System.out.println("Veuillez Saisissir l'ID de l'équipe ");
+        System.out.println("Saisissez l'ID de l'équipe :");
         int teamId = scanner.nextInt();
         scanner.nextLine(); 
     
         
         Team team = DataManager.getTeamById(teamId, teams);
     
-        // Vérifier si l'équipe existe
         if (team == null) {
-            System.out.println("Aucune équipe trouvée avec cet ID");
+            System.out.println("Aucune équipe trouvée avec cet ID.");
             return;
         }
     
-        ArrayList<Task> teamTasks = new ArrayList<>();
-        for (Task task : tasks) {
-            if (task.getTreeId() == team.getId()) { 
-                teamTasks.add(task);
-            }
-        }
-    
-        if (teamTasks.isEmpty()) {
-            System.out.println("Aucune tâche assignée à cette équipe.");
-            return;
-        }
-    
-        System.out.println("les tâches finalisées pour l'équipe " + team.getTeamName());
-        boolean hasCompletedTasks = false;
-    
-    
-        for (Member member : team.getMembers()) {
-            System.out.println("Membre : " + member.getName());
+        System.out.println("Tâches finalisées pour l'équipe : " + team.getName());
     
         
+        for (Member member : team.getMembers()) {
+            
             for (Task task : member.getTasks()) {
+        
                 if (task.getTaskState().equalsIgnoreCase("done")) {
-                    
-                
+                   
                     System.out.println("ID de la tâche : " + task.getTaskId());
                     System.out.println("Type de la tâche : " + task.getTaskType());
                     System.out.println("Nom de la tâche : " + task.getTaskName());
                     System.out.println("État : " + task.getTaskState());
                     System.out.println("Date d'attribution : " + task.getAttrDate());
                     System.out.println("Date de fin : " + task.getEndDate());
-                    hasCompletedTasks = true; 
+                
                 }
             }
         }
+    
         
     }
-
+    
     private void afficherTachesEquipe() {
     }
 
