@@ -54,6 +54,8 @@ Le Système de **Gestion de Plantation d'Arbres** est une application Java perme
 
 4. (Interagissez avec le système selon les instructions à l'écran)
 
+***Note***: Si vous rencontrez des erreurs lors du lancement du programme concernant la lecture impossible des fichiers, merci de mettre des chemins absolus vers ces derniers en paramètre des méthodes de chargement des données dans la méthode "main" de la classe "Main".
+
 ## Membres de l'équipe
 Réalisé par :
  - Limani, Samy - Code permanent: LIMS85270101
