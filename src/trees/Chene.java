@@ -29,6 +29,15 @@ public class Chene extends Tree implements ArbreOmbre, ArbreSculptural {
     public Chene (int id, String postalCode, double height, int age, String condition, boolean producesAcorns) {
         super(id, "Chêne", postalCode, height, age, "Automne", condition);
         this.producesAcorns = producesAcorns;
+        this.tailleCanopée = tailleCanopée;
+        this.densiteFeuille = densiteFeuille;
+        this.ombreDensifiee = ombreDensifiee;
+        this.adapteAuxZonesUrbaines = adapteAuxZonesUrbaines;
+        this.typeSystemeRacinaire = typeSystemeRacinaire;
+        this.formeArbre = formeArbre;
+        this.textureEcaille = textureEcaille;
+        this.modeCroissance = modeCroissance;
+        this.adaptePourLaTailleArtistique = adaptePourLaTailleArtistique;
 }
  /**
      * Simule la production de glands.
