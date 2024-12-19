@@ -22,9 +22,17 @@ public class Epicea extends Tree implements ArbreBriseVent, ArbreOrnamental {
      * @param coneProduction Le nombre de cônes produits par l'épicéa.
      */
 
-    public Epicea(int id, String postalCode, double height, int age, String condition, int coneProduction) {
+    
+    public Epicea(int id, String postalCode, double height, int age, String condition, int coneProduction,
+                  String densiteCanopée, boolean croitIlRapidement, boolean fournitIlPriveeAnnéeEntiere,
+                  String couleurFeuillage, String formeArbre) {
         super(id, "Épicéa", postalCode, height, age, "Hiver", condition);
         this.coneProduction = coneProduction;
+        this.densiteCanopée = densiteCanopée;
+        this.croitIlRapidement = croitIlRapidement;
+        this.fournitIlPriveeAnnéeEntiere = fournitIlPriveeAnnéeEntiere;
+        this.couleurFeuillage = couleurFeuillage;
+        this.formeArbre = formeArbre;
     }
       /**
      * Simule la production de cônes.
