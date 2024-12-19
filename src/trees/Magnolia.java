@@ -46,4 +46,9 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
     public void bloom(){
         System.out.println("Le magnolia " + getId() + " fleurit avec des fleurs de couleur " + flowerColor );
     }
+    @Override
+    public String obtenirTypeFleur() {
+        return flowerType;
+    }
+
 }
