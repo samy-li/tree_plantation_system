@@ -119,4 +119,19 @@ this.periodeFloraison = periodeFloraison;
             System.out.println("L'érable ne diffuse pas de parfum");
         }
     }
+    public void afficherInformations() {
+        System.out.println("Arbre: " + super.afficherDetails());
+        System.out.println("Taille de la Canopée" + obtenirTailleCanopée() );
+        System.out.println("Densité des Feuilles " + obtenirDensiteFeuille());
+        System.out.println("Fournit une Ombre Densifiée " + (fournitOmbreDensifiee() ? "Oui" : "Non"));
+        System.out.println("Adapté aux Zones Urbaines " + (estAdapteAuxZonesUrbaines() ? "Oui" : "Non"));
+        System.out.println("Type de Système Racinaire " + obtenirTypeSystemeRacinaire());
+        System.out.println("Couleur du Feuillage:" + obtenirCouleurFeuillage());
+        System.out.println("Forme de l'Arbre:" + obtenirFormeArbre());
+        System.out.println("Type de Fleur " + obtenirTypeFleur());
+        System.out.println("Couleur de la Fleur " + obtenirCouleurFleur());
+        System.out.println("Forme de la Fleur " + obtenirFormeFleur());
+        System.out.println("Parfum de la Fleur " + obtenirParfumFleur());
+        System.out.println("Période de Floraison" + obtenirPeriodeFloraison() );
+    }
 }
