@@ -77,6 +77,9 @@ public String obtenirFormeArbre() {
 public String obtenirTextureEcaille() {
     return textureEcaille;
 }
-
+@Override
+    public String obtenirModeCroissance() {
+        return modeCroissance;
+    }
 
 }
