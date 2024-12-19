@@ -64,5 +64,10 @@ public class Pin extends Tree implements ArbreBriseVent, ArbreOrnamental  {
     public String obtenirDensiteCanopée() {
         return densiteCanopée;
     }
+    @Override
+    public double obtenirHauteur() {
+        return getHeight();
+    }
+
 
 }
