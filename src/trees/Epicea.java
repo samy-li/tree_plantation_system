@@ -74,5 +74,9 @@ private String formeArbre; // Forme générale de l'arbre
     public boolean fournitIlPriveeAnnéeEntiere() {
         return fournitIlPriveeAnnéeEntiere;
     }
+    @Override
+    public String obtenirCouleurFeuillage() {
+        return couleurFeuillage;
+    }
 
 }
