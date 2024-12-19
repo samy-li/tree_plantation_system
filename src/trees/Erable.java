@@ -95,4 +95,8 @@ this.periodeFloraison = periodeFloraison;
     public String obtenirTypeFleur() {
         return typeFleur;
     }
+    @Override
+    public String obtenirCouleurFleur() {
+        return couleurFleur;
+    }
 }
