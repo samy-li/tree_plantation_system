@@ -73,5 +73,10 @@ public String obtenirTypeSystemeRacinaire() {
 public String obtenirFormeArbre() {
     return formeArbre;
 }
+@Override
+public String obtenirTextureEcaille() {
+    return textureEcaille;
+}
+
 
 }
