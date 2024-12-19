@@ -100,6 +100,11 @@ public class Pommier extends Tree implements ArbreAFleurs, ArbreOrnamental, Arbr
     public boolean estAdapteAuxZonesUrbaines() {
         return adapteAuxZonesUrbaines;
     }
+    @Override
+    public String obtenirTypeSystemeRacinaire() {
+        return typeSystemeRacinaire;
+    }
+
 
 }
 
