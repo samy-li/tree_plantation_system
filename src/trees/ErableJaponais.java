@@ -12,10 +12,15 @@ package trees;
      * @param condition L'état de l'érable japonais (ex. : bon, malade).
      * @param leafColor La couleur des feuilles de l'érable japonais.
      */
-public class JapaneseMaple extends Tree {
-    private String leafColor;
+public class ErableJaponais extends Tree implements ArbreOrnamental, ArbreSculptural  {
+    private String leafColor;               // Couleur des feuilles
+    private String treeShape;               // Forme générale de l'arbre
+    private String barkTexture;             // Texture de l'écorce
+    private String growthMode;              // Mode de croissance de l'arbre
+    private boolean isSuitableForArtisticPruning; // Adapté à la taille artistique
 
-    public JapaneseMaple(int id, String postalCode, double height, int age, String condition, String leafColor){
+
+    public ErableJaponais(int id, String postalCode, double height, int age, String condition, String leafColor){
         super(id, "Érable Japonais", postalCode, height, age, "Automne", condition);
         this.leafColor = leafColor;
     }
