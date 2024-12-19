@@ -67,4 +67,8 @@ this.periodeFloraison = periodeFloraison;
     public double obtenirTailleCanopée() {
         return tailleCanopée;
     }
+    @Override
+    public String obtenirDensiteFeuille() {
+        return densiteFeuille;
+    }
 }
