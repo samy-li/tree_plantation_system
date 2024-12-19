@@ -48,5 +48,10 @@ public class Cerisier extends Tree implements ArbreAFleurs, ArbreOrnamental {
     public String obtenirParfumFleur() {
         return parfumFleur;
     }
+    @Override
+    public int obtenirPeriodeFloraison() {
+        return periodeFloraison;
+    }
+
 }
 
