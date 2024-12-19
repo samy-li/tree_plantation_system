@@ -68,5 +68,9 @@ public String obtenirDensiteFeuille() {
 public boolean fournitOmbreDensifiee() {
     return denseShade;
 }
+@Override
+public boolean estAdapteAuxZonesUrbaines() {
+    return urbanAdaptation;
+}
 }
 
