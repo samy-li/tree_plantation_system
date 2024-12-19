@@ -70,5 +70,9 @@ private String formeArbre; // Forme générale de l'arbre
     public boolean croitIlRapidement() {
         return croitIlRapidement;
     }
+    @Override
+    public boolean fournitIlPriveeAnnéeEntiere() {
+        return fournitIlPriveeAnnéeEntiere;
+    }
 
 }
