@@ -3,9 +3,16 @@ package trees;
  * Classe représentant un Oranger.
  */
 
-public class Orange extends Tree {
-    private int annualYield;
-    private String fruitQuality;
+public class Orange extends Tree  implements ArbreAFleurs, ArbreOrnamental{
+    private int annualYield;              // Production annuelle en kilos
+    private String fruitQuality;          // Qualité des oranges
+    private String flowerType;            // Type de fleurs
+    private String flowerColor;           // Couleur des fleurs
+    private String flowerShape;           // Forme des fleurs
+    private String flowerFragrance;       // Parfum des fleurs
+    private int floweringPeriod;          // Période de floraison en mois
+    private String foliageColor;          // Couleur du feuillage
+    private String treeShape;             // Forme générale de l'arbre
      /**
      * Constructeur de la classe OrangeTree.
      *
