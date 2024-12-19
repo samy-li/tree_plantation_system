@@ -52,5 +52,9 @@ public class Pin extends Tree implements ArbreBriseVent, ArbreOrnamental  {
     public void dropCones() {
         System.out.println("Le pin " + getId() + " laisse tomber " + coneCount + " pommes de pin.");
     }
+    @Override
+    public String obtenirCouleurFeuillage() {
+        return couleurFeuillage;
+    }
 
 }
