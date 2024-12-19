@@ -68,6 +68,10 @@ public class Pin extends Tree implements ArbreBriseVent, ArbreOrnamental  {
     public double obtenirHauteur() {
         return getHeight();
     }
+    @Override
+    public String obtenirTypeSystemeRacinaire() {
+        return typeSystemeRacinaire;
+    }
 
 
 }
