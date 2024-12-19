@@ -82,5 +82,19 @@ private String formeArbre; // Forme générale de l'arbre
     public String obtenirFormeArbre() {
         return formeArbre;
     }
+     // Méthode pour afficher les informations de l'épicéa
+     public void afficherInformations() {
+        System.out.println("Épicéa ID " + getId());
+        System.out.println("Hauteur: " + getHeight() + " m");
+        System.out.println("Âge: " + getAge() + " ans");
+        System.out.println("Condition: " + getCondition());
+        System.out.println("Production de cônes: " + coneProduction);
+        System.out.println("Densité de la canopée: " + obtenirDensiteCanopée());
+        System.out.println("Croît-il rapidement " + (croitIlRapidement ? "Oui" : "Non"));
+        System.out.println("Fournit-il de la privacy toute l'année? " + (fournitIlPriveeAnnéeEntiere ? "Oui" : "Non"));
+        System.out.println("Couleur du feuillage: " + obtenirCouleurFeuillage());
+        System.out.println("Forme de l'arbre: " + obtenirFormeArbre());
+        System.out.println("Système racinaire: " + obtenirTypeSystemeRacinaire());
+    }
 
 }
