@@ -61,4 +61,9 @@ this.treeShape = treeShape;
     public String obtenirParfumFleur() {
         return flowerFragrance;
     }
+    @Override
+    public int obtenirPeriodeFloraison() {
+        return floweringPeriod;
+    }
+
 }
