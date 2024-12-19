@@ -59,4 +59,8 @@ public class Cedre extends Tree implements ArbreBriseVent, ArbreOrnamental  {
     public String obtenirFormeArbre() {
         return formeArbre;
     }
+    @Override
+    public String obtenirDensiteCanopée() {
+        return densiteCanopée;
+    }
 }
