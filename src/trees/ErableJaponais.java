@@ -39,4 +39,8 @@ this.isSuitableForArtisticPruning = isSuitableForArtisticPruning;
     public String obtenirCouleurFeuillage() {
         return leafColor;
     }
+    @Override
+    public String obtenirFormeArbre() {
+        return treeShape;
+    }
 }
