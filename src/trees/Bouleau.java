@@ -72,4 +72,8 @@ shedBark();
     public boolean estAdapteAuxZonesUrbaines() {
         return urbanAdaptation;
     }
+    @Override
+    public String obtenirTypeSystemeRacinaire() {
+        return rootSystemType;
+    }
 }
