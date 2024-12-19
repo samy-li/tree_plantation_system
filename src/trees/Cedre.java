@@ -80,4 +80,15 @@ public class Cedre extends Tree implements ArbreBriseVent, ArbreOrnamental  {
     public boolean fournitIlPriveeAnnéeEntiere() {
         return priveeAnnéeEntiere;
     }
+    public void afficherInformations() {
+        System.out.println("Arbre  " + super.afficherDetails());
+        System.out.println("Odeur du bois est " + woodAroma);
+        System.out.println("Couleur du feuillage: " + obtenirCouleurFeuillage());
+        System.out.println("Forme ornementale de l'arbre est " + obtenirFormeArbre());
+        System.out.println("Densité de la canopée est  " + obtenirDensiteCanopée());
+        System.out.println("Hauteur est  " + obtenirHauteur() + " m");
+        System.out.println("Type de système racinaire: " + obtenirTypeSystemeRacinaire());
+        System.out.println("Croissance rapide: " + (croitIlRapidement() ? "Oui" : "Non"));
+        System.out.println("Fournit de l'intimité toute l'année: " + (fournitIlPriveeAnnéeEntiere() ? "Oui" : "Non"));
+    }
 }
