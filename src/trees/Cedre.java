@@ -76,4 +76,8 @@ public class Cedre extends Tree implements ArbreBriseVent, ArbreOrnamental  {
     public boolean croitIlRapidement() {
         return croissanceRapide;
     }
+    @Override
+    public boolean fournitIlPriveeAnnéeEntiere() {
+        return priveeAnnéeEntiere;
+    }
 }
