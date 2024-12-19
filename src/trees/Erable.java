@@ -32,11 +32,27 @@ public class Erable extends Tree   implements ArbreOmbre, ArbreOrnamental, Arbre
      * @param condition L'état de l'érable (ex. : bon, malade).
      * @param producesSap Indique si l'érable produit de la sève.
      */
-    public Erable(int id, String postalCode, double height, int age, String condition, boolean producesSap){
-        
-            super(id, "Érable", postalCode, height, age, "Printemps", condition);
-            this.producesSap = producesSap;
-    }
+    public Erable(int id, String postalCode, double height, int age, String condition, String bloomingSeason,
+    boolean producesFlowers, double tailleCanopée, String densiteFeuille, boolean ombreDensifiee,
+    boolean adapteAuxZonesUrbaines, String typeSystemeRacinaire, String couleurFeuillage,
+    String formeArbre, String typeFleur, String couleurFleur, String formeFleur, 
+    String parfumFleur, int periodeFloraison) {
+super(id, "Erable", postalCode, height, age, bloomingSeason, condition);
+
+this.producesFlowers = producesFlowers;
+this.tailleCanopée = tailleCanopée;
+this.densiteFeuille = densiteFeuille;
+this.ombreDensifiee = ombreDensifiee;
+this.adapteAuxZonesUrbaines = adapteAuxZonesUrbaines;
+this.typeSystemeRacinaire = typeSystemeRacinaire;
+this.couleurFeuillage = couleurFeuillage;
+this.formeArbre = formeArbre;
+this.typeFleur = typeFleur;
+this.couleurFleur = couleurFleur;
+this.formeFleur = formeFleur;
+this.parfumFleur = parfumFleur;
+this.periodeFloraison = periodeFloraison;
+}
      /**
      * Simule la production de sève.
      */
