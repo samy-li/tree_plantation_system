@@ -62,4 +62,8 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
     public String obtenirParfumFleur() {
         return flowerFragrance;
     }
+    @Override
+    public int obtenirPeriodeFloraison() {
+        return floweringPeriod;
+    }
 }
