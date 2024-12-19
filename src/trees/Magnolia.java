@@ -70,4 +70,8 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
     public String obtenirCouleurFeuillage() {
         return foliageColor;
     }
+    @Override
+    public String obtenirFormeArbre() {
+        return treeShape;
+    }
 }
