@@ -73,5 +73,20 @@ this.treeShape = treeShape;
     public String obtenirFormeArbre() {
         return treeShape;
     }
+    public void displayTreeInfo() {
+        System.out.println("Oranger ID " + getId());
+        System.out.println("Hauteur: " + getHeight() + " m");
+        System.out.println("Âge: " + getAge() + " ans");
+        System.out.println("État: " + getCondition());
+        System.out.println("Production annuelle: " + annualYield + " kg");
+        System.out.println("Qualité des fruits: " + fruitQuality);
+        System.out.println("Type de fleurs: " + flowerType);
+        System.out.println("Couleur des fleurs: " + flowerColor);
+        System.out.println("Forme des fleurs: " + flowerShape);
+        System.out.println("Parfum des fleurs: " + flowerFragrance);
+        System.out.println("Période de floraison: " + floweringPeriod + " mois");
+        System.out.println("Couleur du feuillage: " + foliageColor);
+        System.out.println("Forme de l'arbre: " + treeShape);
+    }
 
 }
