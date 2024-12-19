@@ -47,4 +47,8 @@ this.isSuitableForArtisticPruning = isSuitableForArtisticPruning;
     public String obtenirTextureEcaille() {
         return barkTexture;
     }
+    @Override
+    public String obtenirModeCroissance() {
+        return growthMode;
+    }
 }
