@@ -4,9 +4,15 @@ package trees;
  * Classe représentant un Manguier.
  * Hérite de la classe abstraite Tree.
  */
-public class Manguier extends Tree {
-    private static final int IDEAL_TEMPERATURE = 10;
-        private double fruitSize; // Taille moyenne des mangues en grammes
+public class Manguier extends Tree implements ArbreAFleurs, ArbreOrnamental  {
+    private double fruitSize;            // Taille moyenne des mangues en grammes
+    private String leafColor;           // Couleur des feuilles
+    private String treeShape;           // Forme générale de l'arbre
+    private String flowerType;          // Type de fleur
+    private String flowerColor;         // Couleur des fleurs
+    private String flowerShape;         // Forme des fleurs
+    private String flowerFragrance;     // Parfum des fleurs
+    private int floweringPeriod;        // Période de floraison en mois
          /**
          * Constructeur de la classe MangoTree.
          *
