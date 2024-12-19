@@ -84,5 +84,18 @@ public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
     public boolean fournitIlPriveeAnnéeEntiere() {
         return allYearWindBlock;
     }
+    public void afficherInformations() {
+        System.out.println("Sapin ID " + getId());
+        System.out.println("Hauteur: " + getHeight() + " m");
+        System.out.println("Âge: " + getAge() + " ans");
+        System.out.println("État: " + getCondition());
+        System.out.println("Utilisé pour Noël: " + (usedForHolidays ? "Oui" : "Non"));
+        System.out.println("Longueur des aiguilles: " + needleLength + " cm");
+        System.out.println("Couleur des aiguilles: " + obtenirCouleurFeuillage());
+        System.out.println("Forme de l'arbre: " + obtenirFormeArbre());
+        System.out.println("Densité de la canopée: " + obtenirDensiteCanopée());
+        System.out.println("Croissance rapide: " + (croitIlRapidement() ? "Oui" : "Non"));
+        System.out.println("Bloque le vent toute l'année: " + (fournitIlPriveeAnnéeEntiere() ? "Oui" : "Non"));
+    }
 }
 
