@@ -1,7 +1,13 @@
 package trees;
 
-public class Cedre extends Tree {
-    private String woodAroma;
+public class Cedre extends Tree implements ArbreBriseVent, ArbreOrnamental  {
+    private String woodAroma;            // Odeur du bois du cèdre
+    private String couleurFeuillage;     // Couleur du feuillage
+    private String formeArbre;           // Forme ornementale de l'arbre
+    private String densiteCanopée;       // Densité de la canopée
+    private String typeSystemeRacinaire; // Type de système racinaire
+    private boolean croissanceRapide;   // Indique si le cèdre a une croissance rapide
+    private boolean priveeAnnéeEntiere; // Fournit-il de l'intimité toute l'année
     /**
      * Constructeur de la classe CedarTree.
      *
