@@ -87,5 +87,9 @@ public class Pommier extends Tree implements ArbreAFleurs, ArbreOrnamental, Arbr
     public double obtenirTailleCanopée() {
         return tailleCanopée;
     }
+    @Override
+    public String obtenirDensiteFeuille() {
+        return densiteFeuille;
+    }
 
 }
