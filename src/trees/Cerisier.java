@@ -60,6 +60,10 @@ public class Cerisier extends Tree implements ArbreAFleurs, ArbreOrnamental {
     public String obtenirFormeArbre() {
         return formeArbre;
     }
+    @Override
+    public String obtenirFormeFleur() {
+        return formeFleur; 
+    }
     public void afficherInformations() {
         System.out.println("Arbre: " + super.afficherDetails());
         System.out.println("Type de Fleur est  " + obtenirTypeFleur());
