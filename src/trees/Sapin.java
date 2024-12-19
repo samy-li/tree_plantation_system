@@ -11,6 +11,7 @@ public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
     private boolean fournitIlPriveeAnnéeEntiere; // Fournit-il une privacy toute l'année ?
     private String couleurFeuillage; // Couleur du feuillage
     private String formeArbre;      // Forme de l'arbre 
+    private String rootSystemType; // Type du système racinaire
 
      /**
      * Constructeur de la classe FirTree.
@@ -44,5 +45,7 @@ public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
     public void measureNeedles(){
         System.out.println("Les aiguilles du sapin " + getId() + " mesurent " + needleLength + " cm.");
     }
+   
+
 }
 
