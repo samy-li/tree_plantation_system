@@ -48,4 +48,9 @@ this.rootSystemType = rootSystemType;
     public void dropLeaves() {
         System.out.println("L'orme " + getId() + " a laissé tomber des feuilles de taille " + leafSize + " cm.");
     }
+    @Override
+    public String obtenirCouleurFeuillage() {
+        return leafColor;
+    }
 }
+
