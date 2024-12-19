@@ -51,4 +51,8 @@ public class Epicea extends Tree implements ArbreBriseVent, ArbreOrnamental {
             System.out.println("L'épicéa " + getId() + " nécessite des soins pour survivre à l'hiver.");
         }
     }
+    @Override
+    public String obtenirDensiteCanopée() {
+        return densiteCanopée;
+    }
 }
