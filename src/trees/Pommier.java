@@ -92,4 +92,8 @@ public class Pommier extends Tree implements ArbreAFleurs, ArbreOrnamental, Arbr
         return densiteFeuille;
     }
 
+    @Override
+    public boolean fournitOmbreDensifiee() {
+        return ombreDensifiee;
+    }
 }
