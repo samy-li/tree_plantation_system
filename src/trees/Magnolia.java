@@ -88,4 +88,8 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
     public String obtenirModeCroissance() {
         return growthMode;
     }
+    @Override
+    public boolean estAdaptePourLaTailleArtistique() {
+        return artisticPruning;
+    }
 }
