@@ -51,4 +51,8 @@ public class Cedre extends Tree implements ArbreBriseVent, ArbreOrnamental  {
     public void uniqueAction() {
         describeAroma();
     } 
+    @Override
+    public String obtenirCouleurFeuillage() {
+        return couleurFeuillage;
+    }
 }
