@@ -107,4 +107,8 @@ this.periodeFloraison = periodeFloraison;
     public String obtenirParfumFleur() {
         return parfumFleur;
     }
+    @Override
+    public int obtenirPeriodeFloraison() {
+        return periodeFloraison;
+    }
 }
