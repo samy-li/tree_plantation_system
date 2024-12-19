@@ -56,5 +56,10 @@ this.rootSystemType = rootSystemType;
     public String obtenirFormeArbre() {
         return treeShape;
     }
+    @Override
+public double obtenirTailleCanopée() {
+    return getHeight() * 0.8; 
+}
+
 }
 
