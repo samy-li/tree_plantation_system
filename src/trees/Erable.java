@@ -83,4 +83,8 @@ this.periodeFloraison = periodeFloraison;
     public String obtenirTypeSystemeRacinaire() {
         return typeSystemeRacinaire;
     }
+    @Override
+    public String obtenirCouleurFeuillage() {
+        return couleurFeuillage;
+    }
 }
