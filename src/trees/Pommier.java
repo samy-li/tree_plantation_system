@@ -105,6 +105,21 @@ public class Pommier extends Tree implements ArbreAFleurs, ArbreOrnamental, Arbr
         return typeSystemeRacinaire;
     }
 
-
+    public void afficherInformations() {
+        System.out.println("Pommier ID " + getId());
+        System.out.println("Hauteur est  " + getHeight() );
+        System.out.println("Age: " + getAge() + " ans");
+        System.out.println("Etat: " + getCondition());
+        System.out.println("Fruits produits: " + fruitCount);
+        System.out.println("Fleurs: Couleur - " + obtenirCouleurFleur() + ", Type - " + obtenirTypeFleur() +
+                ", Forme - " + obtenirFormeFleur() + ", Parfum - " + obtenirParfumFleur());
+        System.out.println("Période de floraison: " + obtenirPeriodeFloraison() + " mois");
+        System.out.println("Feuillage: Couleur - " + obtenirCouleurFeuillage() + ", Densité - " + obtenirDensiteFeuille());
+        System.out.println("Taille de la canopée: " + obtenirTailleCanopée() + " m");
+        System.out.println("Forme de l'arbre: " + obtenirFormeArbre());
+        System.out.println("Ombre dense: " + (fournitOmbreDensifiee() ? "Oui" : "Non"));
+        System.out.println("Adapté aux zones urbaines: " + (estAdapteAuxZonesUrbaines() ? "Oui" : "Non"));
+        System.out.println("Type de système racinaire: " + obtenirTypeSystemeRacinaire());
+    }
 }
 
