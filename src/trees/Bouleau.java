@@ -56,5 +56,8 @@ shedBark();
         public String obtenirFormeArbre() {
             return treeShape;
         }
-    
+        @Override
+        public double obtenirTailleCanopée() {
+            return canopySize;
+        }
 }
