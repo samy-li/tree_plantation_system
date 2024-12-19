@@ -13,6 +13,7 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
     private String foliageColor;        // Couleur du feuillage
     private String treeShape;           // Forme générale de l'arbre
     private String sculpturalFeature;   // Particularité sculpturale
+    private String barkTexture;  
 
      /**
      * Constructeur de la classe MagnoliaTree.
@@ -27,7 +28,7 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
     public Magnolia(
         int id, String postalCode, double height, int age, String condition,
         String flowerType, String flowerColor, String flowerShape, String flowerFragrance, int floweringPeriod,
-        String foliageColor, String treeShape, String sculpturalFeature
+        String foliageColor, String treeShape, String sculpturalFeature,String barkTexture
     ) {
         super(id, "Magnolia", postalCode, height, age, "Printemps", condition);
         this.flowerType = flowerType;
@@ -38,6 +39,7 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
         this.foliageColor = foliageColor;
         this.treeShape = treeShape;
         this.sculpturalFeature = sculpturalFeature;
+        this.barkTexture = barkTexture;
     }
 
      /**
