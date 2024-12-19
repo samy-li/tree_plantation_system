@@ -92,4 +92,20 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
     public boolean estAdaptePourLaTailleArtistique() {
         return artisticPruning;
     }
+    public void afficherInformations() {
+        System.out.println("Magnolia ID " + getId());
+        System.out.println("Hauteur: " + getHeight() + " m");
+        System.out.println("Âge: " + getAge() + " ans");
+        System.out.println("État: " + getCondition());
+        System.out.println("Type de fleurs: " + obtenirTypeFleur());
+        System.out.println("Couleur des fleurs: " + obtenirCouleurFleur());
+        System.out.println("Forme des fleurs: " + obtenirFormeFleur());
+        System.out.println("Parfum des fleurs: " + obtenirParfumFleur());
+        System.out.println("Période de floraison: " + obtenirPeriodeFloraison() + " mois");
+        System.out.println("Couleur du feuillage: " + obtenirCouleurFeuillage());
+        System.out.println("Forme de l'arbre: " + obtenirFormeArbre());
+        System.out.println("Texture de l'écorce: " + obtenirTextureEcaille());
+        System.out.println("Mode de croissance: " + obtenirModeCroissance());
+        System.out.println("Adapté à la taille artistique: " + (estAdaptePourLaTailleArtistique() ? "Oui" : "Non"));
+    }
 }
