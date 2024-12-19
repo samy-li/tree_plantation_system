@@ -1,9 +1,16 @@
 package trees;
 
-public class Bouleau extends Tree{
+public class Bouleau extends Tree implements ArbreOrnamental, ArbreOmbre{
     
-    String barkTexture;
-    int coldResistance;
+    private String barkTexture;             // Texture de l'écorce
+    private int coldResistance;             // Résistance au froid (échelle de 1 à 10)
+    private String leafColor;              // Couleur des feuilles
+    private double canopySize;             // Taille de la canopée en mètres
+    private String leafDensity;            // Densité du feuillage
+    private boolean denseShade;            // Indique si l'arbre fournit une ombre dense
+    private boolean urbanAdaptation;       // Adaptation aux zones urbaines
+    private String rootSystemType;         // Type de système racinaire
+
     public Bouleau (int id, String postalCode, double height, int age, String condition) {
         super(id, "Bouleau", postalCode, height, age, "Hiver", condition);
         
