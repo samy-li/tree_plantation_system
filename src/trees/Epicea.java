@@ -62,4 +62,9 @@ private String formeArbre; // Forme générale de l'arbre
     public double obtenirHauteur() {
         return getHeight();
     }
+    @Override
+    public String obtenirTypeSystemeRacinaire() {
+        return typeSystemeRacinaire; 
+    }
+
 }
