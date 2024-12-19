@@ -76,5 +76,9 @@ public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
     public double obtenirHauteur() {
         return getHeight();
     }
+    @Override
+    public boolean croitIlRapidement() {
+        return fastGrowth;
+    }
 }
 
