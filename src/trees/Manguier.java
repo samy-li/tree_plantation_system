@@ -5,14 +5,15 @@ package trees;
  * Hérite de la classe abstraite Tree.
  */
 public class Manguier extends Tree implements ArbreAFleurs, ArbreOrnamental  {
-    private double fruitSize;            // Taille moyenne des mangues en grammes
-    private String leafColor;           // Couleur des feuilles
-    private String treeShape;           // Forme générale de l'arbre
-    private String flowerType;          // Type de fleur
-    private String flowerColor;         // Couleur des fleurs
-    private String flowerShape;         // Forme des fleurs
-    private String flowerFragrance;     // Parfum des fleurs
-    private int floweringPeriod;        // Période de floraison en mois
+    private static final int IDEAL_TEMPERATURE = 10;
+        private double fruitSize;            // Taille moyenne des mangues en grammes
+        private String leafColor;           // Couleur des feuilles
+        private String treeShape;           // Forme générale de l'arbre
+        private String flowerType;          // Type de fleur
+        private String flowerColor;         // Couleur des fleurs
+        private String flowerShape;         // Forme des fleurs
+        private String flowerFragrance;     // Parfum des fleurs
+        private int floweringPeriod;        // Période de floraison en mois
          /**
          * Constructeur de la classe MangoTree.
          *
@@ -44,8 +45,6 @@ this.flowerShape = flowerShape;
 this.flowerFragrance = flowerFragrance;
 this.floweringPeriod = floweringPeriod;
 }
-
-
     /**
          * Définit une nouvelle taille moyenne pour les mangues.
          *
@@ -82,6 +81,10 @@ this.floweringPeriod = floweringPeriod;
         } else {
             System.out.println("Le manguier ID: " + getId() + " a des difficultés à s'adapter au climat de " + currentTemperature + "°C.");
         }
+    }
+    @Override
+    public String obtenirCouleurFeuillage() {
+        return leafColor;
     }
     }
 
