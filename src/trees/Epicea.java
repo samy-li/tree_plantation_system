@@ -66,5 +66,9 @@ private String formeArbre; // Forme générale de l'arbre
     public String obtenirTypeSystemeRacinaire() {
         return typeSystemeRacinaire; 
     }
+    @Override
+    public boolean croitIlRapidement() {
+        return croitIlRapidement;
+    }
 
 }
