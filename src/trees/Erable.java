@@ -75,4 +75,8 @@ this.periodeFloraison = periodeFloraison;
     public boolean fournitOmbreDensifiee() {
         return ombreDensifiee;
     }
+    @Override
+    public boolean estAdapteAuxZonesUrbaines() {
+        return adapteAuxZonesUrbaines;
+    }
 }
