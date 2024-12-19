@@ -46,4 +46,11 @@ this.treeShape = treeShape;
 public void uniqueAction(){
 shedBark();
         testColdResistance();}
+
+
+@Override
+ public String obtenirCouleurFeuillage() {
+    return leafColor;
         }
+    
+}
