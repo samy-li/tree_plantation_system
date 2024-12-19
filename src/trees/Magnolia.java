@@ -58,5 +58,8 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
     public String obtenirFormeFleur() {
         return flowerShape;
     }
-
+    @Override
+    public String obtenirParfumFleur() {
+        return flowerFragrance;
+    }
 }
