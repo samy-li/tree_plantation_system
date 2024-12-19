@@ -69,6 +69,9 @@ this.treeShape = treeShape;
     public String obtenirCouleurFeuillage() {
         return foliageColor;
     }
-
+    @Override
+    public String obtenirFormeArbre() {
+        return treeShape;
+    }
 
 }
