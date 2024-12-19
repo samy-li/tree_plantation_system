@@ -24,11 +24,21 @@ public class Orange extends Tree  implements ArbreAFleurs, ArbreOrnamental{
      * @param annualYield La production annuelle en kilo
      * @param fruitQuality La qualité des oranges.
      */
-    public Orange(int id, String postalCode, double height, int age, String condition, int annualYield, String fruitQuality) {
-        super(id, "Oranger", postalCode, height, age, "Printemps", condition);
-        this.annualYield = annualYield;
-        this.fruitQuality = fruitQuality;
-    }
+    public Orange(int id, String postalCode, double height, int age, String condition, int annualYield, String fruitQuality,
+    String flowerType, String flowerColor, String flowerShape, String flowerFragrance,
+    int floweringPeriod, String foliageColor, String treeShape) {
+super(id, "Oranger", postalCode, height, age, "Printemps", condition);
+this.annualYield = annualYield;
+this.fruitQuality = fruitQuality;
+this.flowerType = flowerType;
+this.flowerColor = flowerColor;
+this.flowerShape = flowerShape;
+this.flowerFragrance = flowerFragrance;
+this.floweringPeriod = floweringPeriod;
+this.foliageColor = foliageColor;
+this.treeShape = treeShape;
+}
+
     /**
      * Simule la récolte des oranges.
      */
