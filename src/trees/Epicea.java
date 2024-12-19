@@ -78,5 +78,9 @@ private String formeArbre; // Forme générale de l'arbre
     public String obtenirCouleurFeuillage() {
         return couleurFeuillage;
     }
+    @Override
+    public String obtenirFormeArbre() {
+        return formeArbre;
+    }
 
 }
