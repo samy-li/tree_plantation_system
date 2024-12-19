@@ -56,5 +56,9 @@ public class Pin extends Tree implements ArbreBriseVent, ArbreOrnamental  {
     public String obtenirCouleurFeuillage() {
         return couleurFeuillage;
     }
+    @Override
+    public String obtenirFormeArbre() {
+        return formeArbre;
+    }
 
 }
