@@ -4,13 +4,14 @@ package trees;
  */
 
 public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
-    private boolean usedForHolidays;  // Indique si le sapin est utilisé pour les décorations de Noël
-    private double needleLength;     // La longueur des aiguilles en cm
-    private String densiteCanopée;  // Densité de la canopée 
-    private boolean croitIlRapidement; // Croissance rapide du sapin
-    private boolean fournitIlPriveeAnnéeEntiere; // Fournit-il une privacy toute l'année ?
-    private String couleurFeuillage; // Couleur du feuillage
-    private String formeArbre;      // Forme de l'arbre 
+    private boolean usedForHolidays;    // Indique si le sapin est utilisé pour les décorations de Noël
+    private double needleLength;        // Longueur des aiguilles en cm
+    private String leafColor;           // Couleur des aiguilles 
+    private String treeShape;           // Forme générale de l'arbre
+    private String canopyDensity;       // Densité de la canopée
+    private boolean fastGrowth;         // Croissance rapide (oui/non)
+    private boolean allYearWindBlock;   // Indique si le sapin est efficace pour bloquer le vent toute l'année
+
     private String rootSystemType; // Type du système racinaire
 
      /**
@@ -24,11 +25,20 @@ public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
      * @param usedForHolidays Indique si le sapin est utilisé pour les décorations de Noël.
      * @param needleLength La longueur des aiguilles en cm.
      */
-    public Sapin(int id, String postalCode, double height, int age, String condition, boolean usedForHolidays, double needleLength){
-        super(id, "Sapin", postalCode, height, age, "Hiver", condition);
-        this.usedForHolidays = usedForHolidays;
-        this.needleLength = needleLength;
-    }
+    public Sapin(int id, String postalCode, double height, int age, String condition, boolean usedForHolidays,
+             double needleLength, String leafColor, String treeShape, String canopyDensity, boolean fastGrowth,
+             boolean allYearWindBlock, String rootSystemType) {
+    super(id, "Sapin", postalCode, height, age, "Hiver", condition);
+    this.usedForHolidays = usedForHolidays;
+    this.needleLength = needleLength;
+    this.leafColor = leafColor;
+    this.treeShape = treeShape;
+    this.canopyDensity = canopyDensity;
+    this.fastGrowth = fastGrowth;
+    this.allYearWindBlock = allYearWindBlock;
+    this.rootSystemType = rootSystemType; 
+}
+
      /**
      * Simule l'utilisation du sapin pour les décorations de Noël.
      */
