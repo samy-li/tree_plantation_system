@@ -49,4 +49,8 @@ public void produceAcorns(){
         System.out.println("Le chêne " + getId() + " ne produit pas de glands.");
     }
 }
+@Override
+public double obtenirTailleCanopée() {
+    return tailleCanopée;
+}
 }
