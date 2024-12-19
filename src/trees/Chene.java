@@ -53,4 +53,8 @@ public void produceAcorns(){
 public double obtenirTailleCanopée() {
     return tailleCanopée;
 }
+@Override
+public String obtenirDensiteFeuille() {
+    return densiteFeuille;
+}
 }
