@@ -35,4 +35,8 @@ this.isSuitableForArtisticPruning = isSuitableForArtisticPruning;
     public void displayLeafColor(){
         System.out.println("L'érable japonais " + getId() + " a des feuilles de couleur " + leafColor + ".");
     }
+    @Override
+    public String obtenirCouleurFeuillage() {
+        return leafColor;
+    }
 }
