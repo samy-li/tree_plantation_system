@@ -51,4 +51,8 @@ this.isSuitableForArtisticPruning = isSuitableForArtisticPruning;
     public String obtenirModeCroissance() {
         return growthMode;
     }
+    @Override
+    public boolean estAdaptePourLaTailleArtistique() {
+        return isSuitableForArtisticPruning;
+    }
 }
