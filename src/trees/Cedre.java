@@ -72,4 +72,8 @@ public class Cedre extends Tree implements ArbreBriseVent, ArbreOrnamental  {
     public String obtenirTypeSystemeRacinaire() {
         return typeSystemeRacinaire;
     }
+    @Override
+    public boolean croitIlRapidement() {
+        return croissanceRapide;
+    }
 }
