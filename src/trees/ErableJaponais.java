@@ -20,10 +20,15 @@ public class ErableJaponais extends Tree implements ArbreOrnamental, ArbreSculpt
     private boolean isSuitableForArtisticPruning; // Adapté à la taille artistique
 
 
-    public ErableJaponais(int id, String postalCode, double height, int age, String condition, String leafColor){
-        super(id, "Érable Japonais", postalCode, height, age, "Automne", condition);
-        this.leafColor = leafColor;
-    }
+    public ErableJaponais(int id, String postalCode, double height, int age, String condition, String leafColor, 
+    String treeShape, String barkTexture, String growthMode, boolean isSuitableForArtisticPruning) {
+super(id, "Érable Japonais", postalCode, height, age, "Automne", condition);
+this.leafColor = leafColor;
+this.treeShape = treeShape;
+this.barkTexture = barkTexture;
+this.growthMode = growthMode;
+this.isSuitableForArtisticPruning = isSuitableForArtisticPruning;
+}
      /**
      * Affiche la couleur des feuilles de l'érable japonais.
      */
