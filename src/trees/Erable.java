@@ -79,4 +79,8 @@ this.periodeFloraison = periodeFloraison;
     public boolean estAdapteAuxZonesUrbaines() {
         return adapteAuxZonesUrbaines;
     }
+    @Override
+    public String obtenirTypeSystemeRacinaire() {
+        return typeSystemeRacinaire;
+    }
 }
