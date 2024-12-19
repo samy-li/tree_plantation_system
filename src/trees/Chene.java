@@ -26,19 +26,26 @@ public class Chene extends Tree implements ArbreOmbre, ArbreSculptural {
      * @param leavesPerBranch Le nombre de feuilles par branche.
      */
 
-    public Chene (int id, String postalCode, double height, int age, String condition, boolean producesAcorns) {
-        super(id, "Chêne", postalCode, height, age, "Automne", condition);
-        this.producesAcorns = producesAcorns;
-        this.tailleCanopée = tailleCanopée;
-        this.densiteFeuille = densiteFeuille;
-        this.ombreDensifiee = ombreDensifiee;
-        this.adapteAuxZonesUrbaines = adapteAuxZonesUrbaines;
-        this.typeSystemeRacinaire = typeSystemeRacinaire;
-        this.formeArbre = formeArbre;
-        this.textureEcaille = textureEcaille;
-        this.modeCroissance = modeCroissance;
-        this.adaptePourLaTailleArtistique = adaptePourLaTailleArtistique;
+     public Chene(int id, String postalCode, double height, int age, String condition, boolean producesAcorns,
+     double tailleCanopée, String densiteFeuille, boolean ombreDensifiee, boolean adapteAuxZonesUrbaines,
+     String typeSystemeRacinaire, String formeArbre, String textureEcaille, String modeCroissance,
+     boolean adaptePourLaTailleArtistique) {
+// Appel du constructeur de la classe parent (Tree)
+super(id, "Chêne", postalCode, height, age, "Automne", condition);
+
+// Initialisation des attributs spécifiques à Chene
+this.producesAcorns = producesAcorns;
+this.tailleCanopée = tailleCanopée;
+this.densiteFeuille = densiteFeuille;
+this.ombreDensifiee = ombreDensifiee;
+this.adapteAuxZonesUrbaines = adapteAuxZonesUrbaines;
+this.typeSystemeRacinaire = typeSystemeRacinaire;
+this.formeArbre = formeArbre;
+this.textureEcaille = textureEcaille;
+this.modeCroissance = modeCroissance;
+this.adaptePourLaTailleArtistique = adaptePourLaTailleArtistique;
 }
+
  /**
      * Simule la production de glands.
      */
