@@ -65,4 +65,13 @@ public boolean fournitOmbreDensifiee() {
 public boolean estAdapteAuxZonesUrbaines() {
     return adapteAuxZonesUrbaines;
 }
+@Override
+public String obtenirTypeSystemeRacinaire() {
+    return typeSystemeRacinaire;
+}
+@Override
+public String obtenirFormeArbre() {
+    return formeArbre;
+}
+
 }
