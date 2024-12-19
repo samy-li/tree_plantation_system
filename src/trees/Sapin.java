@@ -55,7 +55,11 @@ public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
     public void measureNeedles(){
         System.out.println("Les aiguilles du sapin " + getId() + " mesurent " + needleLength + " cm.");
     }
-   
+    @Override
+    public String obtenirTypeSystemeRacinaire() {
+        return rootSystemType; 
+    }
+    
 
 }
 
