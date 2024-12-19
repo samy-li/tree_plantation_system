@@ -36,5 +36,9 @@ public class Cerisier extends Tree implements ArbreAFleurs, ArbreOrnamental {
     public void uniqueAction() {
         diffuseParfum();
     }
+    @Override
+    public String obtenirTypeFleur() {
+        return typeFleur;
+    }
 }
 
