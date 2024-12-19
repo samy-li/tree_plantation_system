@@ -81,5 +81,8 @@ public String obtenirTextureEcaille() {
     public String obtenirModeCroissance() {
         return modeCroissance;
     }
-
+    @Override
+    public boolean estAdaptePourLaTailleArtistique() {
+        return adaptePourLaTailleArtistique;
+    }
 }
