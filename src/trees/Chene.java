@@ -1,0 +1,43 @@
+
+/**
+ * Classe représentant un Chêne.
+ */
+public class Chene extends Tree implements ArbreOmbre, ArbreSculptural {
+    private boolean producesAcorns;
+    private double tailleCanopée;
+    private String densiteFeuille;
+    private boolean ombreDensifiee;
+    private boolean adapteAuxZonesUrbaines;
+    private String typeSystemeRacinaire;
+    private String formeArbre;
+    private String textureEcaille;
+    private String modeCroissance;
+    private boolean adaptePourLaTailleArtistique;
+ /**
+     * Constructeur de la classe OakTree.
+     *
+     * @param id L'identifiant unique de l'arbre.
+     * @param postalCode Le code postal où le chêne est localisé.
+     * @param height La hauteur du chêne en mètres.
+     * @param age L'âge du chêne en années.
+     * @param condition L'état du chêne 
+     * @param producesAcorns Indique si le chêne produit des glands.
+     * @param woodType Le type de bois du chêne.
+     * @param leavesPerBranch Le nombre de feuilles par branche.
+     */
+
+    public Chene (int id, String postalCode, double height, int age, String condition, boolean producesAcorns) {
+        super(id, "Chêne", postalCode, height, age, "Automne", condition);
+        this.producesAcorns = producesAcorns;
+}
+ /**
+     * Simule la production de glands.
+     */
+public void produceAcorns(){
+    if (producesAcorns) {
+        System.out.println("Le chêne " + getId() + " produit des glands.");
+    } else {
+        System.out.println("Le chêne " + getId() + " ne produit pas de glands.");
+    }
+}
+}
