@@ -73,5 +73,8 @@ public class Pin extends Tree implements ArbreBriseVent, ArbreOrnamental  {
         return typeSystemeRacinaire;
     }
 
-
+    @Override
+    public boolean croitIlRapidement() {
+        return croissanceRapide;
+    }
 }
