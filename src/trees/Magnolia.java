@@ -3,8 +3,17 @@ package trees;
  * Classe représentant un Magnolia.
  */
 
-public class Magnolia extends Tree {
-    private String flowerColor;
+public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, ArbreSculptural{
+
+    private String flowerType;          // Type de fleurs 
+    private String flowerColor;         // Couleur des fleurs
+    private String flowerShape;         // Forme des fleurs
+    private String flowerFragrance;     // Parfum des fleurs
+    private int floweringPeriod;        // Période de floraison en mois
+    private String foliageColor;        // Couleur du feuillage
+    private String treeShape;           // Forme générale de l'arbre
+    private String sculpturalFeature;   // Particularité sculpturale
+
      /**
      * Constructeur de la classe MagnoliaTree.
      *
