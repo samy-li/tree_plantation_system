@@ -68,5 +68,9 @@ public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
     public String obtenirFormeArbre() {
         return treeShape;
     }
+    @Override
+    public String obtenirDensiteCanopée() {
+        return canopyDensity;
+    }
 }
 
