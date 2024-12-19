@@ -66,4 +66,8 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
     public int obtenirPeriodeFloraison() {
         return floweringPeriod;
     }
+    @Override
+    public String obtenirCouleurFeuillage() {
+        return foliageColor;
+    }
 }
