@@ -11,13 +11,21 @@ public class Cerisier extends Tree implements ArbreAFleurs, ArbreOrnamental {
     private String couleurFeuillage;
     private String formeArbre;
     
-    public Cerisier(int id, String postalCode, double height, int age, String condition, String bloomingSeason, boolean isFragrant, int petalCount){
-        super(id, "Ceriser", postalCode, height, age, bloomingSeason, condition);
+    public Cerisier(int id, String postalCode, double height, int age, String condition, String bloomingSeason, 
+                    boolean isFragrant, String typeFleur, String couleurFleur, String formeFleur, 
+                    String parfumFleur, int periodeFloraison, String couleurFeuillage, String formeArbre) {
+        super(id, "Cerisier", postalCode, height, age, bloomingSeason, condition);
         
         this.isFragrant = isFragrant;
-        
+        this.typeFleur = typeFleur;
+        this.couleurFleur = couleurFleur;
+        this.formeFleur = formeFleur;
+        this.parfumFleur = parfumFleur;
+        this.periodeFloraison = periodeFloraison;
+        this.couleurFeuillage = couleurFeuillage;
+        this.formeArbre = formeArbre;
     }
-    
+
     public void diffuseParfum(){
         if (isFragrant) {
             System.out.println("Le cerisier " + getId() + " diffuse un doux parfum.");
