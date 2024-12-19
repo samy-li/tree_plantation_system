@@ -56,5 +56,9 @@ public class Cerisier extends Tree implements ArbreAFleurs, ArbreOrnamental {
     public String obtenirCouleurFeuillage() {
         return couleurFeuillage;
     }
+    @Override
+    public String obtenirFormeArbre() {
+        return formeArbre;
+    }
 }
 
