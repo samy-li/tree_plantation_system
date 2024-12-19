@@ -60,6 +60,9 @@ this.rootSystemType = rootSystemType;
 public double obtenirTailleCanopée() {
     return getHeight() * 0.8; 
 }
-
+@Override
+public String obtenirDensiteFeuille() {
+    return leafDensity;
+}
 }
 
