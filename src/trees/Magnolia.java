@@ -5,15 +5,17 @@ package trees;
 
 public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, ArbreSculptural{
 
-    private String flowerType;          // Type de fleurs 
-    private String flowerColor;         // Couleur des fleurs
-    private String flowerShape;         // Forme des fleurs
-    private String flowerFragrance;     // Parfum des fleurs
-    private int floweringPeriod;        // Période de floraison en mois
-    private String foliageColor;        // Couleur du feuillage
-    private String treeShape;           // Forme générale de l'arbre
-    private String sculpturalFeature;   // Particularité sculpturale
-    private String barkTexture;  
+    private String flowerType;           // Type de fleurs (e.g., "Grande fleur")
+    private String flowerColor;          // Couleur des fleurs
+    private String flowerShape;          // Forme des fleurs
+    private String flowerFragrance;      // Parfum des fleurs
+    private int floweringPeriod;         // Période de floraison en mois
+    private String foliageColor;         // Couleur du feuillage
+    private String treeShape;            // Forme générale de l'arbre
+    private String barkTexture;          // Texture de l'écorce
+    private String growthMode;           // Mode de croissance de l'arbre
+    private boolean artisticPruning;     // Indique si l'arbre est adapté à la taille artistique
+
 
      /**
      * Constructeur de la classe MagnoliaTree.
@@ -28,7 +30,7 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
     public Magnolia(
         int id, String postalCode, double height, int age, String condition,
         String flowerType, String flowerColor, String flowerShape, String flowerFragrance, int floweringPeriod,
-        String foliageColor, String treeShape, String sculpturalFeature,String barkTexture
+        String foliageColor, String treeShape, String barkTexture, String growthMode, boolean artisticPruning
     ) {
         super(id, "Magnolia", postalCode, height, age, "Printemps", condition);
         this.flowerType = flowerType;
@@ -38,9 +40,11 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
         this.floweringPeriod = floweringPeriod;
         this.foliageColor = foliageColor;
         this.treeShape = treeShape;
-        this.sculpturalFeature = sculpturalFeature;
         this.barkTexture = barkTexture;
+        this.growthMode = growthMode;
+        this.artisticPruning = artisticPruning;
     }
+
 
      /**
      * Simule la floraison du magnolia.
@@ -80,4 +84,5 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
     public String obtenirTextureEcaille() {
         return barkTexture;
     }
+    
 }
