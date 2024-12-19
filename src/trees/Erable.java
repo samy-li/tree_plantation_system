@@ -71,4 +71,8 @@ this.periodeFloraison = periodeFloraison;
     public String obtenirDensiteFeuille() {
         return densiteFeuille;
     }
+    @Override
+    public boolean fournitOmbreDensifiee() {
+        return ombreDensifiee;
+    }
 }
