@@ -1,0 +1,65 @@
+package trees;
+
+/**
+ * Classe représentant un Manguier.
+ * Hérite de la classe abstraite Tree.
+ */
+public class Manguier extends Tree {
+    private static final int IDEAL_TEMPERATURE = 10;
+        private double fruitSize; // Taille moyenne des mangues en grammes
+         /**
+         * Constructeur de la classe MangoTree.
+         *
+         * @param id L'identifiant unique de l'arbre.
+         * @param postalCode Le code postal où le manguier est localisé.
+         * @param height La hauteur du manguier en mètres.
+         * @param age L'âge du manguier en années.
+         * @param condition L'état actuel du manguier 
+         * @param fruitSize La taille moyenne des mangues produites en grammes.
+         */
+        public Manguier(int id, String postalCode, double height, int age, String condition, double fruitSize){
+            super(id, "Manguier", postalCode, height, age, "Été", condition);
+            if (fruitSize < 0) {
+                throw new IllegalArgumentException("La taille des fruits doit être positive.");
+            }
+            this.fruitSize = fruitSize;
+        }
+    /**
+         * Définit une nouvelle taille moyenne pour les mangues.
+         *
+         * @param fruitSize La nouvelle taille moyenne des mangues en grammes.
+         */
+        public void setFruitSize(double fruitSize) {
+            if (fruitSize < 0) {
+                throw new IllegalArgumentException("La taille des fruits doit être positive.");
+            }
+            this.fruitSize = fruitSize;
+        }
+       /**
+         * Obtient la taille moyenne des mangues produites par le manguier.
+         *
+         * @return La taille moyenne des mangues en grammes.
+         */
+        public double getFruitSize(){
+            return fruitSize;
+        }
+        /**
+         * Simule la production de mangues par le manguier.
+         */
+        public void produceMangoes(){
+            System.out.println("Le manguier ID: " + getId() + " produit des mangues de " + fruitSize + " grammes.");
+        }
+         /**
+         * Teste l'adaptation climatique du manguier en fonction de la température actuelle.
+         *
+         * @param currentTemperature La température actuelle en °C.
+         */
+        public void testClimateAdaptation(double currentTemperature) {
+            if (currentTemperature >= IDEAL_TEMPERATURE - 5 && currentTemperature <= IDEAL_TEMPERATURE + 5) {
+            System.out.println("Le manguier ID: " + getId() + " s'adapte bien au climat actuel de " + currentTemperature + "°C.");
+        } else {
+            System.out.println("Le manguier ID: " + getId() + " a des difficultés à s'adapter au climat de " + currentTemperature + "°C.");
+        }
+    }
+    }
+
