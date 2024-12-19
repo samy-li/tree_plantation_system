@@ -65,5 +65,10 @@ this.treeShape = treeShape;
     public int obtenirPeriodeFloraison() {
         return floweringPeriod;
     }
+    @Override
+    public String obtenirCouleurFeuillage() {
+        return foliageColor;
+    }
+
 
 }
