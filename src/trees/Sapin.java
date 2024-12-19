@@ -80,5 +80,9 @@ public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
     public boolean croitIlRapidement() {
         return fastGrowth;
     }
+    @Override
+    public boolean fournitIlPriveeAnnéeEntiere() {
+        return allYearWindBlock;
+    }
 }
 
