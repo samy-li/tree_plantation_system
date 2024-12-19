@@ -111,6 +111,20 @@ this.floweringPeriod = floweringPeriod;
     public int obtenirPeriodeFloraison() {
         return floweringPeriod;
     }
+    public void afficherInformations() {
+        System.out.println("Manguier ID " + getId());
+        System.out.println("Hauteur: " + getHeight() + " m");
+        System.out.println("Âge: " + getAge() + " ans");
+        System.out.println("État: " + getCondition());
+        System.out.println("Couleur des feuilles: " + obtenirCouleurFeuillage());
+        System.out.println("Forme de l'arbre: " + obtenirFormeArbre());
+        System.out.println("Type de fleur: " + obtenirTypeFleur());
+        System.out.println("Couleur des fleurs: " + obtenirCouleurFleur());
+        System.out.println("Forme des fleurs: " + obtenirFormeFleur());
+        System.out.println("Parfum des fleurs: " + obtenirParfumFleur());
+        System.out.println("Période de floraison: " + obtenirPeriodeFloraison() + " mois");
+        System.out.println("Taille des fruits: " + fruitSize + " grammes");
+    }
 
     }
 
