@@ -10,20 +10,22 @@ public class Bouleau extends Tree implements ArbreOrnamental, ArbreOmbre{
     private boolean denseShade;            // Indique si l'arbre fournit une ombre dense
     private boolean urbanAdaptation;       // Adaptation aux zones urbaines
     private String rootSystemType;         // Type de système racinaire
-
+    private String treeShape;              // Forme générale de l'arbre
     public Bouleau(int id, String postalCode, double height, int age, String condition,
-                   String barkTexture, int coldResistance, String leafColor, double canopySize, 
-                   String leafDensity, boolean denseShade, boolean urbanAdaptation, String rootSystemType) {
-        super(id, "Bouleau", postalCode, height, age, "Hiver", condition);
-        this.barkTexture = barkTexture;
-        this.coldResistance = coldResistance;
-        this.leafColor = leafColor;
-        this.canopySize = canopySize;
-        this.leafDensity = leafDensity;
-        this.denseShade = denseShade;
-        this.urbanAdaptation = urbanAdaptation;
-        this.rootSystemType = rootSystemType;
-    }
+    String barkTexture, int coldResistance, String leafColor, double canopySize, 
+    String leafDensity, boolean denseShade, boolean urbanAdaptation, String rootSystemType, 
+    String treeShape) {
+super(id, "Bouleau", postalCode, height, age, "Hiver", condition);
+this.barkTexture = barkTexture;
+this.coldResistance = coldResistance;
+this.leafColor = leafColor;
+this.canopySize = canopySize;
+this.leafDensity = leafDensity;
+this.denseShade = denseShade;
+this.urbanAdaptation = urbanAdaptation;
+this.rootSystemType = rootSystemType;
+this.treeShape = treeShape;
+}
      /**
      * Simule la perte de l'écorce du bouleau.
      */
