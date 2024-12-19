@@ -63,4 +63,8 @@ this.periodeFloraison = periodeFloraison;
             System.out.println("L'érable " + getId() + " ne produit pas de sève.");
         }
     }
+    @Override
+    public double obtenirTailleCanopée() {
+        return tailleCanopée;
+    }
 }
