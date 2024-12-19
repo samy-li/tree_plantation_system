@@ -45,5 +45,10 @@ this.treeShape = treeShape;
     public void harvestOranges() {
         System.out.println("L'oranger " + getId() + " a produit " + annualYield + " kg d'oranges de qualité " + fruitQuality );
     }
+    @Override
+    public String obtenirTypeFleur() {
+        return flowerType;
+    }
+
     
 }
