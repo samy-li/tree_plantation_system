@@ -60,5 +60,15 @@ public class Cerisier extends Tree implements ArbreAFleurs, ArbreOrnamental {
     public String obtenirFormeArbre() {
         return formeArbre;
     }
+    public void afficherInformations() {
+        System.out.println("Arbre: " + super.afficherDetails());
+        System.out.println("Type de Fleur est  " + obtenirTypeFleur());
+        System.out.println("Couleur de Fleur est  " + obtenirCouleurFleur());
+        System.out.println("Forme de Fleur est  " + obtenirFormeFleur());
+        System.out.println("Parfum de Fleur est  " + obtenirParfumFleur());
+        System.out.println("Période de Floraison est  " + obtenirPeriodeFloraison() );
+        System.out.println("Couleur du Feuillage " + obtenirCouleurFeuillage());
+        System.out.println("Forme de l'Arbre " + obtenirFormeArbre());
+    }
 }
 
