@@ -60,6 +60,9 @@ public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
         return rootSystemType; 
     }
     
-
+    @Override
+    public String obtenirCouleurFeuillage() {
+        return leafColor;
+    }
 }
 
