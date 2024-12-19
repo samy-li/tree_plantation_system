@@ -76,5 +76,20 @@ public boolean estAdapteAuxZonesUrbaines() {
     public String obtenirTypeSystemeRacinaire() {
         return rootSystemType;
     }
+    public void afficherInformations() {
+        System.out.println("Orme ID " + getId());
+        System.out.println("Hauteur: " + getHeight() + " m");
+        System.out.println("Âge: " + getAge() + " ans");
+        System.out.println("État: " + getCondition());
+        System.out.println("Couverture d'ombre: " + shadeCoverage + " m²");
+        System.out.println("Taille des feuilles: " + leafSize + " cm");
+        System.out.println("Couleur des feuilles: " + obtenirCouleurFeuillage());
+        System.out.println("Forme de l'arbre: " + obtenirFormeArbre());
+        System.out.println("Densité de feuillage: " + obtenirDensiteFeuille());
+        System.out.println("Ombre dense: " + (fournitOmbreDensifiee() ? "Oui" : "Non"));
+        System.out.println("Adapté aux zones urbaines: " + (estAdapteAuxZonesUrbaines() ? "Oui" : "Non"));
+        System.out.println("Type de système racinaire: " + obtenirTypeSystemeRacinaire());
+        System.out.println("Taille de la canopée: " + obtenirTailleCanopée() + " m");
+    }
 }
 
