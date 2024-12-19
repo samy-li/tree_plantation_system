@@ -3,9 +3,15 @@ package trees;
  * Classe représentant un Sapin.
  */
 
-public class Fir extends Tree {
-    private boolean usedForHolidays;
-    private double needleLength;
+public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
+    private boolean usedForHolidays;  // Indique si le sapin est utilisé pour les décorations de Noël
+    private double needleLength;     // La longueur des aiguilles en cm
+    private String densiteCanopée;  // Densité de la canopée 
+    private boolean croitIlRapidement; // Croissance rapide du sapin
+    private boolean fournitIlPriveeAnnéeEntiere; // Fournit-il une privacy toute l'année ?
+    private String couleurFeuillage; // Couleur du feuillage
+    private String formeArbre;      // Forme de l'arbre 
+
      /**
      * Constructeur de la classe FirTree.
      *
@@ -17,7 +23,7 @@ public class Fir extends Tree {
      * @param usedForHolidays Indique si le sapin est utilisé pour les décorations de Noël.
      * @param needleLength La longueur des aiguilles en cm.
      */
-    public Fir(int id, String postalCode, double height, int age, String condition, boolean usedForHolidays, double needleLength){
+    public Sapin(int id, String postalCode, double height, int age, String condition, boolean usedForHolidays, double needleLength){
         super(id, "Sapin", postalCode, height, age, "Hiver", condition);
         this.usedForHolidays = usedForHolidays;
         this.needleLength = needleLength;
