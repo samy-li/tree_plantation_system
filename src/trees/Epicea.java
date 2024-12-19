@@ -4,12 +4,14 @@ public class Epicea extends Tree implements ArbreBriseVent, ArbreOrnamental {
     /**
  * Classe représentant un Épicéa.
  */
-    private int coneProduction;
-    private String densiteCanopée; // Densité de la canopée
-    private boolean croitIlRapidement; // Indique si l'épicéa croît rapidement
-    private boolean fournitIlPriveeAnnéeEntiere; // Indique si l'épicéa fournit une privacy toute l'année
-    private String couleurFeuillage; // Couleur du feuillage
-    private String formeArbre; // Forme générale de l'arbre
+private int coneProduction; // Nombre de cônes produits par l'épicéa
+private String typeSystemeRacinaire; // Le type du système racinaire
+
+private String densiteCanopée; // Densité de la canopée
+private boolean croitIlRapidement; // Indique si l'épicéa croît rapidement
+private boolean fournitIlPriveeAnnéeEntiere; // Indique si l'épicéa fournit une privacy toute l'année
+private String couleurFeuillage; // Couleur du feuillage
+private String formeArbre; // Forme générale de l'arbre
 
      /**
      * Constructeur de la classe SpruceTree.
@@ -23,9 +25,9 @@ public class Epicea extends Tree implements ArbreBriseVent, ArbreOrnamental {
      */
 
     
-    public Epicea(int id, String postalCode, double height, int age, String condition, int coneProduction,
+     public Epicea(int id, String postalCode, double height, int age, String condition, int coneProduction,
                   String densiteCanopée, boolean croitIlRapidement, boolean fournitIlPriveeAnnéeEntiere,
-                  String couleurFeuillage, String formeArbre) {
+                  String couleurFeuillage, String formeArbre, String typeSystemeRacinaire) {
         super(id, "Épicéa", postalCode, height, age, "Hiver", condition);
         this.coneProduction = coneProduction;
         this.densiteCanopée = densiteCanopée;
@@ -33,6 +35,7 @@ public class Epicea extends Tree implements ArbreBriseVent, ArbreOrnamental {
         this.fournitIlPriveeAnnéeEntiere = fournitIlPriveeAnnéeEntiere;
         this.couleurFeuillage = couleurFeuillage;
         this.formeArbre = formeArbre;
+        this.typeSystemeRacinaire = typeSystemeRacinaire; 
     }
       /**
      * Simule la production de cônes.
