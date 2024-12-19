@@ -3,7 +3,7 @@ package trees;
 public class Bouleau extends Tree implements ArbreOrnamental, ArbreOmbre{
     
     private String barkTexture;             // Texture de l'écorce
-    private int coldResistance;             // Résistance au froid (échelle de 1 à 10)
+    private int coldResistance;             // Résistance au froid 
     private String leafColor;              // Couleur des feuilles
     private double canopySize;             // Taille de la canopée en mètres
     private String leafDensity;            // Densité du feuillage
@@ -11,9 +11,18 @@ public class Bouleau extends Tree implements ArbreOrnamental, ArbreOmbre{
     private boolean urbanAdaptation;       // Adaptation aux zones urbaines
     private String rootSystemType;         // Type de système racinaire
 
-    public Bouleau (int id, String postalCode, double height, int age, String condition) {
+    public Bouleau(int id, String postalCode, double height, int age, String condition,
+                   String barkTexture, int coldResistance, String leafColor, double canopySize, 
+                   String leafDensity, boolean denseShade, boolean urbanAdaptation, String rootSystemType) {
         super(id, "Bouleau", postalCode, height, age, "Hiver", condition);
-        
+        this.barkTexture = barkTexture;
+        this.coldResistance = coldResistance;
+        this.leafColor = leafColor;
+        this.canopySize = canopySize;
+        this.leafDensity = leafDensity;
+        this.denseShade = denseShade;
+        this.urbanAdaptation = urbanAdaptation;
+        this.rootSystemType = rootSystemType;
     }
      /**
      * Simule la perte de l'écorce du bouleau.
