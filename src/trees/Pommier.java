@@ -55,4 +55,8 @@ public class Pommier extends Tree implements ArbreAFleurs, ArbreOrnamental, Arbr
     public void uniqueAction(){
         harvestFruits();
     }
+    @Override
+    public String obtenirTypeFleur() {
+        return typeFleur;
+    }
 }
