@@ -64,5 +64,9 @@ public double obtenirTailleCanopée() {
 public String obtenirDensiteFeuille() {
     return leafDensity;
 }
+@Override
+public boolean fournitOmbreDensifiee() {
+    return denseShade;
+}
 }
 
