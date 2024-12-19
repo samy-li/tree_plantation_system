@@ -60,4 +60,9 @@ shedBark();
         public double obtenirTailleCanopée() {
             return canopySize;
         }
+        @Override
+        public String obtenirDensiteFeuille() {
+            return leafDensity;
+        }
+    
 }
