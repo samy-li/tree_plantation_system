@@ -23,13 +23,29 @@ public class Manguier extends Tree implements ArbreAFleurs, ArbreOrnamental  {
          * @param condition L'état actuel du manguier 
          * @param fruitSize La taille moyenne des mangues produites en grammes.
          */
-        public Manguier(int id, String postalCode, double height, int age, String condition, double fruitSize){
-            super(id, "Manguier", postalCode, height, age, "Été", condition);
-            if (fruitSize < 0) {
-                throw new IllegalArgumentException("La taille des fruits doit être positive.");
-            }
-            this.fruitSize = fruitSize;
-        }
+        public Manguier(int id, String postalCode, double height, int age, String condition, double fruitSize,
+        String leafColor, String treeShape, String flowerType, String flowerColor,
+        String flowerShape, String flowerFragrance, int floweringPeriod) {
+super(id, "Manguier", postalCode, height, age, "Été", condition);
+
+if (fruitSize < 0) {
+throw new IllegalArgumentException("La taille des fruits doit être positive.");
+}
+if (floweringPeriod <= 0 || floweringPeriod > 12) {
+throw new IllegalArgumentException("La période de floraison doit être entre 1 et 12 mois.");
+}
+
+this.fruitSize = fruitSize;
+this.leafColor = leafColor;
+this.treeShape = treeShape;
+this.flowerType = flowerType;
+this.flowerColor = flowerColor;
+this.flowerShape = flowerShape;
+this.flowerFragrance = flowerFragrance;
+this.floweringPeriod = floweringPeriod;
+}
+
+
     /**
          * Définit une nouvelle taille moyenne pour les mangues.
          *
