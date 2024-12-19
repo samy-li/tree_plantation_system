@@ -111,4 +111,12 @@ this.periodeFloraison = periodeFloraison;
     public int obtenirPeriodeFloraison() {
         return periodeFloraison;
     }
+    
+    public void diffuserParfum() {
+        if (producesFlowers) {
+            System.out.println("L'érable diffuse un parfum ");
+        } else {
+            System.out.println("L'érable ne diffuse pas de parfum");
+        }
+    }
 }
