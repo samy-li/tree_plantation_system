@@ -85,4 +85,16 @@ public String obtenirTextureEcaille() {
     public boolean estAdaptePourLaTailleArtistique() {
         return adaptePourLaTailleArtistique;
     }
+    public void afficherInformations() {
+        System.out.println("Arbre: " + super.afficherDetails());
+        System.out.println("Taille de la Canopée rst  " + obtenirTailleCanopée() + " m");
+        System.out.println("Densité des Feuilles est" + obtenirDensiteFeuille());
+        System.out.println("Ombre Densifiée est  " + (fournitOmbreDensifiee() ? "Oui" : "Non"));
+        System.out.println("est il adaptee aux Zones Urbaines: " + (estAdapteAuxZonesUrbaines() ? "Oui" : "Non"));
+        System.out.println("Type de Système Racinaire est " + obtenirTypeSystemeRacinaire());
+        System.out.println("Forme de l'Arbre est " + obtenirFormeArbre());
+        System.out.println("Texture de l'Écorce est " + obtenirTextureEcaille());
+        System.out.println("Mode de Croissance est  " + obtenirModeCroissance());
+        System.out.println("wat il adaptee la Taille Artistique " + (estAdaptePourLaTailleArtistique() ? "Oui" : "Non"));
+    }
 }
