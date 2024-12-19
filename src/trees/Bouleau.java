@@ -52,5 +52,9 @@ shedBark();
  public String obtenirCouleurFeuillage() {
     return leafColor;
         }
+     @Override
+        public String obtenirFormeArbre() {
+            return treeShape;
+        }
     
 }
