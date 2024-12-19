@@ -98,5 +98,10 @@ this.floweringPeriod = floweringPeriod;
     public String obtenirCouleurFleur() {
         return flowerColor;
     }
+    @Override
+    public String obtenirFormeFleur() {
+        return flowerShape;
+    }
+
     }
 
