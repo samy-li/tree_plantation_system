@@ -55,4 +55,15 @@ this.isSuitableForArtisticPruning = isSuitableForArtisticPruning;
     public boolean estAdaptePourLaTailleArtistique() {
         return isSuitableForArtisticPruning;
     }
+    public void afficherInformations() {
+        System.out.println("Érable Japonais ID " + getId());
+        System.out.println("Hauteur : " + getHeight() + " mètres");
+        System.out.println("Âge : " + getAge() + " ans");
+        System.out.println("État : " + getCondition());
+        displayLeafColor();
+        System.out.println("Forme de l'arbre : " + obtenirFormeArbre());
+        System.out.println("Texture de l'écorce : " + obtenirTextureEcaille());
+        System.out.println("Mode de croissance : " + obtenirModeCroissance());
+        System.out.println("Adapté à la taille artistique : " + (estAdaptePourLaTailleArtistique() ? "Oui" : "Non"));
+    }
 }
