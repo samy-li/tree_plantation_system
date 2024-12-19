@@ -49,6 +49,9 @@ this.treeShape = treeShape;
     public String obtenirTypeFleur() {
         return flowerType;
     }
-
+    @Override
+    public String obtenirCouleurFleur() {
+        return flowerColor;
+    }
     
 }
