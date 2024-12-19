@@ -79,5 +79,9 @@ public class Pommier extends Tree implements ArbreAFleurs, ArbreOrnamental, Arbr
     public String obtenirCouleurFeuillage() {
         return couleurFeuillage;
     }
+    @Override
+    public String obtenirFormeArbre() {
+        return formeArbre;
+    }
 
 }
