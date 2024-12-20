@@ -22,7 +22,7 @@ public class ErableJaponais extends Tree implements ArbreOrnamental, ArbreSculpt
 
     public ErableJaponais(int id, String postalCode, double height, int age, String condition, String leafColor, 
     String treeShape, String barkTexture, String growthMode, boolean isSuitableForArtisticPruning) {
-super(id, "Érable Japonais", postalCode, height, age, "Automne", condition);
+super(id, postalCode, height, age, condition);
 this.leafColor = leafColor;
 this.treeShape = treeShape;
 this.barkTexture = barkTexture;
