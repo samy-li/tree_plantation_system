@@ -5,15 +5,19 @@ import organization.Organization;
 import trees.Task;
 import users.User;
 
-public class VolunteerTaskManager implements BaseTasks{
+import java.util.Scanner;
+
+public class VolunteerTaskManager implements BaseTasks {
+    private Scanner scanner;
+
 
     @Override
     public void afficherInformationsArbre() {
         System.out.println("Saisissez l'ID de l'organisation");
         int id = scanner.nextInt();
-        Organization org = DataManager.getOrganizationById(id,organizations);
-        if(org != null){
-            for(Task task:org.getTasks()){
+        Organization org = DataManager.getOrganizationById(id, organizations);
+        if (org != null) {
+            for (Task task : org.getTasks()) {
                 System.out.println("ID de la tâche : " + task.getTaskId());
                 System.out.println("Type de la tâche : " + task.getTaskType());
                 System.out.println("Nom de la tâche : " + task.getTaskName());
@@ -21,19 +25,21 @@ public class VolunteerTaskManager implements BaseTasks{
                 System.out.println("Date d'attribution : " + task.getAttrDate());
 
             }
+        }}
+            @Override
+            public void afficherTachesArbre () {
 
-    @Override
-    public void afficherTachesArbre() {
+            }
 
-    }
+            @Override
+            public void signalerEtatArbre () {
 
-    @Override
-    public void signalerEtatArbre() {
+            }
 
-    }
+            @Override
+            public void performTaskOnTree (User currentUser){
 
-    @Override
-    public void performTaskOnTree(User currentUser) {
-
+            }
+        }
     }
 }
