@@ -35,7 +35,7 @@ public class Pin extends Tree implements ArbreBriseVent, ArbreOrnamental  {
         boolean croissanceRapide,
         boolean priveeAnnéeEntiere
     ) {
-        super(id, "Pin", postalCode, height, age, "Hiver", condition);
+        super(id,postalCode, height, age, condition);
         this.coneCount = coneCount;
         this.couleurFeuillage = couleurFeuillage;
         this.formeArbre = formeArbre;
