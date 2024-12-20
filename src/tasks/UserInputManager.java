@@ -70,4 +70,22 @@ public class UserInputManager {
         return id;
     }
 
+    public int readTaskInput() {
+        boolean validInput = false;
+        int id = -1;
+        try {
+            System.out.println("Saisissez l'ID de la tâche: ");
+            id = this.scanner.nextInt();
+
+            if (id < 0) {
+                System.out.println("L'ID doit être un nombre positif.");
+            } else {
+                validInput = true;
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Veuillez entrer un ID valide (un nombre entier).");
+            this.scanner.nextLine();
+        }
+        return id;
+    }
 }
