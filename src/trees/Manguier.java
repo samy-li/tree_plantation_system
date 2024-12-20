@@ -27,7 +27,7 @@ public class Manguier extends Tree implements ArbreAFleurs, ArbreOrnamental  {
         public Manguier(int id, String postalCode, double height, int age, String condition, double fruitSize,
         String leafColor, String treeShape, String flowerType, String flowerColor,
         String flowerShape, String flowerFragrance, int floweringPeriod) {
-super(id, "Manguier", postalCode, height, age, "Été", condition);
+super(id,  postalCode, height, age, condition);
 
 if (fruitSize < 0) {
 throw new IllegalArgumentException("La taille des fruits doit être positive.");
