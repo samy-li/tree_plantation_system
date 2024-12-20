@@ -32,7 +32,7 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
         String flowerType, String flowerColor, String flowerShape, String flowerFragrance, int floweringPeriod,
         String foliageColor, String treeShape, String barkTexture, String growthMode, boolean artisticPruning
     ) {
-        super(id, "Magnolia", postalCode, height, age, "Printemps", condition);
+        super(id, postalCode, height, age, condition);
         this.flowerType = flowerType;
         this.flowerColor = flowerColor;
         this.flowerShape = flowerShape;
