@@ -8,6 +8,7 @@ import trees.Tree;
 import users.User;
 
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.Scanner;
 
 public class UserTaskManager implements UserRole {
@@ -129,6 +130,62 @@ public class UserTaskManager implements UserRole {
 
             @Override
             public void performTaskOnTree (User currentUser){
+                int id = userInputManager.readTreeInput();
+                Tree tree = DataManager.getTreeById(id, dataset.getTrees());
+                if (tree != null) {
+                    if (!tree.getTasks().isEmpty()) {
+                        System.out.println("Voici la liste des tâches disponibles à effectuer: ");
+                        if (Objects.equals(currentUser.getRole(), "volunteer")) {
+                            int taskCount = 0;
+                            for (Task task : tree.getTasks()) {
+
+                                if (task.getTaskType().equalsIgnoreCase("basic") && task.getTaskState().equalsIgnoreCase("todo")) {
+                                    taskCount++;
+                                    System.out.println("ID: " + task.getTaskId() + " Nom de la tâche: " + task.getTaskName());
+                                    int taskId = userInputManager.readTaskInput();
+                                    Task taskToDo = DataManager.getTaskById(taskId,dataset.getTasks());
+                                    if(taskToDo!=null){
+                                        taskToDo.setTaskState("done");
+
+                                    }else {
+                                        System.out.println("Erreur lors de la récupération de la tâche");
+                                    }
+                                }
+
+
+                            }
+                            if (taskCount == 0) {
+                                System.out.println("Aucune tâche disponible pour ce membre");
+                            }
+                        } else {
+                            int taskCount = 0;
+                            for (Task task : tree.getTasks()) {
+
+                                if (!task.getTaskType().equalsIgnoreCase("basic") && task.getTaskState().equalsIgnoreCase("todo")) {
+                                    taskCount++;
+                                    System.out.println("ID: " + task.getTaskId() + " Nom de la tâche: " + task.getTaskName());
+                                    int taskId = userInputManager.readTaskInput();
+                                    Task taskToDo = DataManager.getTaskById(taskId,this.tasks);
+                                    if(taskToDo!=null){
+                                        taskToDo.setTaskState("done");
+
+                                    }else {
+                                        System.out.println("Erreur lors de la récupération de la tâche");
+                                    }
+                                }
+                            }
+                            if (taskCount == 0) {
+                                System.out.println("Aucune tâche disponible pour ce membre");
+                            }
+                        }
+
+                    } else {
+                        System.out.println("Aucne tâche ne peut être effectuée pour cette arbre");
+                    }
+
+                } else {
+                    System.out.println("Cette arbre n'existe pas");
+                }
 
             }
         }
