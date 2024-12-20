@@ -490,59 +490,6 @@ public class PlantingSystem {
         }
     }
 
-    public void signalerEtatArbre() {
-
-        System.out.println("Saisissez l'ID de l'arbre :");
-        int id = scanner.nextInt();
-        scanner.nextLine();  
-
-
-        Tree tree = DataManager.getTreeById(id, trees);
-        if (tree != null) {
-            System.out.println("Saisissez l'état de l'arbre parmi les choix suivants :");
-            System.out.println("1. excellent");
-            System.out.println("2. bon");
-            System.out.println("3. mauvais");
-            System.out.println("4. malade");
-            System.out.println("5. à retirer");
-            System.out.println("6. mort");
-
-            int choix = scanner.nextInt();
-
-            TreeState etat = null;
-
-            switch (choix) {
-                case 1:
-                    etat = TreeState.EXCELLENT;
-                    break;
-                case 2:
-                    etat = TreeState.BON;
-                    break;
-                case 3:
-                    etat = TreeState.MAUVAIS;
-                    break;
-                case 4:
-                    etat = TreeState.MALADE;
-                    break;
-                case 5:
-                    etat = TreeState.A_REtirer;
-                    break;
-                case 6:
-                    etat = TreeState.MORT;
-                    break;
-                default:
-                    System.out.println("Choix invalide.");
-                    return;
-            }
-            tree.setCondition(etat.getState());
-
-            // Afficher l'état choisi
-            System.out.println("L'arbre "+ tree.getType() + " avec l'ID " + tree.getId() + " est maintenat dans l'état suivant : " + tree.getCondition());
-        } else {
-            System.out.println("Cet arbre n'existe pas");
-
-        }
-    }
 
 
     private void afficherTachesArbre() {
