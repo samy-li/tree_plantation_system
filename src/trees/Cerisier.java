@@ -14,7 +14,7 @@ public class Cerisier extends Tree implements ArbreAFleurs, ArbreOrnamental {
     public Cerisier(int id, String postalCode, double height, int age, String condition, String bloomingSeason, 
                     boolean isFragrant, String typeFleur, String couleurFleur, String formeFleur, 
                     String parfumFleur, int periodeFloraison, String couleurFeuillage, String formeArbre) {
-        super(id, "Cerisier", postalCode, height, age, bloomingSeason, condition);
+        super(id,  postalCode, height, age,  condition);
         
         this.isFragrant = isFragrant;
         this.typeFleur = typeFleur;
