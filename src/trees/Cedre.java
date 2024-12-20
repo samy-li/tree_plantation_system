@@ -32,7 +32,7 @@ public class Cedre extends Tree implements ArbreBriseVent, ArbreOrnamental  {
         boolean croissanceRapide,
         boolean priveeAnnéeEntiere
     ) {
-        super(id, "Cèdre", postalCode, height, age, "Automne", condition);
+        super(id,  postalCode, height, age,  condition);
         this.woodAroma = woodAroma;
         this.couleurFeuillage = couleurFeuillage;
         this.formeArbre = formeArbre;
