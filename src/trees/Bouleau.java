@@ -15,7 +15,7 @@ public class Bouleau extends Tree implements ArbreOrnamental, ArbreOmbre{
     String barkTexture, int coldResistance, String leafColor, double canopySize, 
     String leafDensity, boolean denseShade, boolean urbanAdaptation, String rootSystemType, 
     String treeShape) {
-super(id, "Bouleau", postalCode, height, age, "Hiver", condition);
+super(id,  postalCode, height, age, condition);
 this.barkTexture = barkTexture;
 this.coldResistance = coldResistance;
 this.leafColor = leafColor;
