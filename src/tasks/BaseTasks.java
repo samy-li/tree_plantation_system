@@ -1,4 +1,6 @@
-package users;
+package tasks;
+
+import users.User;
 
 public interface BaseTasks {
     public void afficherInformationsArbre();
