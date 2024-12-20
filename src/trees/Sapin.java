@@ -28,7 +28,7 @@ public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
     public Sapin(int id, String postalCode, double height, int age, String condition, boolean usedForHolidays,
              double needleLength, String leafColor, String treeShape, String canopyDensity, boolean fastGrowth,
              boolean allYearWindBlock, String rootSystemType) {
-    super(id, "Sapin", postalCode, height, age, "Hiver", condition);
+    super(id,postalCode, height, age, condition);
     this.usedForHolidays = usedForHolidays;
     this.needleLength = needleLength;
     this.leafColor = leafColor;
