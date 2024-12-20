@@ -8,7 +8,12 @@ import users.User;
 import java.util.Scanner;
 
 public class VolunteerTaskManager implements BaseTasks {
+    private UserInputManager userInputManager;
 
+    public VolunteerTaskManager(UserInputManager userInputManager) {
+        this.userInputManager = userInputManager;
+
+    }
 
     @Override
     public void afficherInformationsArbre() {
