@@ -30,7 +30,7 @@ public class Pommier extends Tree implements ArbreAFleurs, ArbreOrnamental, Arbr
                    String couleurFleur, String typeFleur, String formeFleur, String parfumFleur, int periodeFloraison,
                    String couleurFeuillage, String formeArbre, double tailleCanopée, String densiteFeuille,
                    boolean ombreDensifiee, boolean adapteAuxZonesUrbaines, String typeSystemeRacinaire) {
-        super(id, "Pommier", postalCode, height, age, "Printemps", condition);
+        super(id,  postalCode, height, age,  condition);
         this.fruitCount = fruitCount;
         this.couleurFleur = couleurFleur;
         this.typeFleur = typeFleur;
@@ -118,8 +118,8 @@ public class Pommier extends Tree implements ArbreAFleurs, ArbreOrnamental, Arbr
         System.out.println("Taille de la canopée: " + obtenirTailleCanopée() + " m");
         System.out.println("Forme de l'arbre: " + obtenirFormeArbre());
         System.out.println("Ombre dense: " + (fournitOmbreDensifiee() ? "Oui" : "Non"));
-        System.out.println("Adapté aux zones urbaines: " + (estAdapteAuxZonesUrbaines() ? "Oui" : "Non"));
-        System.out.println("Type de système racinaire: " + obtenirTypeSystemeRacinaire());
+        System.out.println("Adapté aux zones urbaines" + (estAdapteAuxZonesUrbaines() ? "Oui" : "Non"));
+        System.out.println("Type de système racinaire  " + obtenirTypeSystemeRacinaire());
     }
 }
 
