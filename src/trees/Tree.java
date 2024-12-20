@@ -8,7 +8,6 @@ public class Tree {
 
 
     private int id;
-    private String type;
     private String postalCode;
     private  double height;
     private  int age;
@@ -17,9 +16,8 @@ public class Tree {
     private ArrayList<Task> tasks;
 
 
-    public Tree(int id, String type, String postalCode, double height, int age, String season, String condition){
+    public Tree(int id, String postalCode, double height, int age, String season, String condition){
         this.id = id;
-        this.type = type;
         this.postalCode = postalCode;
         this.height = height;
         this.age = age;
@@ -53,6 +51,9 @@ public class Tree {
         }
         public void setCondition(String condition) {
         this.condition = condition;
+        }
+        public void setType(String type) {
+            this.type = type;
         }
       /* Affiche les informations générales de l'arbre.
      */  
