@@ -1,6 +1,7 @@
 package tasks;
 
 import db.DataManager;
+import db.DataSet;
 import organization.Organization;
 import trees.Task;
 import trees.Tree;
@@ -8,9 +9,11 @@ import users.User;
 
 public class UserTaskManager implements UserRole {
     private UserInputManager userInputManager;
+    private DataSet dataset;
 
-    public UserTaskManager(UserInputManager userInputManager) {
+    public UserTaskManager(UserInputManager userInputManager, DataSet dataSet) {
         this.userInputManager = userInputManager;
+        this.dataset = dataSet;
 
     }
 
