@@ -37,7 +37,7 @@ public class Erable extends Tree   implements ArbreOmbre, ArbreOrnamental, Arbre
     boolean adapteAuxZonesUrbaines, String typeSystemeRacinaire, String couleurFeuillage,
     String formeArbre, String typeFleur, String couleurFleur, String formeFleur, 
     String parfumFleur, int periodeFloraison) {
-super(id, "Erable", postalCode, height, age, bloomingSeason, condition);
+super(id,postalCode, height, age,  condition);
 
 this.producesFlowers = producesFlowers;
 this.tailleCanopée = tailleCanopée;
