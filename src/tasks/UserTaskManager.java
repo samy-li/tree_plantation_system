@@ -8,6 +8,7 @@ import trees.Tree;
 import users.User;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class UserTaskManager implements UserRole {
     private UserInputManager userInputManager;
@@ -74,6 +75,54 @@ public class UserTaskManager implements UserRole {
 
             @Override
             public void signalerEtatArbre () {
+                int id = userInputManager.readTreeInput();
+
+                Tree tree = DataManager.getTreeById(id, dataset.getTrees());
+                if (tree != null) {
+                    System.out.println("Saisissez l'état de l'arbre parmi les choix suivants :");
+                    System.out.println("1. excellent");
+                    System.out.println("2. bon");
+                    System.out.println("3. mauvais");
+                    System.out.println("4. malade");
+                    System.out.println("5. à retirer");
+                    System.out.println("6. mort");
+                    Scanner scanner = new Scanner(System.in);
+
+                    int choix = scanner.nextInt();
+
+                    TreeState etat = null;
+
+                    switch (choix) {
+                        case 1:
+                            etat = TreeState.EXCELLENT;
+                            break;
+                        case 2:
+                            etat = TreeState.BON;
+                            break;
+                        case 3:
+                            etat = TreeState.MAUVAIS;
+                            break;
+                        case 4:
+                            etat = TreeState.MALADE;
+                            break;
+                        case 5:
+                            etat = TreeState.A_REtirer;
+                            break;
+                        case 6:
+                            etat = TreeState.MORT;
+                            break;
+                        default:
+                            System.out.println("Choix invalide.");
+                            return;
+                    }
+                    tree.setCondition(etat.getState());
+
+                    // Afficher l'état choisi
+                    System.out.println("L'arbre "+ tree.getType() + " avec l'ID " + tree.getId() + " est maintenat dans l'état suivant : " + tree.getCondition());
+                } else {
+                    System.out.println("Cet arbre n'existe pas");
+
+                }
 
 
             }
