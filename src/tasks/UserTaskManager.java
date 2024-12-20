@@ -165,7 +165,7 @@ public class UserTaskManager implements UserRole {
                                     taskCount++;
                                     System.out.println("ID: " + task.getTaskId() + " Nom de la tâche: " + task.getTaskName());
                                     int taskId = userInputManager.readTaskInput();
-                                    Task taskToDo = DataManager.getTaskById(taskId,this.tasks);
+                                    Task taskToDo = DataManager.getTaskById(taskId,dataset.getTasks());
                                     if(taskToDo!=null){
                                         taskToDo.setTaskState("done");
 
