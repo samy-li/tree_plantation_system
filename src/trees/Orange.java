@@ -27,7 +27,7 @@ public class Orange extends Tree  implements ArbreAFleurs, ArbreOrnamental{
     public Orange(int id, String postalCode, double height, int age, String condition, int annualYield, String fruitQuality,
     String flowerType, String flowerColor, String flowerShape, String flowerFragrance,
     int floweringPeriod, String foliageColor, String treeShape) {
-super(id, "Oranger", postalCode, height, age, "Printemps", condition);
+super(id,  postalCode, height, age,  condition);
 this.annualYield = annualYield;
 this.fruitQuality = fruitQuality;
 this.flowerType = flowerType;
