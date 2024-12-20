@@ -12,6 +12,23 @@ import java.util.ArrayList;
 public class UserTaskManager implements UserRole {
     private UserInputManager userInputManager;
     private DataSet dataset;
+    public enum TreeState {
+        EXCELLENT("excellent"),
+        BON("bon"),
+        MAUVAIS("mauvais"),
+        MALADE("malade"),
+        A_REtirer("à retirer"),
+        MORT("mort");
+
+        public final String state;
+        TreeState(String state) {
+            this.state = state;
+        }
+
+        public String getState() {
+            return state;
+        }
+    }
 
     public UserTaskManager(UserInputManager userInputManager, DataSet dataSet) {
         this.userInputManager = userInputManager;
@@ -57,6 +74,7 @@ public class UserTaskManager implements UserRole {
 
             @Override
             public void signalerEtatArbre () {
+
 
             }
 
