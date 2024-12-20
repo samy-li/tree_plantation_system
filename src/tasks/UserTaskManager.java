@@ -23,6 +23,8 @@ public class UserTaskManager implements UserRole {
         Tree tree = DataManager.getTreeById(id, dataset.getTrees());
         if(tree != null){
            tree.afficherDetails();
+        }else {
+            System.out.println("Aucun arbre avec cet ID dans la base de données");
         }
 
 
