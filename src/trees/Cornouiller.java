@@ -12,12 +12,12 @@ package trees;
      * @param condition L'état du cornouiller 
      * @param barkColor La couleur de l'écorce.
      */
-public class Dogwood extends Tree {
+public class Cornouiller extends Tree {
     
     private String flowerColor; // Couleur des fleurs
     private String barkColor;
-    public Dogwood (int id, String postalCode, double height, int age, String condition, String barkColor){
-        super(id, "Cornouiller", postalCode, height, age, "Printemps", condition);
+    public Cornouiller (int id, String postalCode, double height, int age, String condition, String barkColor){
+        super(id, postalCode, height, age,  condition);
         this.barkColor = barkColor; }
         /**
      * Décrit la couleur de l'écorce.
