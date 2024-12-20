@@ -8,13 +8,12 @@ import users.User;
 import java.util.Scanner;
 
 public class VolunteerTaskManager implements BaseTasks {
-    private Scanner scanner;
 
 
     @Override
     public void afficherInformationsArbre() {
-        System.out.println("Saisissez l'ID de l'organisation");
-        int id = scanner.nextInt();
+        int id = userInputManager.readOrganizationInput();
+
         Organization org = DataManager.getOrganizationById(id, organizations);
         if (org != null) {
             for (Task task : org.getTasks()) {
