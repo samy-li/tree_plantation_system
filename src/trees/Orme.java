@@ -26,7 +26,7 @@ public class Orme extends Tree  implements ArbreOmbre, ArbreOrnamental{
      */
     public Orme(int id, String postalCode, double height, int age, String condition, int shadeCoverage, double leafSize,
     String leafColor, String treeShape, String leafDensity, boolean denseShade, boolean urbanAdaptation, String rootSystemType) {
-super(id, "Orme", postalCode, height, age, "Printemps", condition);
+super(id, postalCode, height, age,  condition);
 this.shadeCoverage = shadeCoverage;
 this.leafSize = leafSize;
 this.leafColor = leafColor;
