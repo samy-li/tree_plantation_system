@@ -1,14 +1,14 @@
 package plantingSystem;
 
-import tasks.VolunteerTaskManager;
+import tasks.UserTaskManager;
 import users.User;
 import java.util.Scanner;
 
 public class VolunteerPlantingSystem {
-    private VolunteerTaskManager taskManager;
+    private UserTaskManager taskManager;
     private Scanner scanner;
     private User user;
-    public VolunteerPlantingSystem(VolunteerTaskManager taskManager, User user) {
+    public VolunteerPlantingSystem(UserTaskManager taskManager, User user) {
         this.taskManager = taskManager;
         this.scanner = new Scanner(System.in);
         this.user = user;

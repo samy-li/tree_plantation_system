@@ -1,16 +1,13 @@
 package tasks;
 
-import db.DataManager;
 import organization.Organization;
 import trees.Task;
 import users.User;
 
-import java.util.Scanner;
-
-public class VolunteerTaskManager implements BaseTasks {
+public class UserTaskManager implements BaseTasks {
     private UserInputManager userInputManager;
 
-    public VolunteerTaskManager(UserInputManager userInputManager) {
+    public UserTaskManager(UserInputManager userInputManager) {
         this.userInputManager = userInputManager;
 
     }
