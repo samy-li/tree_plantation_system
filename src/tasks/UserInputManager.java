@@ -50,5 +50,24 @@ public class UserInputManager {
         return id;
 
     }
+    public int readTeamInput(){
+        boolean validInput = false;
+        int id = -1;
+        try {
+            System.out.println("Saisissez l'ID de l'équipe: ");
+            id = this.scanner.nextInt();
+
+            // Vérification si l'ID est positif
+            if (id < 0) {
+                System.out.println("L'ID doit être un nombre positif.");
+            } else {
+                validInput = true;
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Veuillez entrer un ID valide (un nombre entier).");
+            this.scanner.nextLine();
+        }
+        return id;
+    }
 
 }
