@@ -18,8 +18,7 @@ public class VolunteerTaskManager implements BaseTasks {
     @Override
     public void afficherInformationsArbre() {
         int id = userInputManager.readOrganizationInput();
-
-        Organization org = DataManager.getOrganizationById(id, organizations);
+        Organization org = null;
         if (org != null) {
             for (Task task : org.getTasks()) {
                 System.out.println("ID de la tâche : " + task.getTaskId());
@@ -29,7 +28,8 @@ public class VolunteerTaskManager implements BaseTasks {
                 System.out.println("Date d'attribution : " + task.getAttrDate());
 
             }
-        }}
+        }
+    }
             @Override
             public void afficherTachesArbre () {
 
@@ -45,5 +45,4 @@ public class VolunteerTaskManager implements BaseTasks {
 
             }
         }
-    }
-}
+
