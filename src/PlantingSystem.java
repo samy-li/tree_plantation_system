@@ -1,4 +1,5 @@
 import organization.Organization;
+import plantingSystem.VolunteerPlantingSystem;
 import tasks.UserInputManager;
 import tasks.VolunteerTaskManager;
 import trees.Tree;
@@ -19,6 +20,7 @@ public class PlantingSystem {
     ArrayList<Task> tasks;
     ArrayList<Tree> trees;
     ArrayList<Team> teams;
+    VolunteerPlantingSystem volunteerPlantingSystem;
     public enum TreeState {
         EXCELLENT("excellent"),
         BON("bon"),
@@ -45,6 +47,9 @@ public class PlantingSystem {
         this.trees = trees;
         this.teams = teams;
         this.volunteerTaskManager = new VolunteerTaskManager(new UserInputManager(this.scanner));
+        User currentUser = null;
+        this.volunteerPlantingSystem = new VolunteerPlantingSystem(new VolunteerTaskManager(new UserInputManager(this.scanner)), currentUser);
+
     }
     public void startSystem(User currentUser) {
         boolean exit = false;
@@ -172,30 +177,7 @@ public class PlantingSystem {
                         System.out.println("Option invalide. Veuillez réessayer.");
                 }
             } else if (Objects.equals(currentUser.getRole(), "employee") || Objects.equals(currentUser.getRole(), "volunteer")) {
-                System.out.println("\n--- Système de Plantation d'Arbres ---");
-                System.out.println("1. Rechercher un arbre par ID");
-                System.out.println("2. Lister les tâches associèes à un arbre");
-                System.out.println("3. Signlaer l'état d'un arbre");
-                System.out.println("4. Effectuer une tâche sur un arbre");
-                option = scanner.nextInt();
-                scanner.nextLine();
-                switch (option) {
-                    case 1:
-                        afficherInformationsArbre();
-                        break;
-                    case 2:
-                        afficherTachesArbre();;
-                        break;
-                    case 3:
-                        signalerEtatArbre();
-                        break;
-                    case 4:
-                        performTaskOnTree(currentUser);
-                        break;
-                    default:
-                        System.out.println("Option invalide. Veuillez réessayer.");
-                }
-
+              this.volunteerPlantingSystem.startSystem();
 
             }
 
