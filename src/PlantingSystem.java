@@ -1,3 +1,4 @@
+import db.DataSet;
 import organization.Organization;
 import plantingSystem.VolunteerPlantingSystem;
 import tasks.UserInputManager;
@@ -21,6 +22,7 @@ public class PlantingSystem {
     ArrayList<Tree> trees;
     ArrayList<Team> teams;
     VolunteerPlantingSystem volunteerPlantingSystem;
+    DataSet dataset;
     public enum TreeState {
         EXCELLENT("excellent"),
         BON("bon"),
@@ -46,9 +48,8 @@ public class PlantingSystem {
         this.tasks = tasks;
         this.trees = trees;
         this.teams = teams;
-        this.userTaskManager = new UserTaskManager(new UserInputManager(this.scanner));
         User currentUser = null;
-        this.volunteerPlantingSystem = new VolunteerPlantingSystem(new UserTaskManager(new UserInputManager(this.scanner)), currentUser);
+        this.volunteerPlantingSystem = new VolunteerPlantingSystem(new UserTaskManager(new UserInputManager(this.scanner), dataset), currentUser);
 
     }
     public void startSystem(User currentUser) {
@@ -425,7 +426,7 @@ public class PlantingSystem {
             System.out.println("Ce membre n'existe pas.");
         }
     }
-    
+
 
     private void afficherInformationsArbre() {
         System.out.println("Saisissez l'ID de l'arbre");
