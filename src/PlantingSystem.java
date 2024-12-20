@@ -1,4 +1,6 @@
 import organization.Organization;
+import tasks.UserInputManager;
+import tasks.VolunteerTaskManager;
 import trees.Tree;
 import trees.Task;
 import users.Member;
@@ -12,6 +14,7 @@ import users.User;
 public class PlantingSystem {
     private ArrayList<Organization> organizations;
     private Scanner scanner;
+    private VolunteerTaskManager volunteerTaskManager;
     ArrayList<Member> members;
     ArrayList<Task> tasks;
     ArrayList<Tree> trees;
@@ -41,6 +44,7 @@ public class PlantingSystem {
         this.tasks = tasks;
         this.trees = trees;
         this.teams = teams;
+        this.volunteerTaskManager = new VolunteerTaskManager(new UserInputManager(this.scanner));
     }
     public void startSystem(User currentUser) {
         boolean exit = false;
