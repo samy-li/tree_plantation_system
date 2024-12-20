@@ -2,7 +2,7 @@ package tasks;
 
 import users.User;
 
-public interface BaseTasks {
+public interface UserRole {
     public void afficherInformationsArbre();
     public void afficherTachesArbre();
     public void signalerEtatArbre();
