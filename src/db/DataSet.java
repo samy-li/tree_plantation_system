@@ -24,11 +24,23 @@ public class DataSet {
 
 
     public ArrayList<Tree> getTrees(){
-        return null;
+        return this.trees;
     }
 
     public ArrayList<Task> getTasks() {
-        return null;
+        return this.tasks;
+    }
+
+    public ArrayList<Organization> getOrganizations() {
+        return this.organizations;
+    }
+
+    public ArrayList<Team> getTeams() {
+        return this.teams;
+    }
+
+    public ArrayList<User> getUsers() {
+        return this.users;
     }
 
     public void setTasks(ArrayList<Task> tasks) {
