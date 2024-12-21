@@ -167,5 +167,7 @@ public class DataManager {
         return membersWithTasks;
     }
 
-
+public TreeDataManager getTreeDataManager() {
+        return treeDataManager;
+}
 }
