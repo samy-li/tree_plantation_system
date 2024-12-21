@@ -11,11 +11,13 @@ import users.Volunteer;
 import java.util.ArrayList;
 
 public class DataManager {
+    private TreeDataManager treeDataManager;
     private DataSet dataset;
     private TeamDataManager teamDataManager;
-    public DataManager(DataSet dataSet, TeamDataManager teamDataManager) {
+    public DataManager(DataSet dataSet, TeamDataManager teamDataManager, TreeDataManager treeDataManager) {
         this.dataset = dataSet;
         this.teamDataManager = teamDataManager;
+        this.treeDataManager = treeDataManager;
     }
     public static Member getMemberById(int id, ArrayList<Member> members) {
         for (Member member : members) {
