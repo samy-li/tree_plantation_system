@@ -76,7 +76,7 @@ public class UserTaskManager implements UserRole {
             public void signalerEtatArbre () {
                 int id = userInputManager.readTreeInput();
 
-                Tree tree = DataManager.getTreeById(id, dataset.getTrees());
+                Tree tree = dataManager.getTreeDataManager().readTreeInput();
                 if (tree != null) {
                     System.out.println("Saisissez l'état de l'arbre parmi les choix suivants :");
                     System.out.println("1. excellent");
