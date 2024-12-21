@@ -13,4 +13,13 @@ public class TeamDataManager {
     public ArrayList<Team> getTeams() {
         return teams;
     }
+
+    public Team getTeamById(int id) {
+        for (Team team : this.teams) {
+            if (team.getId() == id) {
+                return team;
+            }
+        }
+        return null;
+    }
 }
