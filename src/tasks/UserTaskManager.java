@@ -6,7 +6,6 @@ import organization.Organization;
 import trees.Task;
 import trees.Tree;
 import users.User;
-
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Scanner;
@@ -47,7 +46,6 @@ public class UserTaskManager implements UserRole {
         }else {
             System.out.println("Aucun arbre avec cet ID dans la base de données");
         }
-
 
 
     }
