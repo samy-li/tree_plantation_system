@@ -41,13 +41,13 @@ public class PlantingSystem {
         }
     }
 
-    public PlantingSystem(ArrayList<Member> members, ArrayList<Task> tasks, ArrayList<Tree> trees, ArrayList<Team> teams, ArrayList<Organization> organizations) {
-        this.organizations = organizations;
+    public PlantingSystem(DataSet dataset) {
+        this.organizations = dataset.getOrganizations();
         this.scanner = new Scanner(System.in);
-        this.members = members;
-        this.tasks = tasks;
-        this.trees = trees;
-        this.teams = teams;
+        this.members = dataset.getMembers();
+        this.tasks = dataset.getTasks();
+        this.trees = dataset.getTrees();
+        this.teams = dataset.getTeams();
         User currentUser = null;
         this.volunteerPlantingSystem = new VolunteerPlantingSystem(new UserTaskManager(new UserInputManager(this.scanner), dataset), currentUser);
 
