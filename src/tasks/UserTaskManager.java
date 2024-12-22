@@ -11,6 +11,7 @@ import java.util.Objects;
 import java.util.Scanner;
 
 public class UserTaskManager implements UserRole {
+    private DataManager dataManager;
     private UserInputManager userInputManager;
     private DataSet dataset;
     public enum TreeState {
@@ -31,9 +32,10 @@ public class UserTaskManager implements UserRole {
         }
     }
 
-    public UserTaskManager(UserInputManager userInputManager, DataSet dataSet) {
+    public UserTaskManager(UserInputManager userInputManager, DataSet dataSet, DataManager dataManager) {
         this.userInputManager = userInputManager;
         this.dataset = dataSet;
+        this.dataManager = dataManager;
 
     }
 
@@ -76,7 +78,7 @@ public class UserTaskManager implements UserRole {
             public void signalerEtatArbre () {
                 int id = userInputManager.readTreeInput();
 
-                Tree tree = dataManager.getTreeDataManager().readTreeInput();
+                Tree tree = dataManager.getTreeDataManager().getTreeById(id);
                 if (tree != null) {
                     System.out.println("Saisissez l'état de l'arbre parmi les choix suivants :");
                     System.out.println("1. excellent");
