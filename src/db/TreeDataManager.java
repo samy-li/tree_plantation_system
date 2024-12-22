@@ -10,11 +10,11 @@ public class TreeDataManager {
         this.trees = trees;
     }
 
-    public ArrayList<Tree> getTeams() {
+    public ArrayList<Tree> getTrees() {
         return trees;
     }
 
-    public Tree getTeamById(int id) {
+    public Tree getTreeById(int id) {
         for (Tree tree : this.trees) {
             if (tree.getId() == id) {
                 return tree;
