@@ -3,6 +3,7 @@ package db;
 import organization.Organization;
 import trees.Task;
 import trees.Tree;
+import users.Member;
 import users.Team;
 import users.User;
 
@@ -61,5 +62,9 @@ public class DataSet {
 
     public void setUsers(ArrayList<User> users) {
         this.users = users;
+    }
+
+    public ArrayList<Member> getMembers() {
+        return this.members;
     }
 }
