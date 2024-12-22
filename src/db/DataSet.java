@@ -15,12 +15,15 @@ public class DataSet {
     private ArrayList<Team> teams;
     private ArrayList<Organization> organizations;
     private ArrayList<User> users;
+    private ArrayList<Member> members;
+
     public DataSet() {
         tasks = new ArrayList<>();
         trees = new ArrayList<>();
         teams = new ArrayList<>();
         organizations = new ArrayList<>();
         users = new ArrayList<>();
+        members = new ArrayList<>();
     }
 
 
