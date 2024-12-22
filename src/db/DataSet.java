@@ -70,4 +70,8 @@ public class DataSet {
     public ArrayList<Member> getMembers() {
         return this.members;
     }
+
+    public void setMembers(ArrayList<Member> members) {
+        this.members = members;
+    }
 }
