@@ -42,7 +42,7 @@ public class UserTaskManager implements UserRole {
     @Override
     public void afficherInformationsArbre() {
         int id = userInputManager.readTreeInput();
-        Tree tree = DataManager.getTreeById(id, dataset.getTrees());
+        Tree tree = dataManager.getTreeDataManager().getTreeById(id);
         if(tree != null){
            tree.afficherDetails();
         }else {
