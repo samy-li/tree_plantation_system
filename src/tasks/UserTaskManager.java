@@ -131,7 +131,7 @@ public class UserTaskManager implements UserRole {
             @Override
             public void performTaskOnTree (User currentUser){
                 int id = userInputManager.readTreeInput();
-                Tree tree = DataManager.getTreeById(id, dataset.getTrees());
+                Tree tree = dataManager.getTreeDataManager().getTreeById(id);
                 if (tree != null) {
                     if (!tree.getTasks().isEmpty()) {
                         System.out.println("Voici la liste des tâches disponibles à effectuer: ");
