@@ -10,12 +10,13 @@ public class Task {
     private String attrDate;
     private String endDate;
     private String taskState;
+    private String priority;
     private String description;
     private double taskDuration;
     private String comment;
 
     public Task(int taskId, int treeId, int personId, String taskType, String taskName,
-                String attrDate, String endDate,String taskState, String description,
+                String attrDate, String endDate,String taskState, String priority, String description,
                 double taskDuration, String comment){
         this.taskId = taskId;
         this.treeId = treeId;
@@ -25,6 +26,7 @@ public class Task {
         this.attrDate = attrDate;
         this.endDate = endDate;
         this.taskState = taskState;
+        this.priority = priority;
         this.description = description;
         this.taskDuration = taskDuration;
         this.comment = comment;
@@ -109,6 +111,14 @@ public class Task {
 
     public String getComment() {
         return comment;
+    }
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public void setPriority(String priority) {
+        this.priority = priority;
     }
 
     public void setComment(String comment) {
