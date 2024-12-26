@@ -1,5 +1,6 @@
 import authentication.Authentication;
 import db.DataManager;
+import db.DataSet;
 import db.Database;
 import organization.Organization;
 import trees.Task;
@@ -37,12 +38,17 @@ public class Main {
         ArrayList<Tree> treesByTask = DataManager.getTreesWithTask(tasks, trees);
 
         ArrayList<Member> membersWithTasks = DataManager.getMembersWithTasks(tasks, members);
+        DataSet dataSet = new DataSet();
+        dataSet.setOrganizations(organizationsWithTeams);
+        dataSet.setTasks(tasks);
+        dataSet.setTrees(treesByTask);
+        dataSet.setMembers(membersWithTasks);
 
 
         Authentication auth = new Authentication();
         auth.login();
 
-        PlantingSystem system = new PlantingSystem(membersWithTasks,tasks, treesByTask, teams, organizationsWithTeams);
+        PlantingSystem system = new PlantingSystem(dataSet);
         if(auth.isUserAuthenticated())
             system.startSystem(auth.getCurrentUser());
 

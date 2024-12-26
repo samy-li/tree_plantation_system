@@ -1,4 +1,8 @@
+import db.DataSet;
 import organization.Organization;
+import plantingSystem.VolunteerPlantingSystem;
+import tasks.UserInputManager;
+import tasks.UserTaskManager;
 import trees.Tree;
 import trees.Task;
 import users.Member;
@@ -12,10 +16,13 @@ import users.User;
 public class PlantingSystem {
     private ArrayList<Organization> organizations;
     private Scanner scanner;
+    private UserTaskManager userTaskManager;
     ArrayList<Member> members;
     ArrayList<Task> tasks;
     ArrayList<Tree> trees;
     ArrayList<Team> teams;
+    VolunteerPlantingSystem volunteerPlantingSystem;
+    DataSet dataset;
     public enum TreeState {
         EXCELLENT("excellent"),
         BON("bon"),
@@ -34,13 +41,16 @@ public class PlantingSystem {
         }
     }
 
-    public PlantingSystem(ArrayList<Member> members, ArrayList<Task> tasks, ArrayList<Tree> trees, ArrayList<Team> teams, ArrayList<Organization> organizations) {
-        this.organizations = organizations;
+    public PlantingSystem(DataSet dataset) {
+        this.organizations = dataset.getOrganizations();
         this.scanner = new Scanner(System.in);
-        this.members = members;
-        this.tasks = tasks;
-        this.trees = trees;
-        this.teams = teams;
+        this.members = dataset.getMembers();
+        this.tasks = dataset.getTasks();
+        this.trees = dataset.getTrees();
+        this.teams = dataset.getTeams();
+        User currentUser = null;
+        this.volunteerPlantingSystem = new VolunteerPlantingSystem(new UserTaskManager(new UserInputManager(this.scanner), dataset), currentUser);
+
     }
     public void startSystem(User currentUser) {
         boolean exit = false;
@@ -168,30 +178,7 @@ public class PlantingSystem {
                         System.out.println("Option invalide. Veuillez réessayer.");
                 }
             } else if (Objects.equals(currentUser.getRole(), "employee") || Objects.equals(currentUser.getRole(), "volunteer")) {
-                System.out.println("\n--- Système de Plantation d'Arbres ---");
-                System.out.println("1. Rechercher un arbre par ID");
-                System.out.println("2. Lister les tâches associèes à un arbre");
-                System.out.println("3. Signlaer l'état d'un arbre");
-                System.out.println("4. Effectuer une tâche sur un arbre");
-                option = scanner.nextInt();
-                scanner.nextLine();
-                switch (option) {
-                    case 1:
-                        afficherInformationsArbre();
-                        break;
-                    case 2:
-                        afficherTachesArbre();;
-                        break;
-                    case 3:
-                        signalerEtatArbre();
-                        break;
-                    case 4:
-                        performTaskOnTree(currentUser);
-                        break;
-                    default:
-                        System.out.println("Option invalide. Veuillez réessayer.");
-                }
-
+              this.volunteerPlantingSystem.startSystem();
 
             }
 
@@ -440,151 +427,6 @@ public class PlantingSystem {
         }
     }
 
-    private void performTaskOnTree(User currentUser) {
-        System.out.println("Saisissez l'id de l'arbre");
-        int id = scanner.nextInt();
-        Tree tree = DataManager.getTreeById(id, trees);
-        if (tree != null) {
-            if (!tree.getTasks().isEmpty()) {
-                System.out.println("Voici la liste des tâches disponibles à effectuer: ");
-                if (Objects.equals(currentUser.getRole(), "volunteer")) {
-                    int taskCount = 0;
-                    for (Task task : tree.getTasks()) {
-
-                        if (task.getTaskType().equalsIgnoreCase("basic") && task.getTaskState().equalsIgnoreCase("todo")) {
-                            taskCount++;
-                            System.out.println("ID: " + task.getTaskId() + " Nom de la tâche: " + task.getTaskName());
-                            System.out.println("Saisissez l'ID de la tâche à effectuer");
-                            int taskId = scanner.nextInt();
-                            Task taskToDo = DataManager.getTaskById(taskId,this.tasks);
-                            if(taskToDo!=null){
-                                taskToDo.setTaskState("done");
-
-                            }else {
-                                System.out.println("Erreur lors de la récupération de la tâche");
-                            }
-                        }
-
-
-                    }
-                    if (taskCount == 0) {
-                        System.out.println("Aucune tâche disponible pour ce membre");
-                    }
-                } else {
-                    int taskCount = 0;
-                    for (Task task : tree.getTasks()) {
-
-                        if (!task.getTaskType().equalsIgnoreCase("basic") && task.getTaskState().equalsIgnoreCase("todo")) {
-                            taskCount++;
-                            System.out.println("ID: " + task.getTaskId() + " Nom de la tâche: " + task.getTaskName());
-                            System.out.println("Saisissez l'ID de la tâche à effectuer");
-                            int taskId = scanner.nextInt();
-                            Task taskToDo = DataManager.getTaskById(taskId,this.tasks);
-                            if(taskToDo!=null){
-                                taskToDo.setTaskState("done");
-
-                            }else {
-                                System.out.println("Erreur lors de la récupération de la tâche");
-                            }
-                        }
-
-
-                    }
-                    if (taskCount == 0) {
-                        System.out.println("Aucune tâche disponible pour ce membre");
-                    }
-                }
-
-            } else {
-                System.out.println("Aucne tâche ne peut être effectuée pour cette arbre");
-            }
-
-        } else {
-            System.out.println("Cette arbre n'existe pas");
-        }
-    }
-
-    public void signalerEtatArbre() {
-
-        System.out.println("Saisissez l'ID de l'arbre :");
-        int id = scanner.nextInt();
-        scanner.nextLine();  
-
-
-        Tree tree = DataManager.getTreeById(id, trees);
-        if (tree != null) {
-            System.out.println("Saisissez l'état de l'arbre parmi les choix suivants :");
-            System.out.println("1. excellent");
-            System.out.println("2. bon");
-            System.out.println("3. mauvais");
-            System.out.println("4. malade");
-            System.out.println("5. à retirer");
-            System.out.println("6. mort");
-
-            int choix = scanner.nextInt();
-
-            TreeState etat = null;
-
-            switch (choix) {
-                case 1:
-                    etat = TreeState.EXCELLENT;
-                    break;
-                case 2:
-                    etat = TreeState.BON;
-                    break;
-                case 3:
-                    etat = TreeState.MAUVAIS;
-                    break;
-                case 4:
-                    etat = TreeState.MALADE;
-                    break;
-                case 5:
-                    etat = TreeState.A_REtirer;
-                    break;
-                case 6:
-                    etat = TreeState.MORT;
-                    break;
-                default:
-                    System.out.println("Choix invalide.");
-                    return;
-            }
-            tree.setCondition(etat.getState());
-
-            // Afficher l'état choisi
-            System.out.println("L'arbre "+ tree.getType() + " avec l'ID " + tree.getId() + " est maintenat dans l'état suivant : " + tree.getCondition());
-        } else {
-            System.out.println("Cet arbre n'existe pas");
-
-        }
-    }
-
-
-    private void afficherTachesArbre() {
-        System.out.println("Saisissez l'ID de l'arbre");
-        int id = scanner.nextInt();
-
-        ArrayList<Tree> treesWithTasks = DataManager.getTreesWithTask(this.tasks, this.trees);
-
-        Tree tree = DataManager.getTreeById(id, treesWithTasks);
-
-        if (tree != null) {
-            ArrayList<Task> treeTasks = tree.getTasks();
-
-            if (treeTasks != null && !treeTasks.isEmpty()) {
-                for (Task task : treeTasks) {
-                    System.out.println("+ ID de la tâche: " + task.getTaskId());
-                    System.out.println("+ Type de la tâche: " + task.getTaskName());
-                    System.out.println("+ Date d'attribution de la tâche: " + task.getAttrDate());
-                    System.out.println("+ Date de finalisation de la tâche: " + (!task.getEndDate().isEmpty() ? task.getEndDate()  : "Pas encore effectuée"));
-                    System.out.println(' ');
-                }
-            } else {
-                System.out.println("Aucune tâche associée à cet arbre.");
-            }
-        } else {
-            System.out.println("Aucun arbre trouvé avec cet ID.");
-        }
-    }
 
     private void afficherInformationsArbre() {
         System.out.println("Saisissez l'ID de l'arbre");

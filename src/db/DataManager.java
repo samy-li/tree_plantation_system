@@ -11,6 +11,14 @@ import users.Volunteer;
 import java.util.ArrayList;
 
 public class DataManager {
+    private TreeDataManager treeDataManager;
+    private DataSet dataset;
+    private TeamDataManager teamDataManager;
+    public DataManager(DataSet dataSet, TeamDataManager teamDataManager, TreeDataManager treeDataManager) {
+        this.dataset = dataSet;
+        this.teamDataManager = teamDataManager;
+        this.treeDataManager = treeDataManager;
+    }
     public static Member getMemberById(int id, ArrayList<Member> members) {
         for (Member member : members) {
             if (member.getId() == id) {
@@ -41,15 +49,6 @@ public class DataManager {
         return teams;
     }
 
-    public static Tree getTreeById(int treeId, ArrayList<Tree> trees) {
-        for (Tree tree : trees) {
-            if(tree.getId() == treeId) {
-                return tree;
-            }
-
-        }
-        return null;
-    }
 
     public ArrayList<Employee> getEmployees(ArrayList<Member> members, ArrayList<Task> tasks) {
         ArrayList<Employee> employees = new ArrayList<>();
@@ -168,5 +167,7 @@ public class DataManager {
         return membersWithTasks;
     }
 
-
+public TreeDataManager getTreeDataManager() {
+        return treeDataManager;
+}
 }
