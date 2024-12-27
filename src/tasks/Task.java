@@ -1,7 +1,6 @@
 package tasks;
 
 
-import java.time.Instant;
 import java.time.LocalDate;
 
 public class Task {
@@ -147,7 +146,8 @@ public class Task {
         return new Task(this.taskId , this.taskState,this.taskName, this.treeId, newDueDate, this.taskType, this.frequencyInDays, this.estimatedDuration);
     }
 
-    public Instant getDueDate() {
+    public LocalDate getDueDate() {
+        return dueDate;
     }
 
     public void markAsOutdated() {
