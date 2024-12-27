@@ -129,16 +129,16 @@ public class Task {
     public void setComment(String comment) {
         this.comment = comment;
     }
-    public void afficherDetailsTask(Task task) {
-        System.out.println("ID de la tâche  est  " + task.getTaskId());
-        System.out.println("Nom de la tâche est  " + task.getTaskName());
-        System.out.println("le Type de la tache est " + task.getTaskType());
-        System.out.println("La date d'attributution de la tache est  " + task.getAttrDate());
-        System.out.println("Date de fin est  " + task.getEndDate());
-        System.out.println("État est  " + task.getTaskState());
-        System.out.println("Description   " + task.getDescription());
-        System.out.println("Durée estimée est  " + task.getTaskDuration() + " heures");
-        System.out.println("Commentaire  " + task.getComment());
+    public void afficherDetailsTask() {
+        System.out.println("ID de la tâche  est  " + this.getTaskId());
+        System.out.println("Nom de la tâche est  " + this.getTaskName());
+        System.out.println("le Type de la tache est " + this.getTaskType());
+        System.out.println("La date d'attributution de la tache est  " + this.getAttrDate());
+        System.out.println("Date de fin est  " + this.getEndDate());
+        System.out.println("État est  " + this.getTaskState());
+        System.out.println("Description   " + this.getDescription());
+        System.out.println("Durée estimée est  " + this.getTaskDuration() + " heures");
+        System.out.println("Commentaire  " + this.getComment());
     }
 
     public Task generateNextTask() {
