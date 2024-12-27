@@ -4,6 +4,9 @@ import db.DataManager;
 import db.DataSet;
 import users.Member;
 
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class SystemAdminTaskManager implements AdminRole {
     private UserInputManager userInputManager;
     private DataManager dataManager;
@@ -31,6 +34,25 @@ public class SystemAdminTaskManager implements AdminRole {
     @Override
     public void obtenirTachesMembre() {
 
+        int memberId = userInputManager.readMemberInput();
+        Member member = dataManager.getMemberDataManager().getMemberById(memberId);
+        if (member == null) {
+            System.out.println("L'ID fourni ne correspond à aucun membre.");
+            return;
+        }
+        ArrayList<Task> memberTasks = member.getTasks();
+
+        if (memberTasks.isEmpty()) {
+
+            System.out.println("Ce membre n'a aucune tâche.");
+            return;
+        }
+        System.out.println("Les tâches qui sont assignées au membre " + member.getName());
+
+
+        for (Task task : memberTasks) {
+            task.afficherDetailsTask(task);
+        }
     }
 
     @Override
