@@ -151,5 +151,6 @@ public class Task {
     }
 
     public void markAsOutdated() {
+        this.taskState = "Outdated";
     }
 }
