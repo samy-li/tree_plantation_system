@@ -1,9 +1,19 @@
 package tasks;
 
 import db.DataManager;
+import db.DataSet;
 import users.Member;
 
 public class SystemAdminTaskManager implements AdminRole {
+    private UserInputManager userInputManager;
+    private DataManager dataManager;
+    private DataSet dataSet;
+    public SystemAdminTaskManager(UserInputManager userInputManager, DataSet dataSet, DataManager dataManager) {
+        this.userInputManager = userInputManager;
+        this.dataSet = dataSet;
+        this.dataManager = dataManager;
+
+    }
     @Override
     public void afficherInformationsMembre() {
         System.out.println("Saisissez l'ID du membre");
