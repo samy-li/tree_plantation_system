@@ -1,11 +1,10 @@
 package organization;
 
-import trees.Task;
+import tasks.Task;
 import trees.Tree;
-import db.Database;
 import users.Member;
 import users.Team;
-import users.Volunteer;
+
 import java.util.ArrayList;
 
 /**

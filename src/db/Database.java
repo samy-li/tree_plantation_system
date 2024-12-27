@@ -1,7 +1,7 @@
 package db;
 
 import organization.Organization;
-import trees.Task;
+import tasks.Task;
 import trees.Tree;
 import users.Member;
 import users.Team;

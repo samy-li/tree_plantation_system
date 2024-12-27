@@ -2,8 +2,6 @@ package tasks;
 
 import db.DataManager;
 import db.DataSet;
-import organization.Organization;
-import trees.Task;
 import trees.Tree;
 import users.User;
 import java.util.ArrayList;

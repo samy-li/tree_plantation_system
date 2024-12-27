@@ -1,7 +1,7 @@
 package users;
 
 
-import trees.Task;
+import tasks.Task;
 import trees.Tree;
 import java.util.ArrayList;
 

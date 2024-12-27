@@ -1,5 +1,7 @@
-package trees;
+package tasks;
 
+
+import java.time.LocalDate;
 
 public class Task {
     private int taskId;
@@ -10,12 +12,16 @@ public class Task {
     private String attrDate;
     private String endDate;
     private String taskState;
+    private String priority;
     private String description;
     private double taskDuration;
     private String comment;
+    private LocalDate dueDate;
+    private int frequencyInDays;
+    private double estimatedDuration;
 
     public Task(int taskId, int treeId, int personId, String taskType, String taskName,
-                String attrDate, String endDate,String taskState, String description,
+                String attrDate, String endDate,String taskState, String priority, String description,
                 double taskDuration, String comment){
         this.taskId = taskId;
         this.treeId = treeId;
@@ -25,6 +31,7 @@ public class Task {
         this.attrDate = attrDate;
         this.endDate = endDate;
         this.taskState = taskState;
+        this.priority = priority;
         this.description = description;
         this.taskDuration = taskDuration;
         this.comment = comment;
@@ -111,6 +118,14 @@ public class Task {
         return comment;
     }
 
+    public String getPriority() {
+        return priority;
+    }
+
+    public void setPriority(String priority) {
+        this.priority = priority;
+    }
+
     public void setComment(String comment) {
         this.comment = comment;
     }
@@ -124,5 +139,18 @@ public class Task {
         System.out.println("Description   " + task.getDescription());
         System.out.println("Durée estimée est  " + task.getTaskDuration() + " heures");
         System.out.println("Commentaire  " + task.getComment());
+    }
+
+    public Task generateNextTask() {
+        LocalDate newDueDate = this.dueDate.plusDays(this.frequencyInDays);
+        return new Task(this.taskId , this.taskState,this.taskName, this.treeId, newDueDate, this.taskType, this.frequencyInDays, this.estimatedDuration);
+    }
+
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public void markAsOutdated() {
+        this.taskState = "Outdated";
     }
 }
