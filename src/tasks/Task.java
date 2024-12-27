@@ -141,9 +141,13 @@ public class Task {
         System.out.println("Commentaire  " + this.getComment());
     }
 
+    // le choix de mettre la méthode ici est justifié par le principe Information Expert
+    // la classe Task contient toutes les informations nécessaires pour créer la nouvelle tâche
     public Task generateNextTask() {
         LocalDate newDueDate = this.dueDate.plusDays(this.frequencyInDays);
-        return new Task(this.taskId , this.taskState,this.taskName, this.treeId, newDueDate, this.taskType, this.frequencyInDays, this.estimatedDuration);
+        return new Task(this.taskId, this.treeId, this.personId, this.taskType, this.taskName,
+                this.attrDate, this.endDate,this.taskState, this.priority, this.description,
+        this.taskDuration, this.comment);
     }
 
     public LocalDate getDueDate() {
