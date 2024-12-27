@@ -62,7 +62,6 @@ public class SystemAdminTaskManager implements AdminRole {
 
         Member member = dataManager.getMemberDataManager().getMemberById(id);
 
-
         if (member == null) {
             System.out.println("Aucun membre trouvé avec l'ID saisi");
             return;
@@ -84,7 +83,22 @@ public class SystemAdminTaskManager implements AdminRole {
 
     @Override
     public void obtenirTachesFinaliseesMembre() {
+        int memberId = userInputManager.readMemberInput();
 
+        Member member = dataManager.getMemberDataManager().getMemberById(id);
+
+        if (member == null) {
+            System.out.println("Aucun membre trouvé avec cet ID");
+            return;
+        }
+
+        System.out.println("Tâches finalisées pour le membre : " + member.getName());
+
+        for (Task task : member.getTasks()) {
+            if (task.getTaskState().equalsIgnoreCase("done")) {
+                task.afficherDetailsTask();
+            }
+        }
     }
 
     @Override
