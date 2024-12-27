@@ -4,7 +4,7 @@ import plantingSystem.VolunteerPlantingSystem;
 import tasks.UserInputManager;
 import tasks.UserTaskManager;
 import trees.Tree;
-import trees.Task;
+import tasks.Task;
 import users.Member;
 import users.Team;
 import java.util.ArrayList;
@@ -49,7 +49,7 @@ public class PlantingSystem {
         this.trees = dataset.getTrees();
         this.teams = dataset.getTeams();
         User currentUser = null;
-        this.volunteerPlantingSystem = new VolunteerPlantingSystem(new UserTaskManager(new UserInputManager(this.scanner), dataset), currentUser);
+        this.volunteerPlantingSystem = new VolunteerPlantingSystem(new UserTaskManager(new UserInputManager(this.scanner), dataset, new DataManager(dataset)), currentUser);
 
     }
     public void startSystem(User currentUser) {
@@ -431,7 +431,7 @@ public class PlantingSystem {
     private void afficherInformationsArbre() {
         System.out.println("Saisissez l'ID de l'arbre");
         int id = scanner.nextInt();
-        Tree t = DataManager.getTreeById(id, trees);
+        Tree t = null ;
 
         if(t != null){
             System.out.println("Type arbre : " + t.getType());
