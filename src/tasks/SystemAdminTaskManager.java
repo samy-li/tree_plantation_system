@@ -1,6 +1,6 @@
 package tasks;
 
-public class SystemAdminTaskManager implements AdminTasks{
+public class SystemAdminTaskManager implements AdminRole {
     @Override
     public void afficherInformationsMembre() {
 
