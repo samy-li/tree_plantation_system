@@ -1,6 +1,9 @@
 package tasks;
 
 
+import java.time.Instant;
+import java.time.LocalDate;
+
 public class Task {
     private int taskId;
     private int treeId;
@@ -14,6 +17,9 @@ public class Task {
     private String description;
     private double taskDuration;
     private String comment;
+    private LocalDate dueDate;
+    private int frequencyInDays;
+    private double estimatedDuration;
 
     public Task(int taskId, int treeId, int personId, String taskType, String taskName,
                 String attrDate, String endDate,String taskState, String priority, String description,
@@ -134,5 +140,16 @@ public class Task {
         System.out.println("Description   " + task.getDescription());
         System.out.println("Durée estimée est  " + task.getTaskDuration() + " heures");
         System.out.println("Commentaire  " + task.getComment());
+    }
+
+    public Task generateNextTask() {
+        LocalDate newDueDate = this.dueDate.plusDays(this.frequencyInDays);
+        return new Task(this.taskId , this.taskState,this.taskName, this.treeId, newDueDate, this.taskType, this.frequencyInDays, this.estimatedDuration);
+    }
+
+    public Instant getDueDate() {
+    }
+
+    public void markAsOutdated() {
     }
 }
