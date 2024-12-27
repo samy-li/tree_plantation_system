@@ -373,44 +373,7 @@ public class PlantingSystem {
         }
     }
     
-  
-    private void obtenirTachesMembre() {
-        
-         Scanner scanner = new Scanner(System.in);
-        
-         
-         System.out.println("Saisissez l'ID du membre ");
-         int memberId = scanner.nextInt(); 
-         scanner.nextLine();  
-     
-         
-         Member member = DataManager.getMemberById(memberId, members);
-         
-         
-         if (member == null) {
-            
-             System.out.println("L'ID fourni ne correspond à aucun membre.");
-             return;  
-         }
-     
-         
-         ArrayList<Task> memberTasks = member.getTasks();
-         
-         
-         if (memberTasks.isEmpty()) {
-    
-             System.out.println("Ce membre n'a aucune tâche.");
-             return;  
-         }
-     
-         
-         System.out.println("Les tâches qui sont assignées au membre " + member.getName());
-     
-         
-         for (Task task : memberTasks) {
-             task.afficherDetailsTask(task);  
-         }
-     }
+
  
     
 
