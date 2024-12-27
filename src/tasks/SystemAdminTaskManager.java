@@ -58,6 +58,28 @@ public class SystemAdminTaskManager implements AdminRole {
     @Override
     public void obtenirTachesARealiserMembre() {
 
+        int id = userInputManager.readMemberInput();
+
+        Member member = dataManager.getMemberDataManager().getMemberById(id);
+
+
+        if (member == null) {
+            System.out.println("Aucun membre trouvé avec l'ID saisi");
+            return;
+        }
+
+        System.out.println("Tâches à réaliser pour le membre " + member.getName());
+        boolean hasPendingTasks = false;
+        for (Task task : member.getTasks()) {
+            if (task.getTaskState().equalsIgnoreCase("todo")) {
+               task.afficherDetailsTask();
+                hasPendingTasks = true;
+            }
+        }
+
+        if (!hasPendingTasks) {
+            System.out.println("Aucune tâche à réaliser assignée à ce membre");
+        }
     }
 
     @Override
