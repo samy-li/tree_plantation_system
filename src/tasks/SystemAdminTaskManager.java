@@ -247,6 +247,17 @@ public class SystemAdminTaskManager implements AdminRole, SystemAdminRole {
 
     @Override
     public void afficherEquipesOrganisation() {
+        System.out.println("Saisissez l'ID de l'organisation");
+        int id = userInputManager.readOrganizationInput();
+        Organization org = dataManager.getOrganizationDataManager().getOrganizationById(id);
+        if (org != null) {
+            for(Team team : org.getTeams()) {
+
+                System.out.println("+ ID de la team: " + team.getId());
+                System.out.println("+ Nom : " + team.getTeamName());
+                System.out.println("");
+            }
+        }
 
     }
 
