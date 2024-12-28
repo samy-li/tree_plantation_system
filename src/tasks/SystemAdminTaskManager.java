@@ -263,7 +263,25 @@ public class SystemAdminTaskManager implements AdminRole, SystemAdminRole {
 
     @Override
     public void ajouterEquipeAOrganisation() {
-
+        System.out.println("Saisissez l'ID de l'organisation");
+        int id = userInputManager.readOrganizationInput();
+        Organization org = dataManager.getOrganizationDataManager().getOrganizationById(id);
+        if (org != null) {
+            int teamId = userInputManager.readTeamInput();
+            Team team = dataManager.getTeamDataManager().getTeamById(teamId);
+            if(team != null){
+                if(team.getOrganization().getId() != org.getId()){
+                    team.setOrganization(org);
+                    org.addTeam(team);
+                }else{
+                    System.out.println("Cette équipe est fait déjà partie de cette organisation");
+                }
+            }else {
+                System.out.println("Cette équipe n'existe pas");
+            }
+        }else{
+            System.out.println("Cette organisation n'existe pas");
+        }
     }
 
     @Override
