@@ -5,6 +5,7 @@ import db.DataSet;
 import organization.Organization;
 import trees.Tree;
 import users.Member;
+import users.Team;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -149,8 +150,21 @@ public class SystemAdminTaskManager implements AdminRole, SystemAdminRole {
 
 
     @Override
-    public void afficherListeArbresSurveillesParEquipe() {
+    public void afficherListeArbresSurveillesParEquipe()
+    {
+        int id = userInputManager.readTeamInput();
+        Team team = dataManager.getTeamDataManager().getTeamById(id);
+        if(team != null){
+            if(team.getPlantedTrees().isEmpty()){
+                System.out.println("Aucun arbre surveillé par cet équipe");
 
+            }else {
+                for(Tree tree:team.getPlantedTrees()){
+                    System.out.println(tree.afficherDetails());
+                }
+            }}else {
+            System.out.println("Cette équipe n'existe pas");
+        }
     }
 
     @Override
