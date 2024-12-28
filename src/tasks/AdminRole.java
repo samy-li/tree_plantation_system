@@ -5,5 +5,4 @@ public interface AdminRole {
     public void obtenirTachesMembre();
     public void obtenirTachesARealiserMembre();
     public void obtenirTachesFinaliseesMembre();
-    public void afficherTachesParZone();
 }
