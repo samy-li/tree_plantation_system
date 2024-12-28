@@ -1,28 +1,118 @@
 package tasks;
 
+import trees.Tree;
+import users.Member;
+
+import java.util.ArrayList;
+
 public class Admin implements AdminRole{
     @Override
     public void afficherInformationsMembre() {
-
+        System.out.println("Saisissez l'ID du membre");
+        int id = userInputManager.readMemberInput();
+        Member member = dataManager.getMemberDataManager().getMemberById(id);
+        if(member != null) {
+            System.out.println("ID du membre: " + member.getId());
+            System.out.println("Nom du membre: " + member.getName());
+            System.out.println("Code postal: " + member.getPostalCode());
+        }else {
+            System.out.println("Ce membre n'existe pas.");
+        }
     }
 
     @Override
     public void obtenirTachesMembre() {
 
+        int memberId = userInputManager.readMemberInput();
+        Member member = dataManager.getMemberDataManager().getMemberById(memberId);
+        if (member == null) {
+            System.out.println("L'ID fourni ne correspond à aucun membre.");
+            return;
+        }
+        ArrayList<Task> memberTasks = member.getTasks();
+
+        if (memberTasks.isEmpty()) {
+
+            System.out.println("Ce membre n'a aucune tâche.");
+            return;
+        }
+        System.out.println("Les tâches qui sont assignées au membre " + member.getName());
+
+
+        for (Task task : memberTasks) {
+            task.afficherDetailsTask();
+        }
     }
 
     @Override
     public void obtenirTachesARealiserMembre() {
 
+        int id = userInputManager.readMemberInput();
+
+        Member member = dataManager.getMemberDataManager().getMemberById(id);
+
+        if (member == null) {
+            System.out.println("Aucun membre trouvé avec l'ID saisi");
+            return;
+        }
+
+        System.out.println("Tâches à réaliser pour le membre " + member.getName());
+        boolean hasPendingTasks = false;
+        for (Task task : member.getTasks()) {
+            if (task.getTaskState().equalsIgnoreCase("todo")) {
+                task.afficherDetailsTask();
+                hasPendingTasks = true;
+            }
+        }
+
+        if (!hasPendingTasks) {
+            System.out.println("Aucune tâche à réaliser assignée à ce membre");
+        }
     }
 
     @Override
     public void obtenirTachesFinaliseesMembre() {
+        int memberId = userInputManager.readMemberInput();
 
+        Member member = dataManager.getMemberDataManager().getMemberById(memberId);
+
+        if (member == null) {
+            System.out.println("Aucun membre trouvé avec cet ID");
+            return;
+        }
+
+        System.out.println("Tâches finalisées pour le membre : " + member.getName());
+
+        for (Task task : member.getTasks()) {
+            if (task.getTaskState().equalsIgnoreCase("done")) {
+                task.afficherDetailsTask();
+            }
+        }
     }
 
     @Override
     public void afficherTachesParZone() {
+        System.out.println("Saisissez le code postal");
+        String postalCode = this.userInputManager.readPostalCodeInput();
+        int taskCount = 0;
+        for(Tree tree:dataSet.getTrees()) {
+            if(tree.getPostalCode().equalsIgnoreCase(postalCode)){
 
+                if(!tree.getTasks().isEmpty()) {
+                    System.out.println(" - Pour " + tree.getType() + " avec l'ID: " + tree.getId());
+                    taskCount++;
+                    for (Task task : tree.getTasks()) {
+                        taskCount++;
+                        System.out.println("ID tâche: " + task.getTaskId());
+                        System.out.println("Nom tâche");
+                        System.out.println("Etat tâche: " + task.getTaskState());
+                    }
+                }
+
+            }
+
+        }if(taskCount==0){
+            System.out.println("Aucune tâche trouvée pour ce code postal");
+        }
     }
 }
