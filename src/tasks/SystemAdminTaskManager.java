@@ -15,9 +15,7 @@ public class SystemAdminTaskManager extends Admin implements SystemAdminRole {
     private DataManager dataManager;
     private DataSet dataSet;
     public SystemAdminTaskManager(UserInputManager userInputManager, DataSet dataSet, DataManager dataManager) {
-        this.userInputManager = userInputManager;
-        this.dataSet = dataSet;
-        this.dataManager = dataManager;
+        super(dataManager, userInputManager, dataSet);
 
     }
 
