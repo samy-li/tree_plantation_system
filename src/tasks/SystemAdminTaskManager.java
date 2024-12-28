@@ -206,12 +206,42 @@ public class SystemAdminTaskManager implements AdminRole, SystemAdminRole {
     }
 
     @Override
-    public void ajouterNouvelleOrganisation() {
-
+    public void  ajouterNouvelleOrganisation() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Saisissez l'ID de l'organisation à ajouter");
+        int id = userInputManager.readOrganizationInput();
+        if(dataManager.getOrganizationDataManager().getOrganizationById(id) != null) {
+            System.out.println("Saisissez le nom de l'organisation");
+            String name = scanner.nextLine();
+            System.out.println("Saisissez l'adresse de l'organisation");
+            String address = scanner.nextLine();
+            System.out.println( "Saisissez le numéro de téléphone de l'organisation");
+            String telNumber = scanner.nextLine();
+            System.out.println( "Saisissez l'adresse courriel de l'organisation");
+            String email = scanner.nextLine();
+            this.dataSet.getOrganizations().add(new Organization(id, name, address, telNumber, email));
+        }else{
+            System.out.println("Erreur :  une organisation avec le même ID existe déjà dans le système");
+        }
     }
 
     @Override
     public void rechercherOrganisationParID() {
+        int id = userInputManager.readOrganizationInput();
+        Organization org = dataManager.getOrganizationDataManager().getOrganizationById(id);
+        if (org != null) {
+            System.out.println("ID de l'organisation : " + org.getId());
+            System.out.println("Nom de l'organisation : " + org.getName());
+            System.out.println("Type : " + org.getType());
+            System.out.println("Personne à contacter : " + org.getContactPerson());
+            System.out.println("Adresse de l'organisation : " + org.getAddress());
+            System.out.println("Code postal : " + org.getPostalCode());
+            System.out.println("Pays : " + org.getCountry());
+            System.out.println("Courriel de l'organisation : " + org.getEmail());
+            System.out.println("Numéro de téléphone : " + org.getTelNumber());
+        }else {
+            System.out.println("Cette organisation n'existe pas.");
+        }
 
     }
 
