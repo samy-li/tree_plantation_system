@@ -51,7 +51,7 @@ public class SystemAdminTaskManager implements AdminRole {
 
 
         for (Task task : memberTasks) {
-            task.afficherDetailsTask(task);
+            task.afficherDetailsTask();
         }
     }
 
