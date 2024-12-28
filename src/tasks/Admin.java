@@ -12,10 +12,10 @@ public class Admin implements AdminRole{
     private DataManager dataManager;
     private DataSet dataSet;
 
-    public Admin(DataManager dataManager, UserInputManager userInputManager) {
+    public Admin(DataManager dataManager, UserInputManager userInputManager, DataSet dataSet) {
         this.dataManager = dataManager;
         this.userInputManager = userInputManager;
-        this.dataSet = new DataSet();
+        this.dataSet = dataSet;
     }
 
     @Override
