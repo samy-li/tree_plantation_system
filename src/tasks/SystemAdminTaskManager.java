@@ -2,6 +2,7 @@ package tasks;
 
 import db.DataManager;
 import db.DataSet;
+import organization.Organization;
 import trees.Tree;
 import users.Member;
 
@@ -130,8 +131,22 @@ public class SystemAdminTaskManager implements AdminRole, SystemAdminRole {
 
     @Override
     public void afficherListeArbresSurveillesParOrganisation() {
+        int id = this.userInputManager.readOrganizationInput();
+        Organization organisation = dataManager.getOrganizationDataManager().getOrganizationById(id);
+        if(organisation != null){
+            if(organisation.getPlantedTrees().isEmpty()){
+                System.out.println("Aucun arbre surveillé par cette organisation");
+
+            }else {
+                for(Tree tree:organisation.getPlantedTrees()){
+                    System.out.println(tree.afficherDetails());
+                }
+            }}else {
+            System.out.println("Cette organisation n'existe pas");
+        }
 
     }
+
 
     @Override
     public void afficherListeArbresSurveillesParEquipe() {
