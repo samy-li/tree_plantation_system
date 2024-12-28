@@ -1,0 +1,24 @@
+package tasks;
+
+public class Admin implements AdminRole{
+    @Override
+    public void afficherInformationsMembre() {
+
+    }
+
+    @Override
+    public void obtenirTachesMembre() {
+
+    }
+
+    @Override
+    public void obtenirTachesARealiserMembre() {
+
+    }
+
+    @Override
+    public void obtenirTachesFinaliseesMembre() {
+
+    }
+
+}
