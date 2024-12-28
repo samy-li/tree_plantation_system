@@ -1,11 +1,23 @@
 package tasks;
 
+import db.DataManager;
+import db.DataSet;
 import trees.Tree;
 import users.Member;
 
 import java.util.ArrayList;
 
 public class Admin implements AdminRole{
+    private UserInputManager userInputManager;
+    private DataManager dataManager;
+    private DataSet dataSet;
+
+    public Admin(DataManager dataManager, UserInputManager userInputManager) {
+        this.dataManager = dataManager;
+        this.userInputManager = userInputManager;
+        this.dataSet = new DataSet();
+    }
+
     @Override
     public void afficherInformationsMembre() {
         System.out.println("Saisissez l'ID du membre");
