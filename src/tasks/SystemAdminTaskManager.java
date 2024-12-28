@@ -286,6 +286,38 @@ public class SystemAdminTaskManager implements AdminRole, SystemAdminRole {
 
     @Override
     public void affichageOrganisations() {
+        System.out.println("Voici la liste des Organisations");
 
+        if (dataSet.getOrganizations().isEmpty()) {
+            System.out.println("Aucune organisation dans le système");
+            return;
+        }
+        for (Organization org : dataSet.getOrganizations()) {
+            System.out.println("ID : " + org.toString());
+            System.out.println("Nombre d'équipes associées : " + org.getTeams().size());
+            int numberOfMembers = 0;
+            for (Team team : org.getTeams()) {
+                numberOfMembers += team.getMembers().size();
+            }
+            System.out.println("Nombre de membres est " + numberOfMembers);
+
+            int treesPlanted = 0;
+            int treesMonitored = 0;
+            for (Team team : org.getTeams()) {
+                for (Member member : team.getMembers()) {
+                    for (Tree t : member.getPlantedTrees()) {
+                        treesPlanted++;
+                    }
+                    for (Task task : member.getTasks()) {
+                        if (task.getTaskType().equalsIgnoreCase("surveillance")) {
+                            treesMonitored++;
+                        }
+                    }
+                }
+            }
+            System.out.println("Nombre d'arbres plantés : " + treesPlanted);
+            System.out.println("Nombre d'arbres surveillés : " + treesMonitored);
+
+        }
     }
 }
