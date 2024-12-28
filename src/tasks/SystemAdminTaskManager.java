@@ -168,7 +168,21 @@ public class SystemAdminTaskManager implements AdminRole, SystemAdminRole {
     }
 
     @Override
-    public void afficherListeArbresSurveillesParMembre() {
+    public void afficherListeArbresSurveillesParMembre()
+    {
+        int id = userInputManager.readMemberInput();
+        Member member = dataManager.getMemberDataManager().getMemberById(id);
+        if(member != null){
+            if(member.getPlantedTrees().isEmpty()){
+                System.out.println("Aucun arbre surveillé par ce membre");
+
+            }else {
+                for(Tree tree:member.getPlantedTrees()){
+                    System.out.println(tree.afficherDetails());
+                }
+            }}else {
+            System.out.println("Ce membre n'existe pas");
+        }
 
     }
 
