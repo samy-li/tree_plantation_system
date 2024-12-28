@@ -1,7 +1,7 @@
+package plantingSystem;
+
 import db.DataSet;
 import organization.Organization;
-import plantingSystem.SystemAdminPlantingSystem;
-import plantingSystem.VolunteerPlantingSystem;
 import tasks.UserInputManager;
 import tasks.UserTaskManager;
 import trees.Tree;
