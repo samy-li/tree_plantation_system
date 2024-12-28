@@ -188,7 +188,21 @@ public class SystemAdminTaskManager implements AdminRole, SystemAdminRole {
 
     @Override
     public void ajouterMembreAEquipe() {
-
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Saisissez l'ID de l'équipe");
+        int id = userInputManager.readTeamInput();
+        Team team = dataManager.getTeamDataManager().getTeamById(id);
+        if(team == null){
+            System.out.println("Cette équipe n'existe pas.");
+        }else {
+            System.out.println("Saisissez l'ID du membre");
+            int memberId = userInputManager.readMemberInput();
+            System.out.println("Saisissez le nom du membre");
+            String name = scanner.nextLine();
+            System.out.println("Saisissez le rôle du membre");
+            String role = scanner.nextLine();
+            team.addMember(new Member(memberId, name, role));
+        }
     }
 
     @Override
