@@ -25,6 +25,7 @@ public class PlantingSystem {
     VolunteerPlantingSystem volunteerPlantingSystem;
     SystemAdminPlantingSystem systemAdminPlantingSystem;
     DataSet dataset;
+    private boolean exit;
 
 
     public PlantingSystem(DataSet dataset) {
@@ -39,7 +40,7 @@ public class PlantingSystem {
 
     }
     public void startSystem(User currentUser) {
-        boolean exit = false;
+        exit = false;
         int option = -1;
         while (!exit) {
             if (Objects.equals(currentUser.getRole(), "system-admin")) {
@@ -556,6 +557,10 @@ public class PlantingSystem {
         } else {
             System.out.println("Organization non trouvée.");
         }
+    }
+
+    public void stopSystem(){
+        this.exit = true;
     }
     
 
