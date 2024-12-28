@@ -22,6 +22,17 @@ public class OrganizationAdminTaskManager extends Admin implements OrganizationA
 
     @Override
     public void afficherTachesARealiserOrganisation() {
+        int id = super.getUserInputManager().readOrganizationInput();
+        Organization org = super.getDataManager().getOrganizationDataManager().getOrganizationById(id);
+        if(org != null) {
+            for(Task task:org.getTasks()){
+                if(task.getTaskState().equalsIgnoreCase("todo")) {
+                    task.afficherDetailsTask();
+                }
+
+            }
+
+        }
 
     }
 

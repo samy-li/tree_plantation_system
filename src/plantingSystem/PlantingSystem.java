@@ -155,66 +155,6 @@ public class PlantingSystem {
         }
     }
 
-    private void afficherTachesARealiserOrganisation() {
-        System.out.println("Saisissez l'ID de l'organisation");
-        int id = scanner.nextInt();
-        Organization org = DataManager.getOrganizationById(id,organizations);
-        if(org != null) {
-            for(Task task:org.getTasks()){
-                if(task.getTaskState().equalsIgnoreCase("todo")) {
-                    System.out.println("ID de la tâche : " + task.getTaskId());
-                    System.out.println("Type de la tâche : " + task.getTaskType());
-                    System.out.println("Nom de la tâche : " + task.getTaskName());
-                    System.out.println("Etat : " + task.getTaskState());
-                    System.out.println("Date d'attribution : " + task.getAttrDate());
-                }
-
-            }
-
-        }
-
-    }
-
-    private void afficherTachesOrganisation() {
-        System.out.println("Saisissez l'ID de l'organisation");
-        int id = scanner.nextInt();
-        Organization org = DataManager.getOrganizationById(id,organizations);
-        if(org != null){
-            for(Task task:org.getTasks()){
-                System.out.println("ID de la tâche : " + task.getTaskId());
-                System.out.println("Type de la tâche : " + task.getTaskType());
-                System.out.println("Nom de la tâche : " + task.getTaskName());
-                System.out.println("Etat : " + task.getTaskState());
-                System.out.println("Date d'attribution : " + task.getAttrDate());
-
-            }
-        }
-    }
-
-    private void afficherTachesParZone() {
-        System.out.println("Saisissez le code postal");
-        String postalCode = scanner.nextLine();
-        int taskCount = 0;
-        for(Tree tree:trees){
-            if(tree.getPostalCode().equalsIgnoreCase(postalCode)){
-
-                if(!tree.getTasks().isEmpty()) {
-                    System.out.println(" - Pour " + tree.getType() + " avec l'ID: " + tree.getId());
-                    taskCount++;
-                    for (Task task : tree.getTasks()) {
-                        taskCount++;
-                        System.out.println("ID tâche: " + task.getTaskId());
-                        System.out.println("Nom tâche");
-                        System.out.println("Etat tâche: " + task.getTaskState());
-                    }
-                }
-
-            }
-
-        }if(taskCount==0){
-            System.out.println("Aucune tâche trouvée pour ce code postal");
-        }
-    }
 
 
     private void afficherInformationsMembre() {
@@ -245,28 +185,6 @@ public class PlantingSystem {
         }
         else {
             System.out.println("Cet arbre n'existe pas.");
-        }
-    }
-
-    private void ajouterEquipeAOrganisation() {
-        System.out.println("Saisissez l'ID de l'organisation");
-        int id = scanner.nextInt();
-        Organization org = DataManager.getOrganizationById(id,organizations);
-        if (org != null) {
-            System.out.println("Saisissez l'id de l'équipe");
-            Team team = DataManager.getTeamById(id,teams);
-            if(team != null){
-                if(team.getOrganization().getId() != org.getId()){
-                    team.setOrganization(org);
-                    org.addTeam(team);
-                }else{
-                    System.out.println("Cette équipe est fait déjà partie de cette organisation");
-                }
-            }else {
-                System.out.println("Cette équipe n'existe pas");
-            }
-        }else{
-            System.out.println("Cette organisation n'existe pas");
         }
     }
 
@@ -309,184 +227,20 @@ public class PlantingSystem {
     private void afficherTachesEquipe() {
     }
 
-    private void  ajouterNouvelleOrganisation() {
-        System.out.println("Saisissez l'ID de l'organisation à ajouter");
-        int id = scanner.nextInt();
-        if(DataManager.getOrganizationById(id,organizations) != null) {
-            System.out.println("Saisissez le nom de l'organisation");
-            String name = scanner.nextLine();
-            System.out.println("Saisissez l'adresse de l'organisation");
-            String address = scanner.nextLine();
-            System.out.println( "Saisissez le numéro de téléphone de l'organisation");
-            String telNumber = scanner.nextLine();
-            System.out.println( "Saisissez l'adresse courriel de l'organisation");
-            String email = scanner.nextLine();
-            this.organizations.add(new Organization(id, name, address, telNumber, email));
-        }else{
-            System.out.println("Erreur :  une organisation avec le même ID existe déjà dans le système");
-        }
-    }
+
 
     private void ajouterMembre() {
     }
 
     
-    private void affichageOrganisations() {
-        System.out.println("Voici la liste des Organisations");
-    
-    
-        if (organizations.isEmpty()) {
-            System.out.println("Aucune organisation disponible pour le moment ");
-            return;
-        }
-        for (Organization org : organizations) {
-            System.out.println("ID : " + org.toString());
-           
-    
-            System.out.println("Nombre d'équipes associées : " + org.getTeams().size());
-    
-        
-            int numberOfMembers = 0;
-            for (Team team : org.getTeams()) {
-                numberOfMembers += team.getMembers().size();
-            }
-            System.out.println("Nombre de membres est " + numberOfMembers);
-    
-            
-            int treesPlanted = 0;
-            int treesMonitored = 0;
-            for (Team team : org.getTeams()) {
-                for (Member member : team.getMembers()) {
-                    for (Tree t : member.getPlantedTrees()) {
-                        treesPlanted++;
-                    }
-                    for (Task task : member.getTasks()) {
-                        if (task.getTaskType().equalsIgnoreCase("surveillance")) {
-                            treesMonitored++;
-                        }
-                    }
-                }
-            }
-            System.out.println("Nombre d'arbres plantés : " + treesPlanted);
-            System.out.println("Nombre d'arbres surveillés : " + treesMonitored);
 
-        }
-    }
     
 
     private void afficherListeOrganisations() {
     }
 
-    private void afficherEquipesOrganisation() {
-        System.out.println("Saisissez l'ID de l'organisation");
-        int id = scanner.nextInt();
-        Organization org = DataManager.getOrganizationById(id, organizations);
-        if (org != null) {
-            for(Team team : org.getTeams()) {
-
-                System.out.println("+ ID de la team: " + team.getId());
-                System.out.println("+ Nom : " + team.getTeamName());
-                System.out.println("");
-            }
-        }
-
-    }
-
-    private void rechercherOrganisationParID() {
-        System.out.println("Saisissez l'ID de l'organisation");
-        int id = scanner.nextInt();
-        Organization org = DataManager.getOrganizationById(id, organizations);
-        if (org != null) {
-            System.out.println("ID de l'organisation : " + org.getId());
-            System.out.println("Nom de l'organisation : " + org.getName());
-            System.out.println("Type : " + org.getType());
-            System.out.println("Personne à contacter : " + org.getContactPerson());
-            System.out.println("Adresse de l'organisation : " + org.getAddress());
-            System.out.println("Code postal : " + org.getPostalCode());
-            System.out.println("Pays : " + org.getCountry());
-            System.out.println("Courriel de l'organisation : " + org.getEmail());
-            System.out.println("Numéro de téléphone : " + org.getTelNumber());
-        }else {
-            System.out.println("Cette organisation n'existe pas.");
-        }
-
-    }
 
 
-    private void afficherListeArbresSurveillesParOrganisation() {
-        System.out.println("Saisir l'ID de l'organisation");
-        int id = scanner.nextInt();
-        Organization organisation = DataManager.getOrganizationById(id,this.organizations);
-        if(organisation != null){
-            if(organisation.getPlantedTrees().isEmpty()){
-                System.out.println("Aucun arbre surveillé par cette organisation");
-
-            }else {
-                for(Tree tree:organisation.getPlantedTrees()){
-                    System.out.println(tree.afficherDetails());
-                }
-            }}else {
-            System.out.println("Cette organisation n'existe pas");
-        }
-
-    }
-
-
-    private void afficherListeArbresSurveillesParEquipe()
-    {
-        System.out.println("Saisir l'ID de l'équipe");
-        int id = scanner.nextInt();
-        Team team = DataManager.getTeamById(id,this.teams);
-        if(team != null){
-            if(team.getPlantedTrees().isEmpty()){
-                System.out.println("Aucun arbre surveillé par ce membre");
-
-            }else {
-                for(Tree tree:team.getPlantedTrees()){
-                    System.out.println(tree.afficherDetails());
-                }
-            }}else {
-            System.out.println("Ce membre n'existe pas");
-        }
-    }
-
-
-    private void afficherListeArbresSurveillesParMembre()
-    {
-        System.out.println("Saisir l'ID du membre");
-        int id = scanner.nextInt();
-        Member member = DataManager.getMemberById(id,this.members);
-        if(member != null){
-            if(member.getPlantedTrees().isEmpty()){
-                System.out.println("Aucun arbre surveillé par ce membre");
-
-            }else {
-                for(Tree tree:member.getPlantedTrees()){
-                    System.out.println(tree.afficherDetails());
-                }
-            }}else {
-            System.out.println("Ce membre n'existe pas");
-        }
-
-    }
-
-
-    private void ajouterMembreAEquipe() {
-        System.out.println("Saisissez l'ID de l'équipe");
-        int id = scanner.nextInt();
-        Team team = getTeamById(id);
-        if(team == null){
-            System.out.println("Cette équipe n'existe pas.");
-        }else {
-            System.out.println("Saisissez l'ID du membre");
-            int memberId = scanner.nextInt();
-            System.out.println("Saisissez le nom du membre");
-            String name = scanner.nextLine();
-            System.out.println("Saisissez le rôle du membre");
-            String role = scanner.nextLine();
-            team.addMember(new Member(memberId, name, role));
-        }
-    }
 
     public Team getTeamById(int teamId) {
         for(Team t:this.teams){
