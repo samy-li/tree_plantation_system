@@ -21,4 +21,8 @@ public class Admin implements AdminRole{
 
     }
 
+    @Override
+    public void afficherTachesParZone() {
+
+    }
 }
