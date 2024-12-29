@@ -26,6 +26,7 @@ public class PlantingSystem {
     SystemAdminPlantingSystem systemAdminPlantingSystem;
     DataSet dataset;
     private boolean exit;
+    private OrganizationAdminPlantingSystem organizationAdminPlantingSystem;
 
 
     public PlantingSystem(DataSet dataset) {
