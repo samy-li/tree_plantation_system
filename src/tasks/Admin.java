@@ -127,4 +127,12 @@ public class Admin implements AdminRole{
             System.out.println("Aucune tâche trouvée pour ce code postal");
         }
     }
+
+    protected UserInputManager getUserInputManager() {
+        return userInputManager;
+    }
+
+    protected DataManager getDataManager() {
+        return dataManager;
+    }
 }
