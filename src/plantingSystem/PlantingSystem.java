@@ -27,6 +27,7 @@ public class PlantingSystem {
     DataSet dataset;
     private boolean exit;
     private OrganizationAdminPlantingSystem organizationAdminPlantingSystem;
+    private TeamAdminPlantingSystem teamAdminPlantingSystem;
 
 
     public PlantingSystem(DataSet dataset) {
@@ -38,7 +39,7 @@ public class PlantingSystem {
         this.teams = dataset.getTeams();
         User currentUser = null;
         DataManager dataManager = new DataManager(dataset,
-                new TeamDataManager(dataset.getTeams()), new TreeDataManager(dataset.getTrees()), new MemberDataManager(dataset.getMembers()))
+                new TeamDataManager(dataset.getTeams()), new TreeDataManager(dataset.getTrees()), new MemberDataManager(dataset.getMembers()));
         this.volunteerPlantingSystem = new VolunteerPlantingSystem(new UserTaskManager(
                 new UserInputManager(this.scanner),
                 dataset, dataManager), currentUser);
@@ -54,30 +55,8 @@ public class PlantingSystem {
             else if(Objects.equals(currentUser.getRole(), "organisation-admin")) {
             this.organizationAdminPlantingSystem.startSystem();
         }else if (Objects.equals(currentUser.getRole(), "team-admin")) {
+            this.teamAdminPlantingSystem.startSystem();
 
-                System.out.println("\n--- Système de Plantation d'Arbres ---");
-                System.out.println("1. Afficher toutes les tâches d'une équipe");
-                System.out.println("2. Afficher les tâches en attente pour une équipe");
-                System.out.println("3. Afficher les tâches effectuées par une équipe");
-                System.out.println("4. Ajouter une équipe à une organisation");
-                option = scanner.nextInt();
-                scanner.nextLine();
-                switch (option) {
-                    case 1:
-                        afficherTachesEquipe();
-                        break;
-                    case 2:
-                        afficherTachesARealiserEquipe();
-                        break;
-                    case 3:
-                        afficherTachesFinaliseesEquipe();
-                        break;
-                    case 4:
-                        ajouterEquipeAOrganisation();
-                        break;
-                    default:
-                        System.out.println("Option invalide. Veuillez réessayer.");
-                }
             } else if (Objects.equals(currentUser.getRole(), "employee") || Objects.equals(currentUser.getRole(), "volunteer")) {
               this.volunteerPlantingSystem.startSystem();
 
