@@ -18,4 +18,6 @@ public interface SystemAdminRole {
     void ajouterEquipeAOrganisation();
 
     void affichageOrganisations();
+
+    void afficherTachesParZone();
 }
