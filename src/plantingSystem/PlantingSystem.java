@@ -47,26 +47,7 @@ public class PlantingSystem {
                    this.systemAdminPlantingSystem.startSystem();
                 }
             else if(Objects.equals(currentUser.getRole(), "organisation-admin")) {
-            while (!exit){
-                System.out.println("\n--- Système de Plantation d'Arbres ---");
-                System.out.println("1. Afficher les tâches d'une organisation");
-                System.out.println("2. Afficher les tâches à réaliser d'une organisation");
-                System.out.println("3. Afficher les tâches finalisées d'une organisation");
-                option = scanner.nextInt();
-                scanner.nextLine();
-                switch (option) {
-                    case 1:
-                        afficherTachesOrganisation();
-                        break;
-                    case 2:
-                        afficherTachesARealiserOrganisation();
-                        break;
-                    case 3:
-                        afficherTachesFinaliseesOrganisation();
-                        break;
-                    default:
-                        System.out.println("Option invalide. Veuillez réessayer.");
-                }}
+            this.organizationAdminPlantingSystem.startSystem();
         }else if (Objects.equals(currentUser.getRole(), "team-admin")) {
 
                 System.out.println("\n--- Système de Plantation d'Arbres ---");
