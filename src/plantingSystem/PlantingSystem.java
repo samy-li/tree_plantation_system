@@ -1,6 +1,6 @@
 package plantingSystem;
 
-import db.DataSet;
+import db.*;
 import organization.Organization;
 import tasks.UserInputManager;
 import tasks.UserTaskManager;
@@ -11,7 +11,7 @@ import users.Team;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Scanner;
-import db.DataManager;
+
 import users.User;
 
 public class PlantingSystem {
@@ -37,7 +37,11 @@ public class PlantingSystem {
         this.trees = dataset.getTrees();
         this.teams = dataset.getTeams();
         User currentUser = null;
-        this.volunteerPlantingSystem = new VolunteerPlantingSystem(new UserTaskManager(new UserInputManager(this.scanner), dataset, new DataManager(dataset)), currentUser);
+        DataManager dataManager = new DataManager(dataset,
+                new TeamDataManager(dataset.getTeams()), new TreeDataManager(dataset.getTrees()), new MemberDataManager(dataset.getMembers()))
+        this.volunteerPlantingSystem = new VolunteerPlantingSystem(new UserTaskManager(
+                new UserInputManager(this.scanner),
+                dataset, dataManager), currentUser);
 
     }
     public void startSystem(User currentUser) {
