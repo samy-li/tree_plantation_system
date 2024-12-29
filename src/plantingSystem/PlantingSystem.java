@@ -125,41 +125,7 @@ public class PlantingSystem {
         }
     }
 
-    private void afficherTachesFinaliseesEquipe() {
-        System.out.println("Saisissez l'ID de l'équipe :");
-        int teamId = scanner.nextInt();
-        scanner.nextLine(); 
-    
-        
-        Team team = DataManager.getTeamById(teamId, teams);
-    
-        if (team == null) {
-            System.out.println("Aucune équipe trouvée avec cet ID.");
-            return;
-        }
-    
-        System.out.println("Tâches finalisées pour l'équipe : " + team.getTeamName());
-    
-        
-        for (Member member : team.getMembers()) {
-            
-            for (Task task : member.getTasks()) {
-        
-                if (task.getTaskState().equalsIgnoreCase("done")) {
-                   
-                    System.out.println("ID de la tâche : " + task.getTaskId());
-                    System.out.println("Type de la tâche : " + task.getTaskType());
-                    System.out.println("Nom de la tâche : " + task.getTaskName());
-                    System.out.println("État : " + task.getTaskState());
-                    System.out.println("Date d'attribution : " + task.getAttrDate());
-                    System.out.println("Date de fin : " + task.getEndDate());
-                
-                }
-            }
-        }
-    
-        
-    }
+
     
     private void afficherTachesEquipe() {
     }
