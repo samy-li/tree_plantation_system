@@ -1,6 +1,6 @@
 package tasks;
 
-public interface AdminTasks {
+public interface AdminRole {
     public void afficherInformationsMembre();
     public void obtenirTachesMembre();
     public void obtenirTachesARealiserMembre();
