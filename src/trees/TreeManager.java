@@ -12,6 +12,7 @@ public class TreeManager {
         this.trees = dataSet.getTrees();  
     }
    
-
+ // Méthode pour ajouter un nouvel arbre à la liste des arbres
+ public void addTree(Tree tree) {}
     
 }
