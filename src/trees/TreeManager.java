@@ -7,6 +7,10 @@ import java.util.ArrayList;
 public class TreeManager {
     private ArrayList<Tree> trees;  
     private DataSet dataSet;  
+    public TreeManager(DataSet dataSet) {
+        this.dataSet = dataSet;  
+        this.trees = dataSet.getTrees();  
+    }
    
 
     
