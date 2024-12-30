@@ -1,3 +1,4 @@
+package trees;
 interface ArbreSculptural {
     String obtenirFormeArbre(); 
     String obtenirTextureEcaille(); 

@@ -1,3 +1,4 @@
+package trees;
 public interface ArbreAFleurs {
     String obtenirTypeFleur();
     String obtenirCouleurFleur();

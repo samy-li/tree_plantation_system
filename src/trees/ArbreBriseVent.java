@@ -1,3 +1,4 @@
+package trees;
 interface ArbreBriseVent {
     String obtenirDensiteCanopée(); 
     double obtenirHauteur(); 
