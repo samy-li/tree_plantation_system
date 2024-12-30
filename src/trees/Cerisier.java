@@ -11,10 +11,10 @@ public class Cerisier extends Tree implements ArbreAFleurs, ArbreOrnamental {
     private String couleurFeuillage;
     private String formeArbre;
     
-    public Cerisier(int id, String postalCode, double height, int age, String condition, String bloomingSeason, 
+    public Cerisier(int id,String type, String postalCode, double height, int age, String season,String condition, String bloomingSeason, 
                     boolean isFragrant, String typeFleur, String couleurFleur, String formeFleur, 
                     String parfumFleur, int periodeFloraison, String couleurFeuillage, String formeArbre) {
-        super(id,  postalCode, height, age,  condition);
+        super(id,type,  postalCode, height, age, season, condition);
         
         this.isFragrant = isFragrant;
         this.typeFleur = typeFleur;
