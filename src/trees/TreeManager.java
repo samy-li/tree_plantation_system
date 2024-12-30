@@ -13,6 +13,10 @@ public class TreeManager {
     }
    
  // Méthode pour ajouter un nouvel arbre à la liste des arbres
- public void addTree(Tree tree) {}
+ public void addTree(Tree tree) {
+    this.trees.add(tree);  // Ajoute l'arbre à la liste des arbres
+    this.dataSet.setTrees(trees);  // Met à jour le DataSet avec la nouvelle liste d'arbres
+    System.out.println("Arbre ajouté  " + tree);  // Affiche un message de confirmation
+ }
     
 }
