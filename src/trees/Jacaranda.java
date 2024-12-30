@@ -15,8 +15,8 @@ public class Jacaranda extends Tree {
      * @param flowerColor La couleur des fleurs.
      * @param leafShape La forme des feuilles.
      */
-    public Jacaranda(int id, String postalCode, double height, int age, String condition, String flowerColor, String leafShape){
-        super(id, postalCode, height, age,  condition);
+    public Jacaranda(int id,String type, String postalCode, double height, int age,String season, String condition, String flowerColor, String leafShape){
+        super(id, type,postalCode, height, age,  season,condition);
         this.flowerColor = flowerColor;
         
     }
