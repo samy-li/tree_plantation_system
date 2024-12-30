@@ -26,12 +26,12 @@ public class Pommier extends Tree implements ArbreAFleurs, ArbreOrnamental, Arbr
      * @param condition L'état du pommier 
      * @param fruitCount Le nombre de fruits produits par le pommier.
      */
-    public Pommier(int id, String postalCode, double height, int age, String season, String condition, int fruitCount,
+    public Pommier(int id,String type, String postalCode, double height, int age, String season, String condition, int fruitCount,
                String couleurFleur, String typeFleur, String formeFleur, String parfumFleur, int periodeFloraison,
                String couleurFeuillage, String formeArbre, double tailleCanopée, String densiteFeuille,
                boolean ombreDensifiee, boolean adapteAuxZonesUrbaines, String typeSystemeRacinaire) {
 
-    super(id, postalCode, height, age, season, condition);
+    super(id,type, postalCode, height, age, season, condition);
 
     
     this.fruitCount = fruitCount;
