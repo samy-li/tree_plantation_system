@@ -32,12 +32,12 @@ public class Erable extends Tree   implements ArbreOmbre, ArbreOrnamental, Arbre
      * @param condition L'état de l'érable (ex. : bon, malade).
      * @param producesSap Indique si l'érable produit de la sève.
      */
-    public Erable(int id, String postalCode, double height, int age, String condition, String bloomingSeason,
+    public Erable(int id, String type,String postalCode, double height, int age,String season, String condition, String bloomingSeason,
     boolean producesFlowers, double tailleCanopée, String densiteFeuille, boolean ombreDensifiee,
     boolean adapteAuxZonesUrbaines, String typeSystemeRacinaire, String couleurFeuillage,
     String formeArbre, String typeFleur, String couleurFleur, String formeFleur, 
     String parfumFleur, int periodeFloraison) {
-super(id,postalCode, height, age,  condition);
+super(id,type,postalCode, height, age, season, condition);
 
 this.producesFlowers = producesFlowers;
 this.tailleCanopée = tailleCanopée;
