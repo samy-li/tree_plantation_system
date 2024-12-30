@@ -25,10 +25,10 @@ public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
      * @param usedForHolidays Indique si le sapin est utilisé pour les décorations de Noël.
      * @param needleLength La longueur des aiguilles en cm.
      */
-    public Sapin(int id, String postalCode, double height, int age, String condition, boolean usedForHolidays,
+    public Sapin(int id, String type,String postalCode, double height, int age, String season,String condition, boolean usedForHolidays,
              double needleLength, String leafColor, String treeShape, String canopyDensity, boolean fastGrowth,
              boolean allYearWindBlock, String rootSystemType) {
-    super(id,postalCode, height, age, condition);
+    super(id,type ,postalCode, height, age, season, condition);
     this.usedForHolidays = usedForHolidays;
     this.needleLength = needleLength;
     this.leafColor = leafColor;
