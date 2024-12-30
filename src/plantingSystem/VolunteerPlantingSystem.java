@@ -29,6 +29,8 @@ public class VolunteerPlantingSystem {
             case 4:
                 taskManager.performTaskOnTree(user);
                 break;
+            case 5:
+                taskManager.plantTree();
             default:
                 System.out.println("Option invalide. Veuillez réessayer.");
         }
@@ -42,6 +44,7 @@ public class VolunteerPlantingSystem {
         System.out.println("2. Lister les tâches associèes à un arbre");
         System.out.println("3. Signlaer l'état d'un arbre");
         System.out.println("4. Effectuer une tâche sur un arbre");
+        System.out.println("5. Planter un arbre");
         option = scanner.nextInt();
         scanner.nextLine();
         return option;
