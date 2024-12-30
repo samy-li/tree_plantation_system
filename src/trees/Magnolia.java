@@ -28,11 +28,11 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
      * @param flowerColor La couleur des fleurs.
      */
     public Magnolia(
-        int id, String postalCode, double height, int age, String condition,
+        int id,String type, String postalCode, double height, int age,String season, String condition,
         String flowerType, String flowerColor, String flowerShape, String flowerFragrance, int floweringPeriod,
         String foliageColor, String treeShape, String barkTexture, String growthMode, boolean artisticPruning
     ) {
-        super(id, postalCode, height, age, condition);
+        super(id, type,postalCode, height, age, season,condition);
         this.flowerType = flowerType;
         this.flowerColor = flowerColor;
         this.flowerShape = flowerShape;

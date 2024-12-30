@@ -25,10 +25,10 @@ private String formeArbre; // Forme générale de l'arbre
      */
 
     
-     public Epicea(int id, String postalCode, double height, int age, String condition, int coneProduction,
+     public Epicea(int id,String type, String postalCode, double height, int age,String season, String condition, int coneProduction,
                   String densiteCanopée, boolean croitIlRapidement, boolean fournitIlPriveeAnnéeEntiere,
                   String couleurFeuillage, String formeArbre, String typeSystemeRacinaire) {
-        super(id,  postalCode, height, age, condition);
+        super(id, type, postalCode, height, age, season,condition);
         this.coneProduction = coneProduction;
         this.densiteCanopée = densiteCanopée;
         this.croitIlRapidement = croitIlRapidement;

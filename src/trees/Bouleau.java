@@ -3,12 +3,11 @@ package trees;
 public class Bouleau extends Tree implements ArbreOrnamental, ArbreOmbre {
 
     private TreeAttributes attributes;
-
-    // Constructeur
-    public Bouleau(int id, String postalCode, double height, int age, String condition, TreeAttributes attributes) {
-        super(id, postalCode, height, age, condition);
+    public Bouleau(int id,String type, String postalCode, double height, int age,String season, String condition, TreeAttributes attributes) {
+        super(id, type, postalCode, height, age, season, condition); // Exemple : type "Bouleau" et saison "Unknown"
         this.attributes = attributes;
     }
+    
 
     /**
      * Simule la perte de l'écorce du bouleau.

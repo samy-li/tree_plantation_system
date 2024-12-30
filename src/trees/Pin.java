@@ -23,9 +23,11 @@ public class Pin extends Tree implements ArbreBriseVent, ArbreOrnamental  {
      */
     public Pin(
         int id,
+        String type,
         String postalCode,
         double height,
         int age,
+        String season, 
         String condition,
         int coneCount,
         String couleurFeuillage,
@@ -35,7 +37,10 @@ public class Pin extends Tree implements ArbreBriseVent, ArbreOrnamental  {
         boolean croissanceRapide,
         boolean priveeAnnéeEntiere
     ) {
-        super(id,postalCode, height, age, condition);
+        
+        super(id,type, postalCode, height, age, season, condition);
+        
+        
         this.coneCount = coneCount;
         this.couleurFeuillage = couleurFeuillage;
         this.formeArbre = formeArbre;
