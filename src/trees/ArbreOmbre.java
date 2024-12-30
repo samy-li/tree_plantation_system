@@ -1,3 +1,4 @@
+package trees;
 interface ArbreOmbre {
     double obtenirTailleCanopée(); 
     String obtenirDensiteFeuille(); 
