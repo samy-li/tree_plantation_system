@@ -20,9 +20,9 @@ public class ErableJaponais extends Tree implements ArbreOrnamental, ArbreSculpt
     private boolean isSuitableForArtisticPruning; // Adapté à la taille artistique
 
 
-    public ErableJaponais(int id, String postalCode, double height, int age, String condition, String leafColor, 
+    public ErableJaponais(int id, String type,String postalCode, double height, int age,String season,String condition, String leafColor, 
     String treeShape, String barkTexture, String growthMode, boolean isSuitableForArtisticPruning) {
-super(id, postalCode, height, age, condition);
+super(id, type,postalCode, height, age,season, condition);
 this.leafColor = leafColor;
 this.treeShape = treeShape;
 this.barkTexture = barkTexture;
