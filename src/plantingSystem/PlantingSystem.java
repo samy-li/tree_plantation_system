@@ -39,7 +39,7 @@ public class PlantingSystem {
         this.teams = dataset.getTeams();
         User currentUser = null;
         DataManager dataManager = new DataManager(dataset,
-                new TeamDataManager(dataset.getTeams()), new TreeDataManager(dataset.getTrees()), new MemberDataManager(dataset.getMembers()));
+                new TeamDataManager(dataset.getTeams()), new TreeDataManager(dataset.getTrees()), new MemberDataManager(dataset.getMembers()), new OrganizationDataManager(dataset.getOrganizations()));
         this.volunteerPlantingSystem = new VolunteerPlantingSystem(new UserTaskManager(
                 new UserInputManager(this.scanner),
                 dataset, dataManager), currentUser);
