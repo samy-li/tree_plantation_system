@@ -26,14 +26,14 @@ public class Chene extends Tree implements ArbreOmbre, ArbreSculptural {
      * @param leavesPerBranch Le nombre de feuilles par branche.
      */
 
-     public Chene(int id, String postalCode, double height, int age, String condition, boolean producesAcorns,
+     public Chene(int id,String type, String postalCode, double height, int age,String season, String condition, boolean producesAcorns,
      double tailleCanopée, String densiteFeuille, boolean ombreDensifiee, boolean adapteAuxZonesUrbaines,
      String typeSystemeRacinaire, String formeArbre, String textureEcaille, String modeCroissance,
      boolean adaptePourLaTailleArtistique) {
-// Appel du constructeur de la classe parent (Tree)
-super(id, "Chêne", postalCode, height, age, "Automne", condition);
 
-// Initialisation des attributs spécifiques à Chene
+super(id, type, postalCode, height, age, season, condition);
+
+
 this.producesAcorns = producesAcorns;
 this.tailleCanopée = tailleCanopée;
 this.densiteFeuille = densiteFeuille;
