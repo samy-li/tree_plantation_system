@@ -1,4 +1,4 @@
-
+package trees;
 /**
  * Classe représentant un Chêne.
  */
