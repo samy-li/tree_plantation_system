@@ -24,10 +24,10 @@ public class Manguier extends Tree implements ArbreAFleurs, ArbreOrnamental  {
          * @param condition L'état actuel du manguier 
          * @param fruitSize La taille moyenne des mangues produites en grammes.
          */
-        public Manguier(int id, String postalCode, double height, int age, String condition, double fruitSize,
+        public Manguier(int id,String type, String postalCode, double height, int age, String season,String condition, double fruitSize,
         String leafColor, String treeShape, String flowerType, String flowerColor,
         String flowerShape, String flowerFragrance, int floweringPeriod) {
-super(id,  postalCode, height, age, condition);
+super(id, type, postalCode, height, age,season, condition);
 
 if (fruitSize < 0) {
 throw new IllegalArgumentException("La taille des fruits doit être positive.");
