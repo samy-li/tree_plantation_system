@@ -14,10 +14,16 @@ public class DataManager {
     private TreeDataManager treeDataManager;
     private DataSet dataset;
     private TeamDataManager teamDataManager;
-    public DataManager(DataSet dataSet, TeamDataManager teamDataManager, TreeDataManager treeDataManager) {
+    private MemberDataManager memberDataManager;
+    private OrganizationDataManager organizationDataManager;
+    public DataManager(DataSet dataSet, TeamDataManager teamDataManager, TreeDataManager treeDataManager,
+                       MemberDataManager memberDataManager,
+                       OrganizationDataManager organizationDataManager) {
         this.dataset = dataSet;
         this.teamDataManager = teamDataManager;
         this.treeDataManager = treeDataManager;
+        this.memberDataManager = memberDataManager;
+        this.organizationDataManager = organizationDataManager;
     }
     public static Member getMemberById(int id, ArrayList<Member> members) {
         for (Member member : members) {
@@ -170,4 +176,17 @@ public class DataManager {
 public TreeDataManager getTreeDataManager() {
         return treeDataManager;
 }
+
+    public MemberDataManager getMemberDataManager() {
+        return memberDataManager;
+    }
+
+    public OrganizationDataManager getOrganizationDataManager() {
+        return organizationDataManager;
+    }
+
+    public TeamDataManager getTeamDataManager() {
+
+        return teamDataManager;
+    }
 }
