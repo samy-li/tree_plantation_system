@@ -14,10 +14,16 @@ public class DataManager {
     private TreeDataManager treeDataManager;
     private DataSet dataset;
     private TeamDataManager teamDataManager;
-    public DataManager(DataSet dataSet, TeamDataManager teamDataManager, TreeDataManager treeDataManager) {
+    private MemberDataManager memberDataManager;
+    private OrganizationDataManager organizationDataManager;
+    public DataManager(DataSet dataSet, TeamDataManager teamDataManager, TreeDataManager treeDataManager,
+                       MemberDataManager memberDataManager,
+                       OrganizationDataManager organizationDataManager) {
         this.dataset = dataSet;
         this.teamDataManager = teamDataManager;
         this.treeDataManager = treeDataManager;
+        this.memberDataManager = memberDataManager;
+        this.organizationDataManager = organizationDataManager;
     }
     public static Member getMemberById(int id, ArrayList<Member> members) {
         for (Member member : members) {
@@ -26,27 +32,6 @@ public class DataManager {
             }
         }
         return null;
-    }
-
-    public static Team getTeamById(int id, ArrayList<Team> teams) {
-        for (Team team : teams) {
-            if (team.getId() == id) {
-                return team;
-            }
-        }
-        return null;
-    }
-
-
-    public static ArrayList<Team> getTeamsWithMembers(ArrayList<Team> teams, ArrayList<Member> members) {
-        for (Team team : teams) {
-            for (Member member : members) {
-                if (member.getId() == team.getId()) {
-                    team.addMember(member);
-                }
-            }
-        }
-        return teams;
     }
 
 
@@ -100,16 +85,6 @@ public class DataManager {
             }
         }
         return null;
-    }
-
-    public static Organization getOrganizationById(int orgId, ArrayList<Organization> organisations) {
-        for(Organization org:organisations){
-            if(org.getId() == orgId) {
-                return org;
-            }
-        }
-        return null;
-
     }
 
 
@@ -170,4 +145,17 @@ public class DataManager {
 public TreeDataManager getTreeDataManager() {
         return treeDataManager;
 }
+
+    public MemberDataManager getMemberDataManager() {
+        return memberDataManager;
+    }
+
+    public OrganizationDataManager getOrganizationDataManager() {
+        return organizationDataManager;
+    }
+
+    public TeamDataManager getTeamDataManager() {
+
+        return teamDataManager;
+    }
 }
