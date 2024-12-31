@@ -31,7 +31,6 @@ public class UserInputManager {
         return id;  // Retourner l'ID valide
     }
     public int readTreeInput(){
-        boolean validInput = false;
         int id = -1;
         try {
             System.out.println("Saisissez l'ID de l'arbre: ");
@@ -40,8 +39,6 @@ public class UserInputManager {
             // Vérification si l'ID est positif
             if (id < 0) {
                 System.out.println("L'ID doit être un nombre positif.");
-            } else {
-                validInput = true;
             }
         } catch (InputMismatchException e) {
             System.out.println("Veuillez entrer un ID valide (un nombre entier).");
@@ -61,7 +58,6 @@ public class UserInputManager {
             if (id < 0) {
                 System.out.println("L'ID doit être un nombre positif.");
             } else {
-                validInput = true;
             }
         } catch (InputMismatchException e) {
             System.out.println("Veuillez entrer un ID valide (un nombre entier).");
@@ -71,17 +67,15 @@ public class UserInputManager {
     }
 
     public int readTaskInput() {
-        boolean validInput = false;
+
         int id = -1;
         try {
             System.out.println("Saisissez l'ID de la tâche: ");
             id = this.scanner.nextInt();
 
-            if (id < 0) {
+            if (id < 0)
                 System.out.println("L'ID doit être un nombre positif.");
-            } else {
-                validInput = true;
-            }
+
         } catch (InputMismatchException e) {
             System.out.println("Veuillez entrer un ID valide (un nombre entier).");
             this.scanner.nextLine();
@@ -90,17 +84,14 @@ public class UserInputManager {
     }
 
     public int readMemberInput() {
-        boolean validInput = false;
         int id = -1;
         try {
             System.out.println("Saisissez l'ID du membre: ");
             id = this.scanner.nextInt();
 
-            if (id < 0) {
+            if (id < 0)
                 System.out.println("L'ID doit être un nombre positif.");
-            } else {
-                validInput = true;
-            }
+
         } catch (InputMismatchException e) {
             System.out.println("Veuillez entrer un ID valide (un nombre entier).");
             this.scanner.nextLine();
@@ -109,7 +100,6 @@ public class UserInputManager {
     }
 
     public String readPostalCodeInput() {
-        boolean validInput = false;
         String code = null;
         try {
             System.out.println("Saisissez l'ID du membre: ");
