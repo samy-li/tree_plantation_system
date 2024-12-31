@@ -90,7 +90,7 @@ public class UserTaskManager implements UserRole, PlantingService {
 
                     int choix = scanner.nextInt();
 
-                    TreeState etat = null;
+                    TreeState etat;
 
                     switch (choix) {
                         case 1:
