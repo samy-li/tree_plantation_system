@@ -37,7 +37,12 @@ private String formeArbre; // Forme générale de l'arbre
         this.formeArbre = formeArbre;
         this.typeSystemeRacinaire = typeSystemeRacinaire; 
     }
-      /**
+
+    public Epicea(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Epicea", postalCode, height, age, season, etat);
+    }
+
+    /**
      * Simule la production de cônes.
      */
     public void produceCones(){

@@ -26,6 +26,10 @@ public class Cerisier extends Tree implements ArbreAFleurs, ArbreOrnamental {
         this.formeArbre = formeArbre;
     }
 
+    public Cerisier(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Cerisier",  postalCode, height, age, season, etat);
+    }
+
     public void diffuseParfum(){
         if (isFragrant) {
             System.out.println("Le cerisier " + getId() + " diffuse un doux parfum.");

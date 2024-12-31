@@ -39,7 +39,11 @@ public class Sapin extends Tree implements ArbreBriseVent, ArbreOrnamental {
     this.rootSystemType = rootSystemType; 
 }
 
-     /**
+    public Sapin(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Sapin", postalCode, height, age, season, etat);
+    }
+
+    /**
      * Simule l'utilisation du sapin pour les décorations de Noël.
      */
     public void decorateForHolidays(){

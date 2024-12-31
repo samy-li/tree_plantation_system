@@ -36,7 +36,12 @@ this.denseShade = denseShade;
 this.urbanAdaptation = urbanAdaptation;
 this.rootSystemType = rootSystemType;
 }
-     /**
+
+    public Orme(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Orme", postalCode, height, age, season, etat);
+    }
+
+    /**
      * Simule la couverture d'ombre par l'orme.
      */
     public void provideShade(){

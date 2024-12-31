@@ -53,7 +53,12 @@ this.formeFleur = formeFleur;
 this.parfumFleur = parfumFleur;
 this.periodeFloraison = periodeFloraison;
 }
-     /**
+
+    public Erable(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Erable", postalCode, height, age, season, etat);
+    }
+
+    /**
      * Simule la production de sève.
      */
     public void produceSap(){

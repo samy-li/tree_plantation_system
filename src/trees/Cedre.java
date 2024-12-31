@@ -46,8 +46,12 @@ public class Cedre extends Tree implements ArbreBriseVent, ArbreOrnamental  {
         this.croissanceRapide = croissanceRapide;
         this.priveeAnnéeEntiere = priveeAnnéeEntiere;
     }
-    
-     /**
+
+    public Cedre(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, postalCode, height, age, season);
+    }
+
+    /**
      * Décrit l'arôme du bois du cèdre.
      */
     public void describeAroma(){

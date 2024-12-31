@@ -29,6 +29,11 @@ this.barkTexture = barkTexture;
 this.growthMode = growthMode;
 this.isSuitableForArtisticPruning = isSuitableForArtisticPruning;
 }
+
+     public ErableJaponais(int id, String postalCode, double height, int age, String season, String etat) {
+         super(id, "ErableJaponais", postalCode, height, age, season, etat);
+     }
+
      /**
      * Affiche la couleur des feuilles de l'érable japonais.
      */

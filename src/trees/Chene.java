@@ -46,7 +46,11 @@ this.modeCroissance = modeCroissance;
 this.adaptePourLaTailleArtistique = adaptePourLaTailleArtistique;
 }
 
- /**
+    public Chene(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Chene", postalCode, height, age, season, etat);
+    }
+
+    /**
      * Simule la production de glands.
      */
 public void produceAcorns(){

@@ -7,7 +7,11 @@ public class Bouleau extends Tree implements ArbreOrnamental, ArbreOmbre {
         super(id, type, postalCode, height, age, season, condition); // Exemple : type "Bouleau" et saison "Unknown"
         this.attributes = attributes;
     }
-    
+
+    public Bouleau(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Bouleau", postalCode, height, age, season, etat);
+    }
+
 
     /**
      * Simule la perte de l'écorce du bouleau.
