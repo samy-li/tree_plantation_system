@@ -38,10 +38,12 @@ public class TaskManager {
 
     public void updateOutdatedTasks() {
         for (Task task : tasks) {
-            if (task.getDueDate().isBefore(ChronoLocalDate.from(Instant.from(LocalDate.now())))) {
+            if (task.getDueDate() != null && task.getDueDate().isBefore(LocalDate.now())) {
                 task.markAsOutdated();
                 toTreat.add(task);
                 System.out.println("Tâche périmée ajoutée : " + task);
+            } else if (task.getDueDate() == null) {
+                System.out.println("La tâche " + task.getTaskName() + " avec l'ID: " + task.getTaskId() +" n'a pas de date d'échéance définie.");
             }
         }
     }
