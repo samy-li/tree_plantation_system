@@ -18,11 +18,8 @@ public class OrganizationAdminPlantingSystem {
     }
 
     public void startSystem() {
-        System.out.println("\n--- Système de Plantation d'Arbres ---");
-        System.out.println("1. Afficher les tâches d'une organisation");
-        System.out.println("2. Afficher les tâches à réaliser d'une organisation");
-        System.out.println("3. Afficher les tâches finalisées d'une organisation");
-        int option = scanner.nextInt();
+    
+        int option = getOption(scanner);
         scanner.nextLine();
         switch (option) {
             case 1:
@@ -53,6 +50,8 @@ public class OrganizationAdminPlantingSystem {
             case 10:
                 taskManager.ajouterArbre();
                 break;
+            case 11:
+                taskManager.afficherCaracterArbres();
 
             default:
                 System.out.println("Option invalide. Veuillez réessayer.");
@@ -71,6 +70,7 @@ public class OrganizationAdminPlantingSystem {
         System.out.println("8. Afficher les tâches finalisées d'une organisation");
         System.out.println("9. Planter un arbre");
         System.out.println("10. Ajouter un arbre au système");
+        System.out.println("11. Afficher les caractéristiques des arbres");
 
         option = scanner.nextInt();
         scanner.nextLine();
