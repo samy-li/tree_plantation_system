@@ -108,7 +108,7 @@ public static Tree createTree(String type, int id, String postalCode, double hei
                 return new Birch(id, postalCode, height, age, season, etat);
             case "Elm":
                 return new Elm(id, postalCode, height, age, season, etat);
-            case "Pin":
+            case "Pine":
                 return new Pin(id, postalCode, height, age, season, etat);
             case "Cedar":
                 return new Cedar(id, postalCode, height, age, season, etat);
@@ -118,6 +118,10 @@ public static Tree createTree(String type, int id, String postalCode, double hei
                 return new Fir(id, postalCode, height, age, season, etat);
             case "JapaneseMaple":
                 return new JapaneseMaple(id, postalCode, height, age, season, etat);
+            case "Dogwood":
+                return new Dogwood(id, postalCode, height, age, season, etat);
+            case "Jacaranda":
+                return new Jacaranda(id, postalCode, height, age, season, etat);
 
             default:
                 System.out.println("Type d'arbre inconnu: " + type);
