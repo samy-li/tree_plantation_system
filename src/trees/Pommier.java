@@ -49,8 +49,12 @@ public class Pommier extends Tree implements ArbreAFleurs, ArbreOrnamental, Arbr
     this.typeSystemeRacinaire = typeSystemeRacinaire;
 }
 
+    public Pommier(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Pommier", postalCode, height, age, season, etat);
+    }
 
-   /**
+
+    /**
      * Simule la récolte des fruits.
      */
     public void harvestFruits() {

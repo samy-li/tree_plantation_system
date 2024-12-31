@@ -24,6 +24,11 @@ public class Mango extends Tree {
             }
             this.fruitSize = fruitSize;
         }
+
+    public Mango(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Mango",postalCode, height, age, season, etat );
+    }
+
     /**
          * Définit une nouvelle taille moyenne pour les mangues.
          *

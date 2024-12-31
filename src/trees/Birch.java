@@ -8,7 +8,12 @@ public class Birch extends Tree{
         super(id, "Bouleau", postalCode, height, age, "Hiver", condition);
         
     }
-     /**
+
+    public Birch(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Birch", postalCode, height, age, season, etat);
+    }
+
+    /**
      * Simule la perte de l'écorce du bouleau.
      */
     public void shedBark() {

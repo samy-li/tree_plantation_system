@@ -39,6 +39,10 @@ this.foliageColor = foliageColor;
 this.treeShape = treeShape;
 }
 
+    public Orange(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Orange",  postalCode, height, age, season, etat);
+    }
+
     /**
      * Simule la récolte des oranges.
      */

@@ -22,7 +22,12 @@ public class Maple extends Tree {
             super(id, "Érable", postalCode, height, age, "Printemps", condition);
             this.producesSap = producesSap;
     }
-     /**
+
+    public Maple(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Maple", postalCode, height, age, season, etat);
+    }
+
+    /**
      * Simule la production de sève.
      */
     public void produceSap(){

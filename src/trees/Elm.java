@@ -22,7 +22,13 @@ public class Elm extends Tree {
         this.shadeCoverage = shadeCoverage;
         this.leafSize = leafSize;
     }
-     /**
+
+    public Elm(int id, String postalCode, double height, int age, String season, String etat) {
+
+        super(id, "Elm", postalCode, height, age, season, etat);
+    }
+
+    /**
      * Simule la couverture d'ombre par l'orme.
      */
     public void provideShade(){

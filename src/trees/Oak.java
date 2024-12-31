@@ -20,7 +20,12 @@ public class Oak extends Tree{
         super(id, "Chêne", postalCode, height, age, "Automne", condition);
         this.producesAcorns = producesAcorns;
 }
- /**
+
+    public Oak(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Oak", postalCode, height, age, season, etat);
+    }
+
+    /**
      * Simule la production de glands.
      */
 public void produceAcorns(){

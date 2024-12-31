@@ -21,7 +21,12 @@ public class Spruce extends Tree {
         super(id, "Épicéa", postalCode, height, age, "Hiver", condition);
         this.coneProduction = coneProduction;
     }
-      /**
+
+    public Spruce(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Spruce", postalCode, height, age, season, etat);
+    }
+
+    /**
      * Simule la production de cônes.
      */
     public void produceCones(){

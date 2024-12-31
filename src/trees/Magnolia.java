@@ -45,8 +45,12 @@ public class Magnolia extends Tree implements ArbreAFleurs, ArbreOrnamental, Arb
         this.artisticPruning = artisticPruning;
     }
 
+    public Magnolia(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id,"Magnolia", postalCode, height,age, season, etat );
+    }
 
-     /**
+
+    /**
      * Simule la floraison du magnolia.
      */
     public void bloom(){

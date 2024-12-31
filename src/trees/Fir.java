@@ -22,7 +22,12 @@ public class Fir extends Tree {
         this.usedForHolidays = usedForHolidays;
         this.needleLength = needleLength;
     }
-     /**
+
+    public Fir(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Fir", postalCode, height, age, season, etat);
+    }
+
+    /**
      * Simule l'utilisation du sapin pour les décorations de Noël.
      */
     public void decorateForHolidays(){

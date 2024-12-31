@@ -50,7 +50,11 @@ public class Pin extends Tree implements ArbreBriseVent, ArbreOrnamental  {
         this.priveeAnnéeEntiere = priveeAnnéeEntiere;
     }
 
-    
+    public Pin(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Pin", postalCode, height, age, season, etat);
+    }
+
+
     /**
      * Simule la chute des pommes de pin.
      */
