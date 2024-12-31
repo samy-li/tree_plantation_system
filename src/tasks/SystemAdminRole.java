@@ -19,5 +19,5 @@ public interface SystemAdminRole {
 
     void affichageOrganisations();
 
-    void afficherTachesParZone();
+    void mettreAjourTaches();
 }
