@@ -27,15 +27,16 @@ public class TreePlanter {
         int memberId = userInputManager.readMemberInput();
         Member member = dataManager.getMemberDataManager().getMemberById(memberId);
         if(member != null) {
-            member.getPlantedTrees().add(tree);
-            dataSet.getTrees().removeIf(t -> t.getId() == tree.getId());
-            dataSet.addAPlantedTree(tree);
+            if(tree.getId() != dataManager.getTreeDataManager().getPlantedTree(id).getId()){
+                member.getPlantedTrees().add(tree);
+                dataSet.addAPlantedTree(tree);
+                System.out.println("L'arbre: " + tree.getType() + " avec l'ID:" + tree.getId() +" a été planté avec succés!");
+            }else{
+                System.out.println("Cet arbre a déjà été planté");
+            }
 
         }else{
             System.out.println("Aucun membre avec cet ID.");
         }
-        System.out.println("L'arbre: " + tree.getType() + " avec l'ID:" + tree.getId() +" a été planté avec succés!");
-
-
     }
 }
