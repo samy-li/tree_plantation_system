@@ -1,5 +1,5 @@
 package trees;
-interface ArbreOmbre {
+public interface ArbreOmbre {
     double obtenirTailleCanopée(); 
     String obtenirDensiteFeuille(); 
     boolean fournitOmbreDensifiee(); 

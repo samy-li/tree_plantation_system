@@ -1,5 +1,5 @@
 package trees;
-interface ArbreBriseVent {
+public interface ArbreBriseVent {
     String obtenirDensiteCanopée(); 
     double obtenirHauteur(); 
     String obtenirTypeSystemeRacinaire(); 

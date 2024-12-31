@@ -1,5 +1,5 @@
 package trees;
-interface ArbreSculptural {
+public interface ArbreSculptural {
     String obtenirFormeArbre(); 
     String obtenirTextureEcaille(); 
     String obtenirModeCroissance(); 
