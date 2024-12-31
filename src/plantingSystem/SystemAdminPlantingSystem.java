@@ -72,6 +72,9 @@ public class SystemAdminPlantingSystem {
                 taskManager.afficherCaracterArbres();
                 break;
             case 18:
+                taskManager.mettreAjourTaches();
+                break;
+            case 19:
                 plantingSystem.stopSystem();
                 System.out.println("Fermeture du système.");
                 break;
@@ -102,7 +105,8 @@ public class SystemAdminPlantingSystem {
         System.out.println("15. Ajouter un arbre au système");
         System.out.println("16. Planter un arbre");
         System.out.println("17. Afficher les caractéristiques des arbres");
-        System.out.println("18. Quitter");
+        System.out.println("18. Mettre à jour les tâches");
+        System.out.println("19. Quitter");
         System.out.print("Sélectionnez une option : ");
         option = scanner.nextInt();
         scanner.nextLine();
