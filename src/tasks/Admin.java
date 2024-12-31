@@ -7,7 +7,7 @@ import users.Member;
 
 import java.util.ArrayList;
 
-public class Admin implements AdminRole{
+public class Admin implements AdminRole, PlantingService{
     private UserInputManager userInputManager;
     private DataManager dataManager;
     private DataSet dataSet;
@@ -128,11 +128,23 @@ public class Admin implements AdminRole{
         }
     }
 
+    @Override
+    public void ajouterArbre() {
+
+    }
+
     protected UserInputManager getUserInputManager() {
         return userInputManager;
     }
 
     protected DataManager getDataManager() {
         return dataManager;
+    }
+
+    @Override
+    public void plantTree() {
+        TreePlanter treePlanter = new TreePlanter(userInputManager, dataManager, dataSet);
+        treePlanter.planTree();
+
     }
 }

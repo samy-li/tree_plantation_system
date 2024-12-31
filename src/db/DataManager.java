@@ -16,76 +16,19 @@ public class DataManager {
     private TeamDataManager teamDataManager;
     private MemberDataManager memberDataManager;
     private OrganizationDataManager organizationDataManager;
+    private TaskDataManager taskDataManager;
     public DataManager(DataSet dataSet, TeamDataManager teamDataManager, TreeDataManager treeDataManager,
                        MemberDataManager memberDataManager,
-                       OrganizationDataManager organizationDataManager) {
+                       OrganizationDataManager organizationDataManager,
+                       TaskDataManager taskDataManager) {
         this.dataset = dataSet;
         this.teamDataManager = teamDataManager;
         this.treeDataManager = treeDataManager;
         this.memberDataManager = memberDataManager;
         this.organizationDataManager = organizationDataManager;
-    }
-    public static Member getMemberById(int id, ArrayList<Member> members) {
-        for (Member member : members) {
-            if (member.getId() == id) {
-                return member;
-            }
-        }
-        return null;
+        this.taskDataManager = taskDataManager;
     }
 
-
-    public ArrayList<Employee> getEmployees(ArrayList<Member> members, ArrayList<Task> tasks) {
-        ArrayList<Employee> employees = new ArrayList<>();
-
-        for (Member member : members) {
-
-            ArrayList<Task> taskList = new ArrayList<>();
-            if(!member.getRole().equalsIgnoreCase("volunteer")) {
-                //System.out.println(member.getRole());
-
-                for (Task task : tasks) {
-                    //System.out.println(task.getTreeId());
-                    if(task.getPersonId() == member.getId()) {
-                        taskList.add(task);
-
-                    }
-                }
-                employees.add(new Employee(member.getId(),member.getName(), member.getRole(), taskList));
-            }
-        }
-        return employees;
-    }
-
-    public static ArrayList<Volunteer> getVolunteers(ArrayList<Member> members, ArrayList<Task> tasks) {
-        ArrayList<Volunteer> volunteers = new ArrayList<>();
-
-        for (Member member : members) {
-
-            ArrayList<Task> taskList = new ArrayList<>();
-            if(member.getRole().equalsIgnoreCase("volunteer")) {
-                //System.out.println(member.getRole());
-
-                for (Task task : tasks) {
-                    //System.out.println(task.getTreeId());
-                    if(task.getPersonId() == member.getId()) {
-                        taskList.add(task);
-
-                    }
-                }
-                volunteers.add(new Volunteer(member.getId(),member.getName(), member.getRole(), taskList));
-            }
-        }
-        return volunteers;
-    }
-    public static Task getTaskById(int id, ArrayList<Task> tasks) {
-        for (Task task : tasks) {
-            if(task.getTaskId() == id) {
-                return task;
-            }
-        }
-        return null;
-    }
 
 
     public static ArrayList<Tree> getTreesWithTask(ArrayList<Task> tasks, ArrayList<Tree> trees) {
@@ -157,5 +100,10 @@ public TreeDataManager getTreeDataManager() {
     public TeamDataManager getTeamDataManager() {
 
         return teamDataManager;
+    }
+
+    public TaskDataManager getTaskDataManager() {
+        return taskDataManager;
+
     }
 }

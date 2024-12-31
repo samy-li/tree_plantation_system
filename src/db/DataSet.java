@@ -1,6 +1,7 @@
 package db;
 
 import organization.Organization;
+import tasks.PlantingService;
 import tasks.Task;
 import trees.Tree;
 import users.Member;
@@ -16,6 +17,7 @@ public class DataSet {
     private ArrayList<Organization> organizations;
     private ArrayList<User> users;
     private ArrayList<Member> members;
+    private ArrayList<Tree> plantedTrees;
 
     public DataSet() {
         tasks = new ArrayList<>();
@@ -24,6 +26,7 @@ public class DataSet {
         organizations = new ArrayList<>();
         users = new ArrayList<>();
         members = new ArrayList<>();
+        plantedTrees = new ArrayList<>();
     }
 
 
@@ -73,5 +76,11 @@ public class DataSet {
 
     public void setMembers(ArrayList<Member> members) {
         this.members = members;
+    }
+    public ArrayList<Tree> getPlantedTrees() {
+        return this.plantedTrees;
+    }
+    public void addAPlantedTree(Tree tree) {
+        plantedTrees.add(tree);
     }
 }

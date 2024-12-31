@@ -139,11 +139,12 @@ public class Database implements Loadable {
             String attrDate = data[5].trim();
             String endDate = data[6].trim();
             String taskState = data[7].trim();
-            String description = data[8].trim();
-            double taskDuration = 0.0;
-            String comment = data[10].trim();
+            String priority = data[8].trim();
+            String description = data[9].trim();
+            double taskDuration = Double.parseDouble(data[10].trim());
+            String comment = data[11].trim();
             Task task = new Task(taskId, treeId, personId,taskType, taskName,
-                    attrDate, endDate, taskState, description,
+                    attrDate, endDate, taskState, priority, description,
                     taskDuration, comment);
 
             tasks.add(task);

@@ -1,29 +1,28 @@
 import authentication.Authentication;
-import db.DataManager;
-import db.DataSet;
-import db.Database;
+import db.*;
 import organization.Organization;
-import plantingSystem.PlantingSystem;
-import tasks.Task;
+import plantingSystem.*;
+import tasks.*;
 import trees.Tree;
 import users.Member;
 import users.Team;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args){
         Database db = new Database();
         System.out.println("Chargement des organisations...");
-        ArrayList<Organization> organizations = db.loadOrganizationsFromCSV("organization.csv");
+        ArrayList<Organization> organizations = db.loadOrganizationsFromCSV("D:\\MGL7010\\projet 3\\mgl7010-projet3\\src\\db\\organization.csv");
         System.out.println("Chargement des membres...");
-        ArrayList<Member> members = db.loadMembersFromCSV("person.csv");
+        ArrayList<Member> members = db.loadMembersFromCSV("D:\\MGL7010\\projet 3\\mgl7010-projet3\\src\\db\\person.csv");
         System.out.println("Chargement des tâches...");
-        ArrayList<Task> tasks = db.loadTasksFromCSV("tache.csv");
+        ArrayList<Task> tasks = db.loadTasksFromCSV("D:\\MGL7010\\projet 3\\mgl7010-projet3\\src\\db\\tache.csv");
         System.out.println("Chargement des arbres...");
-        ArrayList<Tree> trees = db.loadTreesFromCSV("tree.csv");
+        ArrayList<Tree> trees = db.loadTreesFromCSV("D:\\MGL7010\\projet 3\\mgl7010-projet3\\src\\db\\tree.csv");
         System.out.println("Chargement des équipes...");
-        ArrayList<Team> teams = db.loadTeamsFromCSV("team.csv");
+        ArrayList<Team> teams = db.loadTeamsFromCSV("D:\\MGL7010\\projet 3\\mgl7010-projet3\\src\\db\\team.csv");
 
 
 
@@ -49,6 +48,19 @@ public class Main {
         auth.login();
 
         PlantingSystem system = new PlantingSystem(dataSet);
+        UserInputManager userInputManager = new UserInputManager(new Scanner(System.in));
+        DataManager dataManager = new DataManager(dataSet,
+                new TeamDataManager(dataSet.getTeams()),
+                new TreeDataManager(dataSet.getTrees()),
+                new MemberDataManager(dataSet.getMembers()),
+                new OrganizationDataManager(dataSet.getOrganizations()),
+                new TaskDataManager(dataSet.getTasks()));
+
+        system.setOrganizationAdminPlantingSystem(new OrganizationAdminPlantingSystem(system,
+                new OrganizationAdminTaskManager(dataManager,userInputManager, dataSet)));
+        system.setUserPlantingSystem(new UserPlantingSystem(new UserTaskManager(userInputManager, dataSet, dataManager), auth.getCurrentUser()));
+        system.setTeamAdminPlantingSystem(new TeamAdminPlantingSystem(system, new TeamAdminTaskManager(dataManager, userInputManager, dataSet)));
+        system.setSystemAdminPlantingSystem(new SystemAdminPlantingSystem(system, new SystemAdminTaskManager(userInputManager, dataSet, dataManager)));
         if(auth.isUserAuthenticated())
             system.startSystem(auth.getCurrentUser());
 
