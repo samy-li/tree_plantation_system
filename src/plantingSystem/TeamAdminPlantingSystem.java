@@ -37,6 +37,13 @@ public class TeamAdminPlantingSystem {
             break;
         case 6:
             taskManager.ajouterArbre();
+            break;
+        case 7:
+            taskManager.afficherCaracterArbres();
+            break;
+        case 8:
+            plantingSystem.stopSystem();
+            break;
         default:
             System.out.println("Option invalide. Veuillez réessayer.");
     }}
@@ -49,6 +56,8 @@ public class TeamAdminPlantingSystem {
         System.out.println("4. Ajouter une équipe à une organisation");
         System.out.println("5. Planter un arbre");
         System.out.println("6. Ajouter un arbre au système");
+        System.out.println("7. Afficher les caractéristiques des arbres");
+        System.out.println("8. Quitter");
         option = scanner.nextInt();
         scanner.nextLine();
         return option;
