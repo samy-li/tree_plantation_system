@@ -8,10 +8,11 @@ import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Scanner;
 
-public class UserTaskManager implements UserRole {
+public class UserTaskManager implements UserRole, PlantingService {
     private DataManager dataManager;
     private UserInputManager userInputManager;
     private DataSet dataset;
+
     public enum TreeState {
         EXCELLENT("excellent"),
         BON("bon"),
@@ -141,7 +142,7 @@ public class UserTaskManager implements UserRole {
                                     taskCount++;
                                     System.out.println("ID: " + task.getTaskId() + " Nom de la tâche: " + task.getTaskName());
                                     int taskId = userInputManager.readTaskInput();
-                                    Task taskToDo = DataManager.getTaskById(taskId,dataset.getTasks());
+                                    Task taskToDo = dataManager.getTaskDataManager().getTaskById(taskId);
                                     if(taskToDo!=null){
                                         taskToDo.setTaskState("done");
 
@@ -163,7 +164,7 @@ public class UserTaskManager implements UserRole {
                                     taskCount++;
                                     System.out.println("ID: " + task.getTaskId() + " Nom de la tâche: " + task.getTaskName());
                                     int taskId = userInputManager.readTaskInput();
-                                    Task taskToDo = DataManager.getTaskById(taskId,dataset.getTasks());
+                                    Task taskToDo = dataManager.getTaskDataManager().getTaskById(taskId);
                                     if(taskToDo!=null){
                                         taskToDo.setTaskState("done");
 
@@ -178,7 +179,7 @@ public class UserTaskManager implements UserRole {
                         }
 
                     } else {
-                        System.out.println("Aucne tâche ne peut être effectuée pour cette arbre");
+                        System.out.println("Aucune tâche ne peut être effectuée pour cette arbre");
                     }
 
                 } else {
@@ -186,5 +187,11 @@ public class UserTaskManager implements UserRole {
                 }
 
             }
-        }
+    @Override
+    public void plantTree() {
+        TreePlanter treePlanter = new TreePlanter(userInputManager, dataManager, dataset);
+        treePlanter.planTree();
+
+    }
+}
 
