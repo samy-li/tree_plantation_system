@@ -1,10 +1,17 @@
 package trees;
 
+import db.DataSet;
+
 public class TreeFeatureManager {
+    private DataSet dataset;
+    public TreeFeatureManager(DataSet dataset) {
+        this.dataset = dataset;
+
+    }
 
 
     public void afficherCaracterArbres() {
-        for (Object arbre : dataset.getArbres()) {
+        for (Object arbre : dataset.getTrees()) {
             if (arbre instanceof ArbreAFleurs) {
                 ArbreAFleurs arbreFleurs = (ArbreAFleurs) arbre;
                 System.out.println("\nArbre avec Fleurs:");
@@ -45,5 +52,4 @@ public class TreeFeatureManager {
             }
         }
     }
-}
 }
