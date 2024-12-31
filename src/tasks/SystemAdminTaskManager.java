@@ -14,8 +14,10 @@ public class SystemAdminTaskManager extends Admin implements SystemAdminRole {
     private UserInputManager userInputManager;
     private DataManager dataManager;
     private DataSet dataSet;
-    public SystemAdminTaskManager(UserInputManager userInputManager, DataSet dataSet, DataManager dataManager) {
+    private TaskManager taskManager;
+    public SystemAdminTaskManager(UserInputManager userInputManager, DataSet dataSet, DataManager dataManager, TaskManager taskManager) {
         super(dataManager, userInputManager, dataSet);
+        this.taskManager = taskManager;
 
     }
 
@@ -209,5 +211,11 @@ public class SystemAdminTaskManager extends Admin implements SystemAdminRole {
             System.out.println("Nombre d'arbres surveillés : " + treesMonitored);
 
         }
+    }
+
+    @Override
+    public void mettreAjourTaches() {
+        this.taskManager.updatingTasks();
+
     }
 }
