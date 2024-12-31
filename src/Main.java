@@ -58,7 +58,7 @@ public class Main {
 
         system.setOrganizationAdminPlantingSystem(new OrganizationAdminPlantingSystem(system,
                 new OrganizationAdminTaskManager(dataManager,userInputManager, dataSet)));
-        system.setVolunteerPlantingSystem(new VolunteerPlantingSystem(new UserTaskManager(userInputManager, dataSet, dataManager), auth.getCurrentUser()));
+        system.setUserPlantingSystem(new UserPlantingSystem(new UserTaskManager(userInputManager, dataSet, dataManager), auth.getCurrentUser()));
         system.setTeamAdminPlantingSystem(new TeamAdminPlantingSystem(system, new TeamAdminTaskManager(dataManager, userInputManager, dataSet)));
         system.setSystemAdminPlantingSystem(new SystemAdminPlantingSystem(system, new SystemAdminTaskManager(userInputManager, dataSet, dataManager)));
         if(auth.isUserAuthenticated())

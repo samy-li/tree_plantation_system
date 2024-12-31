@@ -74,7 +74,7 @@ public class PlantingSystem {
         this.organizations = organizations;
     }
 
-    public void setVolunteerPlantingSystem(UserPlantingSystem userPlantingSystem) {
+    public void setUserPlantingSystem(UserPlantingSystem userPlantingSystem) {
         this.userPlantingSystem = userPlantingSystem;
     }
 
