@@ -46,26 +46,27 @@ public class Main {
 
         Authentication auth = new Authentication();
         auth.login();
+        if(auth.getCurrentUser() != null) {
 
-        PlantingSystem system = new PlantingSystem(dataSet);
-        UserInputManager userInputManager = new UserInputManager(new Scanner(System.in));
-        DataManager dataManager = new DataManager(dataSet,
-                new TeamDataManager(dataSet.getTeams()),
-                new TreeDataManager(dataSet),
-                new MemberDataManager(dataSet.getMembers()),
-                new OrganizationDataManager(dataSet.getOrganizations()),
-                new TaskDataManager(dataSet.getTasks()));
+            PlantingSystem system = new PlantingSystem(dataSet);
+            UserInputManager userInputManager = new UserInputManager(new Scanner(System.in));
+            DataManager dataManager = new DataManager(dataSet,
+                    new TeamDataManager(dataSet.getTeams()),
+                    new TreeDataManager(dataSet),
+                    new MemberDataManager(dataSet.getMembers()),
+                    new OrganizationDataManager(dataSet.getOrganizations()),
+                    new TaskDataManager(dataSet.getTasks()));
 
-        system.setOrganizationAdminPlantingSystem(new OrganizationAdminPlantingSystem(system,
-                new OrganizationAdminTaskManager(dataManager,userInputManager, dataSet)));
-        system.setUserPlantingSystem(new UserPlantingSystem(new UserTaskManager(userInputManager, dataSet, dataManager), auth.getCurrentUser()));
-        system.setTeamAdminPlantingSystem(new TeamAdminPlantingSystem(system, new TeamAdminTaskManager(dataManager, userInputManager, dataSet)));
-        system.setSystemAdminPlantingSystem(new SystemAdminPlantingSystem(system, new SystemAdminTaskManager(userInputManager, dataSet, dataManager)));
-        if(auth.isUserAuthenticated())
+            system.setOrganizationAdminPlantingSystem(new OrganizationAdminPlantingSystem(system,
+                    new OrganizationAdminTaskManager(dataManager, userInputManager, dataSet)));
+            system.setUserPlantingSystem(new UserPlantingSystem(new UserTaskManager(userInputManager, dataSet, dataManager), auth.getCurrentUser()));
+            system.setTeamAdminPlantingSystem(new TeamAdminPlantingSystem(system, new TeamAdminTaskManager(dataManager, userInputManager, dataSet)));
+            system.setSystemAdminPlantingSystem(new SystemAdminPlantingSystem(system, new SystemAdminTaskManager(userInputManager, dataSet, dataManager)));
+
             system.startSystem(auth.getCurrentUser());
 
 
-
+        }
 
     }
 }
