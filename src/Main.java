@@ -51,7 +51,7 @@ public class Main {
         UserInputManager userInputManager = new UserInputManager(new Scanner(System.in));
         DataManager dataManager = new DataManager(dataSet,
                 new TeamDataManager(dataSet.getTeams()),
-                new TreeDataManager(dataSet.getTrees()),
+                new TreeDataManager(dataSet),
                 new MemberDataManager(dataSet.getMembers()),
                 new OrganizationDataManager(dataSet.getOrganizations()),
                 new TaskDataManager(dataSet.getTasks()));
