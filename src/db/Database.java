@@ -2,7 +2,7 @@ package db;
 
 import organization.Organization;
 import tasks.Task;
-import trees.Tree;
+import trees.*;
 import users.Member;
 import users.Team;
 import users.User;
@@ -75,8 +75,10 @@ public class Database implements Loadable {
             String season = data[5].trim();
             String etat = data[6].trim();
 
-
-            trees.add(new Tree(id,type,postalCode, height, age, season,etat));
+            Tree newTree = createTree(type,id,postalCode, height, age, season,etat);
+            if(newTree != null) {
+                trees.add(newTree);
+            }
 
         }
 
@@ -86,6 +88,40 @@ public class Database implements Loadable {
     return trees;
 
 }
+public static Tree createTree(String type, int id, String postalCode, double height, int age, String season, String etat) {
+        switch (type) {
+            case "Cerisier":
+                return new Cherry(id, postalCode, height, age, season, etat);
+            case "Pommier":
+                return new Pommier(id, postalCode, height, age, season, etat);
+            case "Mango":
+                return new Mango(id, postalCode, height, age, season, etat);
+            case "Orange":
+                return new Orange(id, postalCode, height, age, season, etat);
+            case "Magnolia":
+                return new Magnolia(id, postalCode, height, age, season, etat);
+            case "Chene":
+                return new Oak(id, postalCode, height, age, season, etat);
+            case "Maple":
+                return new Maple(id, postalCode, height, age, season, etat);
+            case "Birch":
+                return new Birch(id, postalCode, height, age, season, etat);
+            case "Elm":
+                return new Elm(id, postalCode, height, age, season, etat);
+            case "Pin":
+                return new Pin(id, postalCode, height, age, season, etat);
+            case "Cedar":
+                return new Cedar(id, postalCode, height, age, season, etat);
+            case "Spruce":
+                return new Spruce(id, postalCode, height, age, season, etat);
+            case "Fir":
+                return new Fir(id, postalCode, height, age, season, etat);
+
+            default:
+                System.out.println("Type d'arbre inconnu: " + type);
+                return null;
+        }
+    }
 
 
 
