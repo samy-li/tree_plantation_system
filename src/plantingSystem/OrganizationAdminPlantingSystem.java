@@ -18,7 +18,7 @@ public class OrganizationAdminPlantingSystem {
     }
 
     public void startSystem() {
-    
+
         int option = getOption(scanner);
         scanner.nextLine();
         switch (option) {
