@@ -146,7 +146,7 @@ public class Task {
     public Task generateNextTask() {
         LocalDate newDueDate = this.dueDate.plusDays(this.frequencyInDays);
         return new Task(this.taskId, this.treeId, this.personId, this.taskType, this.taskName,
-                this.attrDate, this.endDate,this.taskState, this.priority, this.description,
+                this.attrDate, this.endDate,this.taskState, "medium", this.description,
         this.taskDuration, this.comment);
     }
 
