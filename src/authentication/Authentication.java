@@ -16,7 +16,10 @@ public class Authentication {
     private User currentUser;
 
     public users.User getCurrentUser() {
-        return new users.User(this.currentUser.username,this.currentUser.password,this.currentUser.role);
+        if(currentUser == null) {
+            return new users.User(this.currentUser.username, this.currentUser.password, this.currentUser.role);
+        }
+        return null;
     }
 
 
