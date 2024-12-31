@@ -45,7 +45,9 @@ public class Bouleau extends Tree implements ArbreOrnamental, ArbreOmbre {
 
     @Override
     public double obtenirTailleCanopée() {
-        return attributes.getCanopySize();
+        if(attributes != null)
+            return attributes.getCanopySize();
+        return 0;
     }
 
     @Override
