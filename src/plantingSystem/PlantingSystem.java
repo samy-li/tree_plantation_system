@@ -14,40 +14,26 @@ import java.util.Scanner;
 import users.User;
 
 public class PlantingSystem {
-    private ArrayList<Organization> organizations;
-    private Scanner scanner;
-    private UserTaskManager userTaskManager;
     ArrayList<Member> members;
     ArrayList<Task> tasks;
     ArrayList<Tree> trees;
     ArrayList<Team> teams;
     UserPlantingSystem userPlantingSystem;
     SystemAdminPlantingSystem systemAdminPlantingSystem;
-    DataSet dataset;
     private boolean exit;
     private OrganizationAdminPlantingSystem organizationAdminPlantingSystem;
     private TeamAdminPlantingSystem teamAdminPlantingSystem;
 
 
     public PlantingSystem(DataSet dataset) {
-        this.organizations = dataset.getOrganizations();
-        this.scanner = new Scanner(System.in);
         this.members = dataset.getMembers();
         this.tasks = dataset.getTasks();
         this.trees = dataset.getTrees();
         this.teams = dataset.getTeams();
-        User currentUser;
-        DataManager dataManager = new DataManager(dataset,
-                new TeamDataManager(dataset.getTeams()),
-                new TreeDataManager(dataset.getTrees()),
-                new MemberDataManager(dataset.getMembers()),
-                new OrganizationDataManager(dataset.getOrganizations()),
-                new TaskDataManager(dataset.getTasks()));
 
     }
     public void startSystem(User currentUser) {
         exit = false;
-        int option = -1;
         while (!exit) {
             if (Objects.equals(currentUser.getRole(), "system-admin")) {
                    this.systemAdminPlantingSystem.startSystem();
@@ -70,9 +56,6 @@ public class PlantingSystem {
         this.exit = true;
     }
 
-    public void setOrganizations(ArrayList<Organization> organizations) {
-        this.organizations = organizations;
-    }
 
     public void setUserPlantingSystem(UserPlantingSystem userPlantingSystem) {
         this.userPlantingSystem = userPlantingSystem;
