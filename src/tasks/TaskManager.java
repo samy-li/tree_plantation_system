@@ -4,6 +4,7 @@ import users.Member;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.chrono.ChronoLocalDate;
 import java.util.*;
 
 public class TaskManager {
@@ -34,7 +35,7 @@ public class TaskManager {
 
     public void updateOutdatedTasks() {
         for (Task task : tasks) {
-            if (task.getDueDate().isBefore(Instant.from(LocalDate.now()))) {
+            if (task.getDueDate().isBefore(ChronoLocalDate.from(Instant.from(LocalDate.now())))) {
                 task.markAsOutdated();
                 toTreat.add(task);
                 System.out.println("Tâche périmée ajoutée : " + task);
