@@ -18,6 +18,7 @@ public class DataSet {
     private ArrayList<User> users;
     private ArrayList<Member> members;
     private ArrayList<Tree> plantedTrees;
+    private ArrayList<Task> toTreat;
 
     public DataSet() {
         tasks = new ArrayList<>();
@@ -27,6 +28,7 @@ public class DataSet {
         users = new ArrayList<>();
         members = new ArrayList<>();
         plantedTrees = new ArrayList<>();
+        toTreat = new ArrayList<>();
     }
 
 
@@ -82,5 +84,11 @@ public class DataSet {
     }
     public void addAPlantedTree(Tree tree) {
         plantedTrees.add(tree);
+    }
+    public ArrayList<Task> getToTreat() {
+        return this.toTreat;
+    }
+    public void setToTreat(ArrayList<Task> toTreat) {
+        this.toTreat = toTreat;
     }
 }
