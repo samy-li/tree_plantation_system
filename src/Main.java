@@ -15,15 +15,15 @@ public class Main {
     public static void main(String[] args){
         Database db = new Database();
         System.out.println("Chargement des organisations...");
-        ArrayList<Organization> organizations = db.loadOrganizationsFromCSV("organization.csv");
+        ArrayList<Organization> organizations = db.loadOrganizationsFromCSV("D:\\MGL7010\\projet 3\\mgl7010-projet3\\src\\db\\organization.csv");
         System.out.println("Chargement des membres...");
-        ArrayList<Member> members = db.loadMembersFromCSV("person.csv");
+        ArrayList<Member> members = db.loadMembersFromCSV("D:\\MGL7010\\projet 3\\mgl7010-projet3\\src\\db\\person.csv");
         System.out.println("Chargement des tâches...");
-        ArrayList<Task> tasks = db.loadTasksFromCSV("tache.csv");
+        ArrayList<Task> tasks = db.loadTasksFromCSV("D:\\MGL7010\\projet 3\\mgl7010-projet3\\src\\db\\tache.csv");
         System.out.println("Chargement des arbres...");
-        ArrayList<Tree> trees = db.loadTreesFromCSV("tree.csv");
+        ArrayList<Tree> trees = db.loadTreesFromCSV("D:\\MGL7010\\projet 3\\mgl7010-projet3\\src\\db\\tree.csv");
         System.out.println("Chargement des équipes...");
-        ArrayList<Team> teams = db.loadTeamsFromCSV("team.csv");
+        ArrayList<Team> teams = db.loadTeamsFromCSV("D:\\MGL7010\\projet 3\\mgl7010-projet3\\src\\db\\team.csv");
 
 
 
