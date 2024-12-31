@@ -116,6 +116,8 @@ public static Tree createTree(String type, int id, String postalCode, double hei
                 return new Spruce(id, postalCode, height, age, season, etat);
             case "Fir":
                 return new Fir(id, postalCode, height, age, season, etat);
+            case "JapaneseMaple":
+                return new JapaneseMaple(id, postalCode, height, age, season, etat);
 
             default:
                 System.out.println("Type d'arbre inconnu: " + type);
