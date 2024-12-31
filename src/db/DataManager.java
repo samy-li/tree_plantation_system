@@ -16,27 +16,19 @@ public class DataManager {
     private TeamDataManager teamDataManager;
     private MemberDataManager memberDataManager;
     private OrganizationDataManager organizationDataManager;
+    private TaskDataManager taskDataManager;
     public DataManager(DataSet dataSet, TeamDataManager teamDataManager, TreeDataManager treeDataManager,
                        MemberDataManager memberDataManager,
-                       OrganizationDataManager organizationDataManager) {
+                       OrganizationDataManager organizationDataManager,
+                       TaskDataManager taskDataManager) {
         this.dataset = dataSet;
         this.teamDataManager = teamDataManager;
         this.treeDataManager = treeDataManager;
         this.memberDataManager = memberDataManager;
         this.organizationDataManager = organizationDataManager;
+        this.taskDataManager = taskDataManager;
     }
 
-
-
-
-    public static Task getTaskById(int id, ArrayList<Task> tasks) {
-        for (Task task : tasks) {
-            if(task.getTaskId() == id) {
-                return task;
-            }
-        }
-        return null;
-    }
 
 
     public static ArrayList<Tree> getTreesWithTask(ArrayList<Task> tasks, ArrayList<Tree> trees) {
@@ -108,5 +100,10 @@ public TreeDataManager getTreeDataManager() {
     public TeamDataManager getTeamDataManager() {
 
         return teamDataManager;
+    }
+
+    public TaskDataManager getTaskDataManager() {
+        return taskDataManager;
+
     }
 }
