@@ -27,7 +27,17 @@ public class Tree {
         this.condition = condition;
         this.tasks = new ArrayList<>();
     }
-        // Getters et setters pour les attributs
+
+    public Tree(int id, String postalCode, double height, int age, String condition) {
+        this.id = id;
+        this.postalCode = postalCode;
+        this.height = height;
+        this.age = age;
+        this.condition = condition;
+        this.tasks = new ArrayList<>();
+    }
+
+    // Getters et setters pour les attributs
         public int getId() {
             return this.id;
         }
