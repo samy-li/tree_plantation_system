@@ -1,5 +1,6 @@
 package tasks;
 
+import db.DataSet;
 import users.Member;
 
 import java.time.Instant;
@@ -8,14 +9,16 @@ import java.time.chrono.ChronoLocalDate;
 import java.util.*;
 
 public class TaskManager {
+    private DataSet dataSet;
     private List<Task> tasks;
     private List<Member> members;
     private List<Task> toTreat;
 
-    public TaskManager() {
-        tasks = new ArrayList<>();
-        members = new ArrayList<>();
-        toTreat = new ArrayList<>();
+    public TaskManager(DataSet dataSet) {
+        this.dataSet = dataSet;
+        tasks = dataSet.getTasks() ;
+        members = dataSet.getMembers() ;
+        toTreat = dataSet.getToTreat() ;
     }
     public void addMember(Member member) {
         members.add(member);
