@@ -3,6 +3,7 @@ package tasks;
 import db.DataManager;
 import db.DataSet;
 import trees.Tree;
+import trees.TreeFeatureManager;
 import users.Member;
 
 import java.util.ArrayList;
@@ -130,6 +131,13 @@ public class Admin implements AdminRole, PlantingService{
 
     @Override
     public void ajouterArbre() {
+
+    }
+
+    @Override
+    public void afficherCaracterArbres() {
+        TreeFeatureManager treeFeatureManager = new TreeFeatureManager(dataSet);
+        treeFeatureManager.afficherCaracterArbres();
 
     }
 
