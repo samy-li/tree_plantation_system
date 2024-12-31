@@ -91,33 +91,33 @@ public class Database implements Loadable {
 public static Tree createTree(String type, int id, String postalCode, double height, int age, String season, String etat) {
         switch (type) {
             case "Cerisier":
-                return new Cherry(id, postalCode, height, age, season, etat);
+                return new Cerisier(id, postalCode, height, age, season, etat);
             case "Pommier":
                 return new Pommier(id, postalCode, height, age, season, etat);
             case "Mango":
-                return new Mango(id, postalCode, height, age, season, etat);
+                return new Manguier(id, postalCode, height, age, season, etat);
             case "Orange":
                 return new Orange(id, postalCode, height, age, season, etat);
             case "Magnolia":
                 return new Magnolia(id, postalCode, height, age, season, etat);
             case "Chene":
-                return new Oak(id, postalCode, height, age, season, etat);
+                return new Chene(id, postalCode, height, age, season, etat);
             case "Maple":
-                return new Maple(id, postalCode, height, age, season, etat);
+                return new Erable(id, postalCode, height, age, season, etat);
             case "Birch":
-                return new Birch(id, postalCode, height, age, season, etat);
+                return new Bouleau(id, postalCode, height, age, season, etat);
             case "Elm":
-                return new Elm(id, postalCode, height, age, season, etat);
+                return new Orme(id, postalCode, height, age, season, etat);
             case "Pine":
                 return new Pin(id, postalCode, height, age, season, etat);
             case "Cedar":
-                return new Cedar(id, postalCode, height, age, season, etat);
+                return new Cedre(id, postalCode, height, age, season, etat);
             case "Spruce":
-                return new Spruce(id, postalCode, height, age, season, etat);
+                return new Epicea(id, postalCode, height, age, season, etat);
             case "Fir":
-                return new Fir(id, postalCode, height, age, season, etat);
+                return new Sapin(id, postalCode, height, age, season, etat);
             case "JapaneseMaple":
-                return new JapaneseMaple(id, postalCode, height, age, season, etat);
+                return new ErableJaponais(id, postalCode, height, age, season, etat);
             case "Dogwood":
                 return new Dogwood(id, postalCode, height, age, season, etat);
             case "Jacaranda":
