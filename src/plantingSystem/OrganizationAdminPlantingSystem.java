@@ -48,6 +48,11 @@ public class OrganizationAdminPlantingSystem {
                 break;
             case 8:
                 taskManager.afficherTachesFinaliseesOrganisation();
+            case 9:
+                taskManager.plantTree();
+            case 10:
+                taskManager.ajouterArbre();
+                break;
 
             default:
                 System.out.println("Option invalide. Veuillez réessayer.");
@@ -64,6 +69,8 @@ public class OrganizationAdminPlantingSystem {
         System.out.println("6. Afficher les tâches d'une organisation");
         System.out.println("7. Afficher les tâches à réaliser d'une organisation");
         System.out.println("8. Afficher les tâches finalisées d'une organisation");
+        System.out.println("9. Planter un arbre");
+        System.out.println("10. Ajouter un arbre au système");
 
         option = scanner.nextInt();
         scanner.nextLine();
