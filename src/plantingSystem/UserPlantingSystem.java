@@ -4,11 +4,11 @@ import tasks.UserTaskManager;
 import users.User;
 import java.util.Scanner;
 
-public class VolunteerPlantingSystem {
+public class UserPlantingSystem {
     private UserTaskManager taskManager;
     private Scanner scanner;
     private User user;
-    public VolunteerPlantingSystem(UserTaskManager taskManager, User user) {
+    public UserPlantingSystem(UserTaskManager taskManager, User user) {
         this.taskManager = taskManager;
         this.scanner = new Scanner(System.in);
         this.user = user;
