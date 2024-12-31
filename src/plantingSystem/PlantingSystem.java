@@ -2,7 +2,6 @@ package plantingSystem;
 
 import db.*;
 import organization.Organization;
-import tasks.UserInputManager;
 import tasks.UserTaskManager;
 import trees.Tree;
 import tasks.Task;
@@ -22,7 +21,7 @@ public class PlantingSystem {
     ArrayList<Task> tasks;
     ArrayList<Tree> trees;
     ArrayList<Team> teams;
-    VolunteerPlantingSystem volunteerPlantingSystem;
+    UserPlantingSystem userPlantingSystem;
     SystemAdminPlantingSystem systemAdminPlantingSystem;
     DataSet dataset;
     private boolean exit;
@@ -44,10 +43,6 @@ public class PlantingSystem {
                 new MemberDataManager(dataset.getMembers()),
                 new OrganizationDataManager(dataset.getOrganizations()),
                 new TaskDataManager(dataset.getTasks()));
-        this.volunteerPlantingSystem = new VolunteerPlantingSystem(new UserTaskManager(
-                new UserInputManager(this.scanner),
-                dataset, dataManager),
-                currentUser);
 
     }
     public void startSystem(User currentUser) {
@@ -63,7 +58,7 @@ public class PlantingSystem {
             this.teamAdminPlantingSystem.startSystem();
 
             } else if (Objects.equals(currentUser.getRole(), "employee") || Objects.equals(currentUser.getRole(), "volunteer")) {
-              this.volunteerPlantingSystem.startSystem();
+              this.userPlantingSystem.startSystem();
 
             }
 
@@ -75,6 +70,23 @@ public class PlantingSystem {
         this.exit = true;
     }
 
+    public void setOrganizations(ArrayList<Organization> organizations) {
+        this.organizations = organizations;
+    }
 
+    public void setVolunteerPlantingSystem(UserPlantingSystem userPlantingSystem) {
+        this.userPlantingSystem = userPlantingSystem;
+    }
 
+    public void setSystemAdminPlantingSystem(SystemAdminPlantingSystem systemAdminPlantingSystem) {
+        this.systemAdminPlantingSystem = systemAdminPlantingSystem;
+    }
+
+    public void setOrganizationAdminPlantingSystem(OrganizationAdminPlantingSystem organizationAdminPlantingSystem) {
+        this.organizationAdminPlantingSystem = organizationAdminPlantingSystem;
+    }
+
+    public void setTeamAdminPlantingSystem(TeamAdminPlantingSystem teamAdminPlantingSystem) {
+        this.teamAdminPlantingSystem = teamAdminPlantingSystem;
+    }
 }
