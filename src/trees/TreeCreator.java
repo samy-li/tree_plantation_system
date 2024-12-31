@@ -4,10 +4,10 @@ import trees.Tree;
 
 import java.util.ArrayList;
 
-public class TreeManager {
+public class TreeCreator {
     private ArrayList<Tree> trees;  
     private DataSet dataSet;  
-    public TreeManager(DataSet dataSet) {
+    public TreeCreator(DataSet dataSet) {
         this.dataSet = dataSet;  
         this.trees = dataSet.getTrees();  
     }
