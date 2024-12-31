@@ -16,10 +16,12 @@ Le Système de **Gestion de Plantation d'Arbres** est une application Java perme
 **Ajouter un arbre** : Permet d'ajouter un arbre avec des informations comme l'ID, le type, la localisation, et l'état de l'arbre.
 **Afficher les arbres**: Lister tous les arbres plantés ou surveillés.
 **Mettre à jour l'état d'un arbre**: Signaler l'état d'un arbre (ex. : malade, en bonne santé, etc.).
+**Afficher les caractèristiques d'un arbre**: Afficher tous les détails concernant un arbre.
 ## Gestion des Tâches
 **Ajouter une tâche** : Ajouter une tâche spécifique à un arbre (ex. : arrosage, élagage, etc.).
 **Afficher les tâches par état**: Lister les tâches à réaliser, en cours ou finalisées par membre, équipe ou organisation.
 **Effectuer une tâche** : Permet à un membre d'effectuer une tâche assignée à un arbre.
+**Mettre à jour les tâches : Permet à un administrateur système de mettre à jour les tâches (créer, supprimer, assigner...)
 ## Système d'Authentification
 **Authentification par rôle** :Chaque utilisateur peut se connecter via son identifiant, mot de passe et rôle (volontaire, employé, administrateur d'équipe, etc.).
 **Gestion des rôles** : En fonction du rôle, l'accès aux fonctionnalités du système est restreint.
@@ -33,11 +35,11 @@ Le Système de **Gestion de Plantation d'Arbres** est une application Java perme
 
 1. Clonez le dépôt :
    ```bash
-   git clone https://gitlab.info.uqam.ca/limani.samy/mgl7010-projet2.git
+   git clone https://gitlab.info.uqam.ca/limani.samy/mgl7010-projet3.git
 
 2. Naviguez dans le répertoire du projet :
     ```bash
-    cd mgl7010-projet2
+    cd mgl7010-projet3
 
 3. Compilation et éxecution :
 
@@ -45,7 +47,7 @@ Le Système de **Gestion de Plantation d'Arbres** est une application Java perme
 
 - Option 2: Compilez le projet manuellement :
     ```bash
-    javac src/*.java src/authentication/*.java src/users/*.java src/trees/*.java src/organization/*.java src/db/*.java
+    javac src/*.java src/authentication/*.java src/users/*.java src/trees/*.java src/organization/*.java src/db/*.java src/tasks/*.java src/plantingSystem/*.java
 
 - Exécutez l'application :
     ```bash
