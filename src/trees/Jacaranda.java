@@ -20,6 +20,11 @@ public class Jacaranda extends Tree {
         this.flowerColor = flowerColor;
         
     }
+
+    public Jacaranda(int id, String postalCode, double height, int age, String season, String etat) {
+        super(id, "Jacaranda", postalCode, height, age, season, etat);
+    }
+
     /**
      * Simule la floraison du jacaranda.
      */
