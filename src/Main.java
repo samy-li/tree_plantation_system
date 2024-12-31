@@ -1,15 +1,14 @@
 import authentication.Authentication;
-import db.DataManager;
-import db.DataSet;
-import db.Database;
+import db.*;
 import organization.Organization;
-import plantingSystem.PlantingSystem;
-import tasks.Task;
+import plantingSystem.*;
+import tasks.*;
 import trees.Tree;
 import users.Member;
 import users.Team;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args){
@@ -49,6 +48,19 @@ public class Main {
         auth.login();
 
         PlantingSystem system = new PlantingSystem(dataSet);
+        UserInputManager userInputManager = new UserInputManager(new Scanner(System.in));
+        DataManager dataManager = new DataManager(dataSet,
+                new TeamDataManager(dataSet.getTeams()),
+                new TreeDataManager(dataSet.getTrees()),
+                new MemberDataManager(dataSet.getMembers()),
+                new OrganizationDataManager(dataSet.getOrganizations()),
+                new TaskDataManager(dataSet.getTasks()));
+
+        system.setOrganizationAdminPlantingSystem(new OrganizationAdminPlantingSystem(system,
+                new OrganizationAdminTaskManager(dataManager,userInputManager, dataSet)));
+        system.setVolunteerPlantingSystem(new VolunteerPlantingSystem(new UserTaskManager(userInputManager, dataSet, dataManager), auth.getCurrentUser()));
+        system.setTeamAdminPlantingSystem(new TeamAdminPlantingSystem(system, new TeamAdminTaskManager(dataManager, userInputManager, dataSet)));
+        system.setSystemAdminPlantingSystem(new SystemAdminPlantingSystem(system, new SystemAdminTaskManager(userInputManager, dataSet, dataManager)));
         if(auth.isUserAuthenticated())
             system.startSystem(auth.getCurrentUser());
 
