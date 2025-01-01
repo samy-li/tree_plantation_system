@@ -50,7 +50,7 @@ public class TaskManager {
 
     // Générer de nouvelles tâches à partir de la liste toTreat
     public void generateNewTasks() {
-        for (Task outdatedTask : toTreat) {
+        for (Task outdatedTask : dataSet.getToTreat()) {
             Task newTask = outdatedTask.generateNextTask();
             tasks.add(newTask);
             System.out.println("Nouvelle tâche générée : " + newTask);
