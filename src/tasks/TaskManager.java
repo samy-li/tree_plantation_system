@@ -67,7 +67,7 @@ public class TaskManager {
             String taskKey = task.getTreeId() + "-" + task.getTaskName();
             if (seenTasks.contains(taskKey)) {
                 iterator.remove();
-                System.out.println("Tâche redondante supprimée : " + task);
+                System.out.println("Tâche redondante supprimée : " + task.getTaskName());
             } else {
                 seenTasks.add(taskKey);
             }
