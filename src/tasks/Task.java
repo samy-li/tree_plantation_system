@@ -35,6 +35,7 @@ public class Task {
         this.description = description;
         this.taskDuration = taskDuration;
         this.comment = comment;
+        this.dueDate = LocalDate.now();
 
     }
 
